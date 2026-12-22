@@ -24,6 +24,9 @@
     --done-mix: 80%;
     --done-base: #000000;
     --on-done: #ffffff;
+    --logo: url('../images/logo-light.webp');
+    --logo-ratio: 825 / 472;
+    --symbol: url('../images/symbol-light.webp');
 }
 
 :root[data-theme='dark'] {
@@ -37,6 +40,9 @@
     --done-mix: 72%;
     --done-base: #ffffff;
     --on-done: var(--bg);
+    --logo: url('../images/logo-dark.webp');
+    --logo-ratio: 1048 / 573;
+    --symbol: url('../images/symbol-dark.webp');
 }
 
 :root {
@@ -91,13 +97,26 @@ p {
     max-width: 68ch;
 }
 
-.wordmark {
-    color: var(--text);
-    font-size: 1.1875rem;
-    font-stretch: var(--wide);
-    font-weight: 750;
-    letter-spacing: -0.02em;
-    text-decoration: none;
+/* Logo completa ou, onde o espaço é pouco, só o livro. Cada tema tem a sua
+   versão, definida nos tokens. */
+.logo {
+    display: block;
+    height: 4.25rem;
+    aspect-ratio: var(--logo-ratio);
+    background: var(--logo) center / contain no-repeat;
+}
+
+.logo-symbol {
+    height: 1.875rem;
+    aspect-ratio: 36 / 25;
+    background-image: var(--symbol);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-radius: var(--radius-control);
 }
 
 .muted {
@@ -464,14 +483,16 @@ main:focus-visible,
     font-weight: 400;
 }
 
+/* A altura é a mesma nos dois estados, para os links não se moverem ao recolher. */
 .sidebar-top {
-    align-items: center;
+    align-items: end;
     justify-content: space-between;
+    height: 5.25rem;
     margin-bottom: 1rem;
 }
 
 .sidebar-brand {
-    padding-left: 0.875rem;
+    margin-left: 0.875rem;
 }
 
 .sidebar-toggle {
@@ -516,8 +537,20 @@ main:focus-visible,
         cursor: pointer;
     }
 
+    [data-sidebar='collapsed'] .sidebar-top {
+        flex-direction: column;
+        align-items: center;
+    }
+
     [data-sidebar='collapsed'] .sidebar-brand {
-        display: none;
+        min-height: 0;
+        margin-left: 0;
+    }
+
+    [data-sidebar='collapsed'] .sidebar-brand .logo {
+        height: 1.75rem;
+        aspect-ratio: 36 / 25;
+        background-image: var(--symbol);
     }
 
     [data-sidebar='collapsed'] .sidebar-item {
@@ -1576,8 +1609,13 @@ main:focus-visible,
 .error-page {
     display: grid;
     align-content: center;
+    gap: 2.5rem;
     min-height: 100vh;
     padding: 2rem 1.5rem;
+}
+
+.error-page .logo {
+    justify-self: start;
 }
 
 @media (min-width: 992px) {
