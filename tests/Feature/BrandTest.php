@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,15 +20,17 @@ class BrandTest extends TestCase
     {
         foreach (['home', 'login', 'register', 'password.request'] as $route) {
             $this->get(route($route))->assertOk()
-                ->assertSee('<a class="brand" href="'.route('home').'">'.self::LOGO.'</a>', false);
+                ->assertSeeInOrder(['<a class="brand" href="'.route('home').'">', self::LOGO, '</a>'], false);
         }
     }
 
     public function test_area_interna_mostra_a_logo_na_sidebar_e_o_livro_no_topo_do_celular(): void
     {
         $this->actingAs(User::factory()->create())->get(route('dashboard'))->assertOk()
-            ->assertSee('<a class="brand sidebar-brand" href="'.route('dashboard').'">'.self::LOGO.'</a>', false)
-            ->assertSee('<a class="brand" href="'.route('dashboard').'">'.self::SYMBOL.'</a>', false);
+            ->assertSeeInOrder([
+                '<a class="brand" href="'.route('dashboard').'">', self::SYMBOL, '</a>',
+                '<a class="brand sidebar-brand" href="'.route('dashboard').'">', self::LOGO, '</a>',
+            ], false);
     }
 
     public function test_menu_do_celular_continua_com_nome_para_leitores_de_tela(): void
@@ -34,6 +38,23 @@ class BrandTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('dashboard'))
             ->assertSee('aria-labelledby="menu-lateral-titulo"', false)
             ->assertSee('id="menu-lateral-titulo">Menu</p>', false);
+    }
+
+    public function test_pagina_de_erro_mostra_a_logo(): void
+    {
+        $this->get('/nao-existe')->assertNotFound()->assertSee(self::LOGO, false);
+    }
+
+    public function test_emails_mostram_a_logo_com_o_nome_no_lugar_da_imagem_bloqueada(): void
+    {
+        $user = User::factory()->create();
+
+        foreach ([new VerifyEmail, new ResetPassword('token')] as $notification) {
+            $html = (string) $notification->toMail($user)->render();
+
+            $this->assertStringContainsString('src="'.asset('logo-email.png').'"', $html);
+            $this->assertStringContainsString('alt="StudySpace"', $html);
+        }
     }
 
     public function test_icone_da_aba_tem_uma_versao_por_tema_em_todas_as_paginas(): void
@@ -51,9 +72,9 @@ class BrandTest extends TestCase
         }
     }
 
-    public function test_arquivos_do_icone_da_aba_sao_imagens(): void
+    public function test_arquivos_publicos_da_marca_sao_imagens(): void
     {
-        foreach (['favicon-light.png', 'favicon-dark.png', 'favicon.ico'] as $file) {
+        foreach (['favicon-light.png', 'favicon-dark.png', 'favicon.ico', 'logo-email.png'] as $file) {
             $this->assertNotFalse(getimagesize(public_path($file)), $file);
         }
     }

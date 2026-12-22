@@ -90,14 +90,16 @@ A logo é um livro aberto em gradiente, do azul ao roxo, acima do nome StudySpac
 
 | Versão | Arquivos em `resources/images` | Onde aparece |
 |---|---|---|
-| Completa | `logo-light.webp` e `logo-dark.webp` | Cabeçalho das páginas públicas, sidebar aberta e menu do celular |
+| Completa | `logo-light.webp` e `logo-dark.webp` | Cabeçalho das páginas públicas, sidebar aberta, menu do celular e páginas de erro |
 | Só o livro | `symbol-light.webp` e `symbol-dark.webp` | Sidebar recolhida e topo do celular |
 | Ícone da aba | `favicon-light.png`, `favicon-dark.png` e `favicon.ico`, em `public` | Aba do navegador |
+| E-mail | `logo-email.png`, em `public` | Cabeçalho dos e-mails |
 
 - Os arquivos foram recortados das artes originais, com fundo transparente e sem margem. Não redesenhe, não troque as cores e não mude a posição do nome em relação ao livro.
 - O componente `logo` escolhe a versão pelos tokens `--logo` e `--symbol`, que mudam com `data-theme`. O ícone da aba segue a preferência do sistema.
 - O nome StudySpace acompanha a imagem em texto, para leitores de tela.
-- Fora do cabeçalho e da navegação, o nome aparece em texto comum. As páginas de erro têm só o ícone da aba, e os e-mails continuam sem a imagem.
+- No e-mail, a logo é sempre a versão clara, em PNG e com o fundo do próprio e-mail (`#fafafa`), porque nem todo leitor aceita WebP ou segue o tema. O cabeçalho fica em `resources/views/vendor/mail/html/header.blade.php`. Quando o leitor bloqueia imagens, aparece o nome em texto.
+- No meio das frases, o nome aparece em texto comum.
 
 ## 2. Princípios de interface
 

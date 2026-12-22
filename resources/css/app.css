@@ -1609,8 +1609,13 @@ main:focus-visible,
 .error-page {
     display: grid;
     align-content: center;
+    gap: 2.5rem;
     min-height: 100vh;
     padding: 2rem 1.5rem;
+}
+
+.error-page .logo {
+    justify-self: start;
 }
 
 @media (min-width: 992px) {

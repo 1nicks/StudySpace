@@ -9,10 +9,13 @@ Formato de data: DD/MM/AAAA.
 
 - Logo do StudySpace no cabeçalho das páginas públicas, na sidebar e no menu do celular, com uma versão para cada tema.
 - Livro da logo na sidebar recolhida, no topo do celular e no ícone da aba.
+- Logo nas páginas de erro e no cabeçalho dos e-mails.
 
 ### Alterado
 
 - O nome em texto deu lugar à logo. Ele continua disponível para leitores de tela.
+
+Não há migration. Exige `npm run build`.
 
 ## [Segurança do compartilhamento e limites] — 22/12/2026
 
