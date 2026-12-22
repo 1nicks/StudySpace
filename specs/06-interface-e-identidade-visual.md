@@ -75,10 +75,10 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 
 | Item | Situação |
 |---|---|
-| Layout base | `components/layout.blade.php`, com cabeçalho, menu e rodapé |
+| Layout base | `components/layout.blade.php`, com sidebar na área interna e cabeçalho simples nas páginas públicas |
 | Temas claro e escuro | Seguem a preferência do sistema, por `data-theme` e `data-bs-theme` em `:root` |
 | Paleta e tokens | Aplicados sobre as variáveis do Bootstrap |
-| Gradiente da marca | Faixa fina no topo do cabeçalho |
+| Gradiente da marca | Faixa fina no topo da página |
 | Tipografia | Fonte do sistema operacional |
 | Páginas de erro | 403, 404, 419, 429, 500 e 503 em português |
 
@@ -86,12 +86,24 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 
 | Componente | Uso |
 |---|---|
-| `layout`, `site-header` e `nav-item` | Estrutura e navegação |
+| `layout` | Estrutura das páginas. O atributo `public` dispensa a sidebar |
+| `sidebar` e `nav-item` | Navegação da área interna |
+| `site-header` | Cabeçalho das páginas públicas |
 | `page-header` | Título da página e ação principal |
 | `forms.input` e `forms.select` | Campos com rótulo, dica e mensagem de erro |
 | `search-form` | Busca das listagens |
 | `status-badge` e `status-form` | Situação e botão de ativar ou inativar |
 | `error-page` | Páginas de erro, sem depender de sessão |
+
+### 5.1 Navegação
+
+- A sidebar é a navegação principal de quem entrou, estudante ou administrador. As páginas públicas (inicial, entrada, cadastro e senha) não a exibem.
+- Mostra apenas os links que o perfil pode usar, conforme as Policies: **Painel** para todos, e **Cursos**, **Disciplinas** e **Usuários** para o administrador.
+- A página atual fica destacada e marcada com `aria-current="page"`.
+- O nome, o perfil e o botão **Sair** ficam no fim da sidebar.
+- A partir de 992 px de largura, fica fixa à esquerda. Abaixo disso, vira um menu lateral do Bootstrap, aberto pelo botão **Menu** e fechado pelo botão de fechar, pela tecla Esc ou por um toque fora dele.
+
+### 5.2 Comportamentos
 
 Inativar pede confirmação no navegador. O campo de curso some do formulário de usuário quando o perfil é administrador.
 

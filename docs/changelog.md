@@ -3,6 +3,16 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Sidebar] — 22/12/2026
+
+### Adicionado
+
+- Sidebar como navegação principal de estudantes e administradores, com menu lateral no celular.
+
+### Alterado
+
+- O menu do topo saiu da área interna. As páginas públicas mantêm um cabeçalho simples.
+
 ## [Primeira versão] — 22/12/2026
 
 ### Adicionado

@@ -1,4 +1,4 @@
-<x-layout>
+<x-layout public>
     <section class="py-lg-5">
         <h1 class="hero-title mb-3">Seu curso e suas disciplinas em um só lugar</h1>
         <p class="hero-text mb-4">
