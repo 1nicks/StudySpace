@@ -55,6 +55,12 @@ a:not(.btn, .nav-link, .navbar-brand, .page-link) {
     outline-offset: 2px;
 }
 
+/* Recebem foco por código, para leitores de tela, e não são controles. */
+main:focus-visible,
+.sidebar .offcanvas-lg:focus-visible {
+    outline: 0;
+}
+
 /* Aparece só quando recebe foco, sem ocupar espaço na página. */
 .skip-link {
     position: fixed;
@@ -151,6 +157,10 @@ a:not(.btn, .nav-link, .navbar-brand, .page-link) {
 @media (min-width: 992px) {
     .app-shell-sidebar {
         flex-direction: row;
+    }
+
+    .app-shell-sidebar .app-content > .container {
+        padding-inline: 1.75rem;
     }
 
     .sidebar {
