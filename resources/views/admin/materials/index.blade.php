@@ -36,7 +36,7 @@
                     <tbody>
                         @foreach ($materials as $material)
                             <tr>
-                                <td class="text-break">{{ $material->title }}</td>
+                                <td class="cell-title">{{ $material->title }}</td>
                                 <td>
                                     {{ $material->type->label() }}
                                     @if ($material->summary())

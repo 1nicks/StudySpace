@@ -292,6 +292,11 @@ main:focus-visible,
     margin-bottom: 1.75rem;
 }
 
+/* Título longo quebra a linha e deixa a ação principal ao lado. */
+.page-header > div:first-child {
+    flex: 1 1 18rem;
+}
+
 .notice {
     max-width: none;
     margin-bottom: 1.5rem;
@@ -927,6 +932,10 @@ main:focus-visible,
 .row-actions {
     display: flex;
     gap: 0.375rem;
+}
+
+.table .cell-title {
+    overflow-wrap: break-word;
 }
 
 .cell-detail {
