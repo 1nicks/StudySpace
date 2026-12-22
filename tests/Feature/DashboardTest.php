@@ -37,7 +37,7 @@ class DashboardTest extends TestCase
         Subject::factory()->for($course)->create(['term' => 1]);
 
         $this->actingAs(User::factory()->for($course)->create())->get(route('dashboard'))
-            ->assertSeeInOrder(['1º período', '3º período', 'Sem período definido']);
+            ->assertSeeInOrder(['1º período', '3º período', 'Sem período']);
     }
 
     public function test_estudante_de_curso_inativo_e_avisado(): void
@@ -57,7 +57,44 @@ class DashboardTest extends TestCase
             ->assertOk()
             ->assertViewHas('activeCourses', 2)
             ->assertViewHas('activeUsers', 1)
-            ->assertSee('Gerenciar usuários');
+            ->assertSee('2 cursos')
+            ->assertSee('1 usuário')
+            ->assertSee(route('admin.users.index'));
+    }
+
+    public function test_painel_do_administrador_resume_a_grade_de_cada_curso(): void
+    {
+        $course = Course::factory()->create(['name' => 'Direito']);
+        Subject::factory()->for($course)->create(['term' => 1]);
+        Subject::factory()->for($course)->create(['term' => 2]);
+        Subject::factory()->for($course)->inactive()->create(['term' => 3]);
+        Course::factory()->create(['name' => 'Medicina']);
+
+        $this->actingAs(User::factory()->administrator()->create())->get(route('dashboard'))
+            ->assertSeeInOrder(['Direito', '2 disciplinas', 'em 2 períodos', 'Medicina', 'Nenhuma disciplina ativa']);
+    }
+
+    public function test_painel_do_administrador_orienta_quando_nao_ha_curso(): void
+    {
+        $this->actingAs(User::factory()->administrator()->create())->get(route('dashboard'))
+            ->assertSee('Comece pelo primeiro curso')
+            ->assertSee(route('admin.courses.create'));
+    }
+
+    public function test_grade_mostra_a_carga_horaria_de_cada_periodo(): void
+    {
+        $course = Course::factory()->create();
+        Subject::factory()->for($course)->create(['term' => 1, 'workload_hours' => 80]);
+        Subject::factory()->for($course)->create(['term' => 1, 'workload_hours' => 60]);
+        Subject::factory()->for($course)->create(['term' => 2, 'workload_hours' => null]);
+
+        $this->actingAs(User::factory()->for($course)->create())->get(route('dashboard'))
+            ->assertSeeInOrder(['3 disciplinas', 'em 2 períodos', '140 horas no total', '1º período', '140 h', '2º período', 'Sem carga horária']);
+    }
+
+    public function test_estudante_sem_disciplinas_ve_a_grade_vazia(): void
+    {
+        $this->actingAs(User::factory()->create())->get(route('dashboard'))->assertSee('A grade ainda está vazia');
     }
 
     public function test_nome_do_usuario_e_escapado(): void

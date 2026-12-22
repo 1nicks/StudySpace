@@ -15,7 +15,7 @@ class HomeTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('lang="pt-BR"', false)
-            ->assertSee('Seu curso e suas disciplinas em um só lugar')
+            ->assertSee('Sua grade inteira, período por período')
             ->assertSee('Criar conta')
             ->assertSee('Entrar');
     }

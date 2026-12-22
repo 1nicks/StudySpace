@@ -1,17 +1,37 @@
+@php($examples = App\Support\ExampleGrades::all())
+
 <x-layout public>
-    <section class="py-lg-5">
-        <h1 class="hero-title mb-3">Seu curso e suas disciplinas em um só lugar</h1>
-        <p class="hero-text mb-4">
-            O StudySpace ajuda estudantes universitários a organizar a vida acadêmica.
-            Escolha o seu curso no cadastro e consulte as disciplinas dele, período por período.
-        </p>
-        <div class="d-flex flex-wrap gap-2">
-            @auth
-                <a class="btn btn-primary" href="{{ route('dashboard') }}">Ir para o painel</a>
-            @else
-                <a class="btn btn-primary" href="{{ route('register') }}">Criar conta</a>
-                <a class="btn btn-outline-secondary" href="{{ route('login') }}">Entrar</a>
-            @endauth
+    <div class="home">
+        <div class="home-intro">
+            <h1>Sua grade inteira, período por período</h1>
+
+            <div class="home-text">
+                <p>Crie a conta, escolha o seu curso e consulte as disciplinas, os códigos e a carga horária de cada período.</p>
+                @auth
+                    <a class="btn btn-primary btn-lg" href="{{ route('dashboard') }}">Ir para o painel</a>
+                @else
+                    <a class="btn btn-primary btn-lg" href="{{ route('register') }}">Criar conta</a>
+                @endauth
+            </div>
         </div>
-    </section>
+
+        <section aria-labelledby="exemplos">
+            <div class="example-bar">
+                <p id="exemplos">Exemplos de grade, com os seis primeiros períodos:</p>
+                <div class="example-tabs" role="tablist" aria-labelledby="exemplos">
+                    @foreach ($examples as $course => $periods)
+                        <button type="button" role="tab" @class(['active' => $loop->first]) id="exemplo-aba-{{ $loop->index }}" data-bs-toggle="tab" data-bs-target="#exemplo-{{ $loop->index }}" aria-controls="exemplo-{{ $loop->index }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" @unless ($loop->first) tabindex="-1" @endunless>{{ $course }}</button>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="tab-content">
+                @foreach ($examples as $course => $periods)
+                    <div @class(['tab-pane', 'active' => $loop->first]) id="exemplo-{{ $loop->index }}" role="tabpanel" aria-labelledby="exemplo-aba-{{ $loop->index }}">
+                        <x-grade :periods="$periods" :label="'Exemplo de grade de '.$course" />
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    </div>
 </x-layout>

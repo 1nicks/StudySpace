@@ -28,6 +28,8 @@ A identidade visual do StudySpace combina **azul e roxo**, com suporte a temas *
 
 `linear-gradient(120deg, #16A5FF 0%, #4265FF 50%, #8B3DFF 100%)`
 
+O gradiente não é usado como enfeite. Ele aparece como a escala de cor da grade curricular: o primeiro período é azul, o último é roxo, e os do meio ficam entre os dois.
+
 ### 1.4 Tokens de cor (variáveis CSS)
 
 As cores são expostas como variáveis CSS associadas ao atributo `data-theme` aplicado em `:root`:
@@ -45,7 +47,33 @@ Seletores de referência:
 - `:root[data-theme="dark"]` — tema escuro;
 - `:root[data-theme="light"]` — tema claro.
 
-**Status:** aplicados em `resources/css/app.css`. O arquivo define ainda variáveis derivadas, como `--primary-strong`, que escurece o azul no tema claro para o texto e os botões atingirem contraste adequado.
+**Status:** aplicados em `resources/css/app.css`, com os valores exatos da tabela. As demais cores são derivadas deles, e só o vermelho de erro (`--danger`) é próprio.
+
+### 1.5 Papel de cada cor
+
+| Cor | Papel |
+|---|---|
+| Roxo (`--secondary`) | Ação principal da página. Só botões principais e caixas marcadas usam roxo cheio |
+| Azul (`--primary`) | Onde a pessoa está: item atual do menu, aba escolhida, foco, sublinhado dos links e situação ativa |
+| Do azul ao roxo | Posição do período na grade curricular |
+
+O azul do tema claro não tem contraste suficiente para texto pequeno. Por isso ele aparece em sublinhados, marcadores e contornos, e o texto dos links usa a cor do texto.
+
+### 1.6 Tipografia
+
+- **Família única:** Archivo, da Omnibus-Type, com licença SIL OFL 1.1. O arquivo e a licença ficam em `resources/fonts/archivo`, servidos pela própria aplicação.
+- **A largura da letra separa os papéis:** larga (116% a 122%) nos títulos e no nome da marca, normal no texto e estreita (88%) nos blocos da grade, onde o espaço é pouco.
+- Números de horas, datas e quantidades usam algarismos de largura fixa.
+
+### 1.7 A grade curricular
+
+É o elemento central da interface, porque é assim que um curso universitário já se organiza.
+
+- Uma coluna por período, um bloco por disciplina.
+- A altura do bloco acompanha a carga horária. Disciplina sem carga horária usa a altura mínima e diz isso no texto.
+- A cor da coluna segue a escala do item 1.3. Disciplinas sem período ficam em cinza, no fim.
+- Aparece inteira no painel do estudante, como exemplo na página inicial e nas telas de acesso, e em miniatura no painel do administrador.
+- No celular, o painel do estudante empilha os períodos. Os textos dizem tudo o que a cor e a altura mostram.
 
 ## 2. Princípios de interface
 
@@ -78,8 +106,9 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | Layout base | `components/layout.blade.php`, com sidebar na área interna e cabeçalho simples nas páginas públicas |
 | Temas claro e escuro | Seguem a preferência do sistema, por `data-theme` e `data-bs-theme` em `:root` |
 | Paleta e tokens | Aplicados sobre as variáveis do Bootstrap |
-| Gradiente da marca | Faixa fina no topo da página |
-| Tipografia | Fonte do sistema operacional |
+| Gradiente da marca | Escala de cor da grade curricular |
+| Tipografia | Archivo, conforme o item 1.6 |
+| Movimento | A grade da página inicial se monta ao abrir e ao trocar de exemplo. Quem pede menos movimento no sistema não vê a animação |
 | Páginas de erro | 403, 404, 419, 429, 500 e 503 em português |
 
 ## 5. Componentes
@@ -91,6 +120,10 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | `sidebar-state-script` | Aplica o estado salvo da sidebar antes da primeira pintura |
 | `icon` | Ícones em SVG, desenhados no projeto |
 | `site-header` | Cabeçalho das páginas públicas |
+| `auth-page` | Telas de entrada, cadastro e senha, com a grade de exemplo ao lado no computador |
+| `grade` | Grade curricular completa |
+| `mini-grade` | Miniatura decorativa da grade, sempre com os números em texto ao lado |
+| `empty-state` | Tela vazia ou de erro: diz o que falta e oferece o próximo passo |
 | `page-header` | Título da página e ação principal |
 | `forms.input` e `forms.select` | Campos com rótulo, dica e mensagem de erro |
 | `search-form` | Busca das listagens |
@@ -114,6 +147,10 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 
 ### 5.2 Comportamentos
 
+O painel do administrador resume os totais ativos em uma frase, com links, e mostra a grade de até 8 cursos.
+
+As grades de exemplo das páginas públicas ficam em `app/Support/ExampleGrades.php`. São ilustrativas e não vêm do banco.
+
 Inativar pede confirmação no navegador. O campo de curso some do formulário de usuário quando o perfil é administrador.
 
 ## 6. Divergências
@@ -122,9 +159,8 @@ DIV-01, DIV-02, DIV-04 e DIV-10 foram resolvidas. Ver [04-arquitetura.md](04-arq
 
 ## 7. Pendências de definição
 
-- **Tipografia da marca:** a interface usa a fonte do sistema até haver uma definição.
 - **Escolha manual de tema:** hoje o tema segue o sistema, sem botão de troca.
-- **Biblioteca de ícones, logo e marca:** a sidebar usa ícones próprios até haver uma definição. O nome aparece apenas como texto.
+- **Biblioteca de ícones, logo e marca:** a sidebar usa ícones próprios até haver uma definição. O nome aparece apenas como texto, em Archivo largo.
 
 ## 8. Padrões para futuras implementações
 
