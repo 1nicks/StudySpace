@@ -15,6 +15,7 @@ Cada usuário tem um só perfil. O primeiro administrador é criado por `php art
 |---|---|---|---|
 | Criar a própria conta e entrar | Sim | Não se aplica | Não se aplica |
 | Ver o painel | Não | Sim, do próprio curso | Sim, com totais |
+| Alterar o próprio nome e a própria foto | Não | Sim | Sim |
 | Gerenciar cursos | Não | Não | Sim |
 | Gerenciar disciplinas | Não | Não | Sim |
 | Gerenciar usuários | Não | Não | Sim |
@@ -26,6 +27,7 @@ As permissões são globais. O escopo por curso vale para a consulta do estudant
 ## 3. Aplicação no código
 
 - Policies: `CoursePolicy`, `SubjectPolicy` e `UserPolicy`.
+- A página da conta não usa Policy: a rota não recebe outro usuário e sempre trabalha com quem está conectado.
 - Sem conta, a pessoa vai para a tela de entrada. Sem permissão, recebe a página "Acesso negado" (HTTP 403).
 - Conta inativa perde o acesso na requisição seguinte (`EnsureUserIsActive`).
 

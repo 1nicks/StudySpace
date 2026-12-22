@@ -27,7 +27,7 @@ export function initSidebar() {
 
         // Recolhida, a dica mostra o nome de cada ícone a quem usa o mouse.
         $sidebar.find('.sidebar-item').each(function () {
-            $(this).attr('title', iconsOnly ? $(this).find('.sidebar-label').text().trim() : null);
+            $(this).attr('title', iconsOnly ? $(this).find('.sidebar-label').text().replace(/\s+/g, ' ').trim() : null);
         });
     }
 

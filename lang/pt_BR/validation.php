@@ -170,6 +170,7 @@ return [
         'name' => 'nome',
         'password' => 'senha',
         'password_confirmation' => 'confirmação da senha',
+        'photo' => 'foto',
         'role' => 'perfil',
         'term' => 'período',
         'workload_hours' => 'carga horária',

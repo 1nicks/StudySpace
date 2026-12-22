@@ -391,10 +391,36 @@ main:focus-visible,
     padding-top: 1.5rem;
 }
 
+/* O quadro da foto é maior que um ícone. Com este recuo, os dois ficam no mesmo
+   eixo quando a sidebar recolhe, e os textos começam na mesma coluna. */
 .sidebar-user {
-    margin-bottom: 0.5rem;
-    padding-inline: 0.875rem;
-    line-height: 1.4;
+    gap: 0.4375rem;
+    margin-bottom: 0.25rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.5625rem;
+    line-height: 1.35;
+    text-decoration: none;
+    white-space: normal;
+}
+
+.sidebar-user .sidebar-label {
+    min-width: 0;
+}
+
+/* Nomes longos param na segunda linha. */
+.sidebar-user-name {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.sidebar-user-role {
+    display: block;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 400;
 }
 
 .sidebar-top {
@@ -462,6 +488,58 @@ main:focus-visible,
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
+    }
+}
+
+/* ------------------------------------------------------------------- Conta
+   A foto usa o mesmo quadro dos blocos da grade. Sem foto, as iniciais ficam em
+   cinza, como as disciplinas sem período. --avatar é o lado do quadro. */
+.avatar {
+    --avatar: 1.875rem;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar);
+    height: var(--avatar);
+    overflow: hidden;
+    border-radius: var(--radius-block);
+    background-color: color-mix(in srgb, var(--text) 16%, var(--surface));
+    color: var(--text);
+    font-size: calc(var(--avatar) * 0.42);
+    font-stretch: var(--narrow);
+    font-weight: 680;
+    line-height: 1;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-large {
+    --avatar: 7rem;
+}
+
+.photo-field {
+    display: grid;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.photo-field > div {
+    min-width: 0;
+}
+
+.photo-field .btn-row {
+    margin-top: 0.75rem;
+}
+
+@media (min-width: 576px) {
+    .photo-field {
+        grid-template-columns: auto minmax(0, 1fr);
     }
 }
 

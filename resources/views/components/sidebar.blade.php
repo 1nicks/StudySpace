@@ -39,10 +39,15 @@
             </nav>
 
             <div class="sidebar-account">
-                <div class="sidebar-user sidebar-label">
-                    <p class="mb-0 text-break">{{ auth()->user()->name }}</p>
-                    <p class="muted mb-0">{{ auth()->user()->role->label() }}</p>
-                </div>
+                @php($isAccountPage = request()->routeIs('account.*'))
+                <a @class(['sidebar-item', 'sidebar-user', 'active' => $isAccountPage]) href="{{ route('account.edit') }}" @if ($isAccountPage) aria-current="page" @endif>
+                    <x-avatar :user="auth()->user()" />
+                    <span class="sidebar-label">
+                        <span class="visually-hidden">Minha conta:</span>
+                        <span class="sidebar-user-name">{{ auth()->user()->name }}</span>
+                        <span class="sidebar-user-role">{{ auth()->user()->role->label() }}</span>
+                    </span>
+                </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="sidebar-item sidebar-logout">
