@@ -8,7 +8,7 @@
     <form class="form-page" method="POST" action="{{ route('study.access.store', $item) }}">
         @csrf
         <x-forms.input name="email" label="E-mail de quem você quer convidar" type="email" maxlength="255" autocomplete="off" required
-            hint="A pessoa precisa ter conta no StudySpace. Se ela se cadastrar depois, convide de novo." />
+            hint="A pessoa precisa ter conta no StudySpace, com o e-mail confirmado. Se ela se cadastrar depois, convide de novo." />
         <p class="muted">
             Quem aceitar pode ver e baixar, mas não editar.
             @if ($item->isFolder())

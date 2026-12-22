@@ -1,5 +1,6 @@
 @php
     use App\Enums\StudyItemType;
+    use App\Services\StudyItemService;
     use App\Support\MaterialFiles;
     use App\Support\StudyArea;
 
@@ -19,6 +20,7 @@
         default => StudyArea::url(auth()->user(), $subject),
     };
     $limit = MaterialFiles::formatSize(MaterialFiles::maxBytes());
+    $quota = MaterialFiles::formatSize(StudyItemService::quotaBytes());
 @endphp
 
 <x-layout :title="$title">
@@ -48,6 +50,13 @@
                 :data-max-message="'O arquivo passa do limite de '.$limit.'.'"
                 required
             />
+            <p class="muted">
+                @if ($usedBytes > 0)
+                    Você usa {{ MaterialFiles::formatSize($usedBytes) }} dos {{ $quota }} do seu espaço, contando os documentos removidos.
+                @else
+                    Você tem {{ $quota }} para guardar documentos, somando todas as disciplinas.
+                @endif
+            </p>
             <x-forms.input name="name" label="Nome (opcional)" maxlength="150" hint="Em branco, fica o nome do arquivo." />
         @else
             <x-forms.input name="name" label="Nome" :value="$item?->name" maxlength="150" required />

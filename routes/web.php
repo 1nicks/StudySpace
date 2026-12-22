@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -48,6 +49,10 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::put('conta', [AccountController::class, 'update'])->name('account.update');
     Route::get('conta/foto', [AccountPhotoController::class, 'show'])->name('account.photo');
     Route::delete('conta/foto', [AccountPhotoController::class, 'destroy'])->name('account.photo.destroy');
+
+    // Exigem entrar na conta: o link sozinho não confirma nada. O nome verification.verify é o que o Laravel usa no e-mail.
+    Route::post('confirmar-email', [EmailVerificationController::class, 'send'])->middleware('throttle:5,60,confirmacao')->name('verification.send');
+    Route::get('confirmar-email/{id}/{hash}', [EmailVerificationController::class, 'verify'])->name('verification.verify');
 
     Route::get('disciplinas/{subject}', [StudentSubjectController::class, 'show'])->name('subjects.show');
     Route::get('materiais/{material}/arquivo', MaterialDownloadController::class)->name('materials.download');

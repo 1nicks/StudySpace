@@ -42,5 +42,6 @@ Os itens ficam em tabelas separadas da `materials`. Assim nenhuma consulta de ma
 
 ## 7. Referências
 
+- [009-confirmacao-de-email-e-limites.md](009-confirmacao-de-email-e-limites.md): confirmação de e-mail e limite de espaço, definidos depois.
 - [../02-regras-de-negocio.md](../02-regras-de-negocio.md)
 - [../features/materiais-pessoais/spec.md](../features/materiais-pessoais/spec.md)

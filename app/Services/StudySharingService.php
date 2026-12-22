@@ -6,6 +6,7 @@ use App\Enums\ShareStatus;
 use App\Models\StudyItem;
 use App\Models\StudyItemShare;
 use App\Models\User;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -28,7 +29,7 @@ class StudySharingService
      */
     public function firstSharedItem(User $user, StudyItem $item): ?StudyItem
     {
-        if (! $item->isAvailable() || ! $item->owner->is_active) {
+        if (! $user->hasVerifiedEmail() || ! $item->isAvailable() || ! $item->owner->is_active) {
             return null;
         }
 
@@ -61,8 +62,8 @@ class StudySharingService
      * Registra o convite. O retorno é o mesmo com ou sem conta no e-mail, para
      * que o formulário não sirva para descobrir quem usa o StudySpace.
      *
-     * O convite fica ligado à conta que existe agora. Sem conta, ele não passa
-     * para quem se cadastrar depois, porque o e-mail do cadastro não é verificado.
+     * O convite fica ligado à conta que existe agora, e só aparece para ela com o
+     * e-mail confirmado. Sem conta, ele não passa para quem se cadastrar depois.
      */
     public function invite(StudyItem $item, string $email): StudyItemShare
     {
@@ -91,11 +92,57 @@ class StudySharingService
         });
     }
 
-    public function changeStatus(StudyItemShare $share, ShareStatus $status): void
+    /**
+     * Muda a situação e devolve a anterior. A situação é relida com a linha
+     * bloqueada: quem chega depois de uma mudança simultânea encontra o convite
+     * como ele ficou, e um aceite não desfaz uma retirada.
+     *
+     * @throws ModelNotFoundException<StudyItemShare> quando a mudança não cabe mais. A resposta é 404, como na Policy.
+     */
+    public function changeStatus(StudyItemShare $share, ShareStatus $status): ShareStatus
     {
-        $share->status = $status;
-        $share->responded_at = now();
-        $share->save();
+        return DB::transaction(function () use ($share, $status) {
+            $current = StudyItemShare::whereKey($share->id)
+                ->whereIn('status', $status->allowedFrom())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $previous = $current->status;
+            $current->status = $status;
+            $current->responded_at = now();
+            $current->save();
+
+            return $previous;
+        });
+    }
+
+    /**
+     * Quantos convites pendingFor devolveria, em uma só consulta. O menu usa este
+     * número em todas as páginas.
+     */
+    public function pendingCountFor(User $user): int
+    {
+        if (! $user->hasVerifiedEmail()) {
+            return 0;
+        }
+
+        $query = StudyItemShare::query()
+            ->where('study_item_shares.user_id', $user->id)
+            ->where('study_item_shares.status', ShareStatus::Pending)
+            ->join('study_items as item', 'item.id', '=', 'study_item_shares.study_item_id')
+            ->whereNull('item.deleted_at')
+            ->join('users as owner', 'owner.id', '=', 'item.user_id')
+            ->where('owner.is_active', true);
+
+        // Uma pasta removida, em qualquer nível acima, também esconde o item.
+        for ($level = 1, $below = 'item'; $level <= StudyItemService::MAX_DEPTH; $level++) {
+            $folder = "folder_{$level}";
+            $query->leftJoin("study_items as {$folder}", "{$folder}.id", '=', "{$below}.parent_id")
+                ->whereNull("{$folder}.deleted_at");
+            $below = $folder;
+        }
+
+        return $query->count();
     }
 
     /**
@@ -119,6 +166,10 @@ class StudySharingService
      */
     private function receivedBy(User $user, ShareStatus $status): Collection
     {
+        if (! $user->hasVerifiedEmail()) {
+            return collect();
+        }
+
         return StudyItemShare::query()
             ->where('user_id', $user->id)
             ->where('status', $status)

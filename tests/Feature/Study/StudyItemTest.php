@@ -126,6 +126,56 @@ class StudyItemTest extends TestCase
         $this->get(route('study.create', [$this->subject, 'tipo' => 'video']))->assertNotFound();
     }
 
+    public function test_documento_que_passa_do_espaco_da_conta_e_recusado(): void
+    {
+        config(['studyspace.study_storage_quota_mb' => 1]);
+        $document = fn (int $bytes, ?User $owner = null) => StudyItem::factory()->document()
+            ->for($owner ?? $this->owner, 'owner')->for($this->subject)->create(['file_size' => $bytes]);
+        $upload = fn (int $kilobytes) => $this->post(route('study.store', $this->subject), [
+            'type' => 'document', 'file' => UploadedFile::fake()->create('Lista.pdf', $kilobytes, 'application/pdf'),
+        ]);
+
+        // Os removidos contam, os de outra pessoa não. Sobram 24 KB.
+        $document(500 * 1024);
+        $document(500 * 1024)->delete();
+        $document(900 * 1024, User::factory()->for($this->subject->course)->create());
+        $files = Storage::disk(MaterialFiles::DISK)->allFiles();
+
+        $upload(25)->assertSessionHasErrors(['file' => 'O arquivo não cabe no seu espaço de 1 MB. Você já usa 1000 KB, contando os documentos removidos.']);
+        $this->assertDatabaseMissing('study_items', ['name' => 'Lista']);
+        $this->assertSame($files, Storage::disk(MaterialFiles::DISK)->allFiles());
+
+        $upload(24)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('study_items', ['name' => 'Lista', 'user_id' => $this->owner->id]);
+        $upload(1)->assertSessionHasErrors('file');
+    }
+
+    public function test_espaco_cheio_nao_impede_pastas_notas_nem_o_uso_do_que_ja_existe(): void
+    {
+        config(['studyspace.study_storage_quota_mb' => 1]);
+        $document = StudyItem::factory()->document()->for($this->owner, 'owner')->for($this->subject)->create(['file_size' => 2 * 1024 * 1024]);
+
+        $this->post(route('study.store', $this->subject), ['type' => 'folder', 'name' => 'Provas'])->assertSessionHasNoErrors();
+        $this->post(route('study.store', $this->subject), ['type' => 'note', 'name' => 'Nota', 'content' => 'x'])->assertSessionHasNoErrors();
+        $this->put(route('study.items.update', $document), ['name' => 'Outro nome'])->assertSessionHasNoErrors();
+        $this->get(route('study.items.download', $document))->assertOk();
+        $this->patch(route('study.items.remove', $document))->assertRedirect();
+        $this->patch(route('study.items.restore', $document))->assertRedirect();
+
+        $this->assertFalse($document->refresh()->trashed());
+    }
+
+    public function test_formulario_de_documento_mostra_o_espaco_usado(): void
+    {
+        $form = route('study.create', [$this->subject, 'tipo' => 'documento']);
+        config(['studyspace.study_storage_quota_mb' => 300]);
+
+        $this->get($form)->assertOk()->assertSee('Você tem 300 MB para guardar documentos');
+
+        StudyItem::factory()->document()->for($this->owner, 'owner')->for($this->subject)->create(['file_size' => 3 * 1024 * 1024]);
+        $this->get($form)->assertOk()->assertSee('Você usa 3 MB dos 300 MB do seu espaço');
+    }
+
     public function test_pasta_de_destino_precisa_ser_do_proprio_dono_e_da_mesma_disciplina(): void
     {
         $removed = $this->folder('Removida');

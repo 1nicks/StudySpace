@@ -1,6 +1,16 @@
 <x-layout title="Compartilhados comigo">
     <x-page-header title="Compartilhados comigo" />
 
+    @unless ($emailVerified)
+        <x-empty-state title="Confirme o seu e-mail para ver o que compartilham com você">
+            <p>Os convites são feitos para o seu e-mail, {{ auth()->user()->email }}. Confirme que ele é seu, e tudo o que já foi compartilhado com você aparece aqui.</p>
+            <form method="POST" action="{{ route('verification.send') }}">
+                @csrf
+                <button type="submit" class="btn btn-primary">Enviar link de confirmação</button>
+            </form>
+        </x-empty-state>
+    @endunless
+
     @if ($invitations->isNotEmpty())
         <section class="study-area" aria-labelledby="convites">
             <div class="section-header">
@@ -61,7 +71,7 @@
                 @endforeach
             </ul>
         </section>
-    @elseif ($invitations->isEmpty())
+    @elseif ($emailVerified && $invitations->isEmpty())
         <x-empty-state title="Ninguém compartilhou nada com você ainda">
             <p>Quando alguém convidar o seu e-mail, {{ auth()->user()->email }}, o convite aparece aqui para você aceitar ou recusar.</p>
         </x-empty-state>

@@ -102,7 +102,7 @@ php artisan serve
 
 Endereço padrão: `http://localhost:8000` (conforme `APP_URL` do `.env`). Entre com o administrador e cadastre o primeiro curso. O cadastro de estudantes só abre quando existe um curso ativo.
 
-No ambiente local, o e-mail de redefinição de senha não é enviado. O link fica em `storage/logs/laravel.log`.
+No ambiente local, os e-mails de redefinição de senha e de confirmação não são enviados. Os links ficam em `storage/logs/laravel.log`.
 
 ### 8.1 Tamanho dos arquivos dos materiais
 

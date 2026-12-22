@@ -30,7 +30,7 @@ Fonte: instruções do projeto e `CLAUDE.md`. Ver [decisions/002-escolha-do-mari
 | `id` | inteiro autoincremental | chave primária |
 | `name` | string | obrigatório |
 | `email` | string | obrigatório, único |
-| `email_verified_at` | timestamp | nulo permitido, sem uso atual |
+| `email_verified_at` | timestamp | nulo enquanto o e-mail não é confirmado. Volta a ser nulo quando o e-mail muda |
 | `password` | string | obrigatório, hash |
 | `remember_token` | string | nulo permitido |
 | `role` | string(20) | `student` (padrão) ou `administrator`, indexado |

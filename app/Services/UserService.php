@@ -55,6 +55,12 @@ class UserService
 
         $user->name = $data['name'];
         $user->email = $data['email'];
+
+        // A confirmação vale para o endereço, não para a conta.
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
         $user->role = $role;
         $user->course_id = $role === UserRole::Student ? ($data['course_id'] ?? null) : null;
         $user->save();

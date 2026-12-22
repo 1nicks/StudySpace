@@ -38,18 +38,16 @@ class StudyItemAccessController extends Controller
         $this->sharing->invite($item, $email);
 
         return redirect()->route('study.access.index', $item)
-            ->with('status', "Convite registrado para {$email}. Se a pessoa já tiver conta, ele aparece no StudySpace dela.");
+            ->with('status', "Convite registrado para {$email}. Se a pessoa já tiver conta, com o e-mail confirmado, ele aparece no StudySpace dela.");
     }
 
     public function revoke(StudyItem $item, StudyItemShare $share): RedirectResponse
     {
         Gate::authorize('manage', $item);
-        abort_unless(in_array($share->status, [ShareStatus::Pending, ShareStatus::Accepted], true), 404);
 
-        $wasPending = $share->status === ShareStatus::Pending;
-        $this->sharing->changeStatus($share, ShareStatus::Revoked);
+        $previous = $this->sharing->changeStatus($share, ShareStatus::Revoked);
 
         return redirect()->route('study.access.index', $item)
-            ->with('status', $wasPending ? 'Convite cancelado.' : 'Acesso retirado.');
+            ->with('status', $previous === ShareStatus::Pending ? 'Convite cancelado.' : 'Acesso retirado.');
     }
 }

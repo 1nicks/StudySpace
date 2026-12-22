@@ -45,12 +45,13 @@ A disciplina estar ativa e ser do curso do estudante.
 
 ## 9. Regras de negócio
 
-RN-20 a RN-23 de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md), com estes detalhes:
+RN-20 a RN-25 de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md), com estes detalhes:
 
 ### 9.1 Itens
 
 - Nome obrigatório, com até 150 caracteres. No envio de documento, em branco, vale o nome do arquivo.
 - Documentos seguem os formatos e o limite dos [materiais padrão](../materiais/spec.md). O arquivo é sempre baixado, com o nome atual do item.
+- Cada conta tem 500 MB para documentos, somando todas as disciplinas. Os removidos contam, porque o arquivo continua guardado. O valor fica em `STUDY_STORAGE_QUOTA_MB`. Pastas e notas não contam.
 - Notas têm até 20.000 caracteres, sem formatação. Quebras de linha e recuos são mantidos.
 - Até 5 pastas, uma dentro da outra. Uma pasta não entra nela mesma nem em algo que está dentro dela.
 - Um item só muda de lugar dentro da mesma disciplina. O tipo e o arquivo não mudam depois de criados.
@@ -64,6 +65,7 @@ RN-20 a RN-23 de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md),
 ### 9.3 Acesso
 
 - Sem convite aceito, qualquer endereço de um item responde "Página não encontrada", como se ele não existisse. Isso vale para o administrador e para o endereço de download.
+- Quem não confirmou o e-mail da conta não vê convites nem o que já tinha aceitado. Ao confirmar, encontra tudo como estava.
 - O convite para uma pasta cobre tudo o que está nela, inclusive o que entrar depois. O que sai da pasta deixa de ser visto.
 - Quem foi convidado não vê o nome das pastas acima do item compartilhado.
 - Quem aceitou vê e baixa. Não edita, não remove, não convida e não vê quem mais tem acesso.
@@ -72,10 +74,11 @@ RN-20 a RN-23 de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md),
 ### 9.4 Convites
 
 - A resposta ao dono é a mesma com ou sem conta no e-mail informado. O nome da pessoa só aparece depois do aceite.
-- O convite fica ligado à conta que existe naquele momento. Sem conta, ele não passa para quem se cadastrar depois com o mesmo e-mail, porque o e-mail do cadastro não é verificado. O dono convida de novo.
+- O convite fica ligado à conta que existe naquele momento. Sem conta, ele não passa para quem se cadastrar depois com o mesmo e-mail. O dono convida de novo.
+- O convite só aparece para quem confirmou o e-mail da conta (RN-24). Para o dono, ele continua como aguardando resposta, sem revelar que a conta existe.
 - Antes de aceitar, a pessoa vê o nome e o tipo do item, a disciplina, e o nome e o e-mail de quem convidou. O conteúdo não.
 - O menu mostra quantos convites esperam resposta.
-- Quem recusou, saiu ou perdeu o acesso só volta com um novo convite.
+- Quem recusou, saiu ou perdeu o acesso só volta com um novo convite. Um aceite feito ao mesmo tempo que a retirada não a desfaz.
 - Limite de 30 convites por hora para cada pessoa.
 
 ## 10. Fluxos principais
@@ -96,6 +99,7 @@ RN-20 a RN-23 de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md),
 - Campo inválido, formato não aceito, arquivo acima do limite e pasta de destino que não é do dono voltam para o formulário com a mensagem no campo.
 - Envio acima do limite do PHP mostra a página "Arquivo grande demais".
 - O próprio e-mail não é aceito no convite.
+- Documento que não cabe no espaço da conta volta para o formulário com o limite e o espaço usado, e nada é gravado.
 
 ## 13. Permissões necessárias
 
@@ -120,5 +124,4 @@ Os cenários e os testes que os cobrem estão em [test-cases.md](test-cases.md).
 ## 17. Pendências de definição
 
 - Aviso de convite por e-mail, que depende da configuração de envio.
-- Limite de espaço por pessoa.
-- Exclusão definitiva dos itens removidos.
+- Exclusão definitiva dos itens removidos. Sem ela, quem enche o espaço não consegue liberá-lo.

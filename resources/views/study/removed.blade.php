@@ -7,7 +7,7 @@
             <p>O que você remover fica guardado aqui, e pode voltar quando você quiser.</p>
         </x-empty-state>
     @else
-        <p>Só você vê esta lista. Ao restaurar, o item volta para o lugar em que estava, e quem tinha acesso volta a ver.</p>
+        <p>Só você vê esta lista. Ao restaurar, o item volta para o lugar em que estava, e quem tinha acesso volta a ver. Os documentos daqui continuam ocupando o seu espaço.</p>
 
         <ul class="item-list">
             @foreach ($items as $item)

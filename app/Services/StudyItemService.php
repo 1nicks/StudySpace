@@ -25,6 +25,23 @@ class StudyItemService
     public const MAX_DEPTH = 5;
 
     /**
+     * Espaço de cada conta para documentos, em bytes.
+     */
+    public static function quotaBytes(): int
+    {
+        return config('studyspace.study_storage_quota_mb') * 1024 * 1024;
+    }
+
+    /**
+     * Quanto os documentos da pessoa ocupam, em todas as disciplinas. Os removidos
+     * contam, porque o arquivo continua no disco e pode ser restaurado.
+     */
+    public function usedBytes(User $owner): int
+    {
+        return (int) StudyItem::withTrashed()->whereBelongsTo($owner, 'owner')->sum('file_size');
+    }
+
+    /**
      * Pastas em que o item pode ficar, no formato [id => caminho].
      *
      * Ficam de fora as pastas removidas, a própria pasta movida, o que está
@@ -125,6 +142,7 @@ class StudyItemService
             }
 
             if ($item->isDocument() && ! $item->exists) {
+                $this->ensureFits($item->owner, $data['file']);
                 $item->forceFill(MaterialFiles::store($data['file'], 'study-items'));
             }
 
@@ -143,8 +161,22 @@ class StudyItemService
     }
 
     /**
-     * Faz uma mudança de lugar por vez para cada dono. Sem isso, dois pedidos
-     * simultâneos poderiam colocar uma pasta dentro da outra.
+     * Precisa rodar com o dono bloqueado, para dois envios simultâneos não
+     * usarem o mesmo espaço livre.
+     */
+    private function ensureFits(User $owner, UploadedFile $file): void
+    {
+        $used = $this->usedBytes($owner);
+
+        if ($used + $file->getSize() > self::quotaBytes()) {
+            throw ValidationException::withMessages(['file' => 'O arquivo não cabe no seu espaço de '.MaterialFiles::formatSize(self::quotaBytes())
+                .'. Você já usa '.MaterialFiles::formatSize($used).', contando os documentos removidos.']);
+        }
+    }
+
+    /**
+     * Faz uma gravação por vez para cada dono. Sem isso, dois pedidos simultâneos
+     * poderiam colocar uma pasta dentro da outra ou passar do limite de espaço.
      *
      * @template T
      *

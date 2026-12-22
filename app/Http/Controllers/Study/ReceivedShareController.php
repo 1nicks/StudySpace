@@ -21,6 +21,7 @@ class ReceivedShareController extends Controller
     public function index(Request $request): View
     {
         return view('study.shared', [
+            'emailVerified' => $request->user()->hasVerifiedEmail(),
             'invitations' => $this->sharing->pendingFor($request->user()),
             'shares' => $this->sharing->acceptedFor($request->user()),
         ]);

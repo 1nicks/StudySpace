@@ -11,6 +11,22 @@ enum ShareStatus: string
     case Left = 'left';
 
     /**
+     * Situações que podem passar para esta. Um convite só volta a esperar
+     * resposta quando o dono convida de novo, em StudySharingService::invite.
+     *
+     * @return array<int, self>
+     */
+    public function allowedFrom(): array
+    {
+        return match ($this) {
+            self::Accepted, self::Declined => [self::Pending],
+            self::Left => [self::Accepted],
+            self::Revoked => [self::Pending, self::Accepted],
+            self::Pending => [],
+        };
+    }
+
+    /**
      * Situação como o dono do item a vê.
      */
     public function label(): string

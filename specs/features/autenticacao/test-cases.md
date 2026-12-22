@@ -15,5 +15,14 @@
 | TC-AUT-09 | Cadastro ignora perfil enviado na requisição | `RegistrationTest::test_cadastro_ignora_perfil_enviado_na_requisicao` |
 | TC-AUT-10 | Mensagens em português | `RegistrationTest::test_cadastro_exige_os_campos_obrigatorios_com_mensagens_em_portugues` |
 | TC-AUT-11 | Comando cria o primeiro administrador | `CreateAdministratorTest::test_comando_cria_administrador` |
+| TC-AUT-12 | Erros em várias contas bloqueiam o IP | `AuthenticationTest::test_erros_em_varias_contas_bloqueiam_o_ip` |
+| TC-AUT-13 | Bloqueio do IP acaba depois do período | `AuthenticationTest::test_bloqueio_do_ip_acaba_depois_do_periodo` |
+| TC-AUT-14 | Entrar na própria conta não zera o limite do IP | `AuthenticationTest::test_entrar_na_propria_conta_nao_zera_o_limite_do_ip` |
+| TC-AUT-15 | Cadastro envia o link, e o link confirma a conta | `EmailVerificationTest::test_cadastro_envia_o_link_em_portugues_e_o_link_confirma_a_conta` |
+| TC-AUT-16 | Falha no envio não impede o cadastro | `EmailVerificationTest::test_falha_no_envio_nao_impede_o_cadastro_e_fica_registrada` |
+| TC-AUT-17 | Pessoa pede outro link | `EmailVerificationTest::test_pessoa_pede_outro_link_e_quem_ja_confirmou_nao_recebe` |
+| TC-AUT-18 | Limite de pedidos de link por hora | `EmailVerificationTest::test_pedidos_de_link_tem_limite_por_hora` |
+| TC-AUT-19 | Link vencido, alterado ou de outra conta não confirma | `EmailVerificationTest::test_link_vencido_alterado_ou_de_outra_conta_nao_confirma` |
+| TC-AUT-20 | Link aberto sem entrar pede a entrada | `EmailVerificationTest::test_link_aberto_sem_entrar_pede_a_entrada_e_depois_confirma` |
 
-A verificação de e-mail, prevista como TC-AUT-06 na versão preliminar, saiu porque não é exigida. O Laravel desativa a checagem de CSRF durante os testes, por isso a suíte confere apenas a presença do token no formulário de entrada.
+O Laravel desativa a checagem de CSRF durante os testes, por isso a suíte confere apenas a presença do token no formulário de entrada.

@@ -31,10 +31,12 @@ As regras de contas, perfis, cursos, disciplinas, usuários, progresso do estuda
 | RN-21 | O dono pode convidar outros usuários para um item. O convidado só vê depois de aceitar. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
 | RN-22 | Quem aceita um convite vê e baixa, mas não altera. O convite para uma pasta vale para tudo o que está nela, agora e depois. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
 | RN-23 | Item pessoal não é excluído. O dono remove e pode restaurar, e o acesso de outras pessoas fica suspenso enquanto isso. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
+| RN-24 | Só quem confirmou o e-mail da conta recebe convites e abre o que foi compartilhado. A confirmação não é exigida para entrar. | Confirmado | [DEC-009](decisions/009-confirmacao-de-email-e-limites.md) |
+| RN-25 | Cada conta tem um limite de espaço para documentos pessoais, e os removidos contam. | Confirmado | [DEC-009](decisions/009-confirmacao-de-email-e-limites.md) |
 
 ## 3. Regras de domínio pendentes de definição
 
-- **Materiais pessoais:** aviso de convite por e-mail, limite de espaço por pessoa e exclusão definitiva.
+- **Materiais pessoais:** aviso de convite por e-mail e exclusão definitiva, sem a qual quem enche o espaço (RN-25) não consegue liberá-lo.
 - **Disciplinas:** pré-requisitos. Hoje não existem na plataforma e não limitam a marcação (RN-16).
 - **Progresso do estudante:** notas, datas de conclusão e reprovações.
 - **Usuários:** tratamento de pedidos de exclusão de dados pessoais.
@@ -45,7 +47,7 @@ As regras de contas, perfis, cursos, disciplinas, usuários, progresso do estuda
 | Código | Ambiguidade | Situação |
 |---|---|---|
 | AMB-01 | Significado de "organização independente por curso". | Resolvida: cada curso tem as próprias disciplinas e os próprios estudantes (RN-11 e RN-12) |
-| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Resolvida para os materiais padrão (RN-17 a RN-19). E para os pessoais (RN-20 a RN-23) |
+| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Resolvida para os materiais padrão (RN-17 a RN-19). E para os pessoais (RN-20 a RN-25) |
 | AMB-03 | Perfis existentes e atribuição de permissões. | Resolvida: RN-09 e [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
 
 ## 5. Regras técnicas aplicáveis ao domínio
