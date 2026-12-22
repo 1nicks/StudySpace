@@ -32,11 +32,9 @@ A decisão já estava estabelecida, não havendo registro textual de alternativa
 ## 6. Consequências
 
 - O ambiente local deve operar com MariaDB 11.4.12, mesma versão de produção.
-- `config/database.php` define as conexões `mysql` e `mariadb` com charset `utf8mb4` e collation `utf8mb4_unicode_ci`; o `.env` local usa `DB_CONNECTION=mysql` (DIV-06 em [../04-arquitetura.md](../04-arquitetura.md)).
-- O `.env.example` aponta para SQLite (DIV-04), divergente da decisão.
-- A configuração de testes (`phpunit.xml`) usa SQLite em memória (DIV-05), divergente da regra de paridade com produção.
-- As migrations padrão do Laravel não declaram explicitamente o mecanismo InnoDB; o `engine` das conexões está como `null` (padrão do servidor). Ponto pendente de verificação.
-- Somente as tabelas padrão do Laravel existem; o modelo de dados de domínio está pendente de definição ([../05-banco-de-dados.md](../05-banco-de-dados.md)).
+- `config/database.php` usa a conexão `mariadb` por padrão, com InnoDB, charset `utf8mb4` e collation `utf8mb4_unicode_ci`. O `.env.example` segue a mesma decisão.
+- Os testes rodam em SQLite na máquina local e em MariaDB 11.4.12 no GitHub Actions.
+- O modelo de dados está em [../05-banco-de-dados.md](../05-banco-de-dados.md).
 
 ## 7. Referências
 

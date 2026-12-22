@@ -14,24 +14,21 @@ A estrutura e o fluxo de trabalho são definidos em [decisions/004-organizacao-d
 
 | Funcionalidade | Pasta | Status da especificação | Implementação |
 |---|---|---|---|
-| Autenticação | [autenticacao/](autenticacao/spec.md) | Preliminar — pendente de definição | Não implementada |
-| Cursos | [cursos/](cursos/spec.md) | Preliminar — pendente de definição | Não implementada |
-| Disciplinas | [disciplinas/](disciplinas/spec.md) | Preliminar — pendente de definição | Não implementada |
-| Usuários | [usuarios/](usuarios/spec.md) | Preliminar — pendente de definição | Não implementada |
+| Autenticação | [autenticacao/](autenticacao/spec.md) | Aprovada | Implementada |
+| Cursos | [cursos/](cursos/spec.md) | Aprovada | Implementada |
+| Disciplinas | [disciplinas/](disciplinas/spec.md) | Aprovada | Implementada |
+| Usuários | [usuarios/](usuarios/spec.md) | Aprovada | Implementada |
 
-Nenhuma dessas funcionalidades está implementada no repositório (que contém apenas o esqueleto Laravel). As especificações registram apenas o escopo confirmado e as regras estabelecidas; o restante está marcado como **Pendente de definição**.
-
-Demais áreas declaradas como escopo (organização dos conteúdos, recursos de estudo, administração da plataforma) ainda não possuem pasta de funcionalidade porque não há definição suficiente para individualizá-las — ver [00-visao-geral.md](../00-visao-geral.md) e [02-regras-de-negocio.md](../02-regras-de-negocio.md).
+Organização dos conteúdos e recursos de estudo ainda não têm definição suficiente para uma pasta própria. Ver [02-regras-de-negocio.md](../02-regras-de-negocio.md).
 
 ## 3. Próximos passos
 
-Antes de implementar qualquer funcionalidade:
+Antes de implementar uma nova funcionalidade:
 
-1. Resolver as pendências de definição registradas em cada `spec.md` e em [02-regras-de-negocio.md](../02-regras-de-negocio.md), [03-perfis-e-permissoes.md](../03-perfis-e-permissoes.md) e [decisions/003-padrao-de-autenticacao.md](../decisions/003-padrao-de-autenticacao.md).
-2. Aprovar a especificação (`spec.md`).
-3. Detalhar e aprovar o plano (`plan.md`).
-4. Implementar somente o escopo aprovado.
-5. Atualizar `test-cases.md` e executar os testes.
+1. Definir as regras e aprovar o `spec.md`.
+2. Detalhar e aprovar o `plan.md`.
+3. Implementar somente o escopo aprovado.
+4. Atualizar `test-cases.md` e executar os testes.
 
 ## 4. Padrão de `spec.md`
 

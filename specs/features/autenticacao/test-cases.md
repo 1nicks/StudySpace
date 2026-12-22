@@ -1,32 +1,19 @@
 # Casos de Teste — Autenticação
 
-> **Status:** Pendente de definição. A funcionalidade não está implementada e as regras de autenticação ainda não foram definidas, portanto não há casos executáveis.
+> **Status:** Automatizados em `tests/Feature/Auth` e `tests/Feature/Console`.
 
-## 1. Casos de teste previstos
-
-Os cenários abaixo deverão ser detalhados após a aprovação de [spec.md](spec.md) e de [../../decisions/003-padrao-de-autenticacao.md](../../decisions/003-padrao-de-autenticacao.md).
-
-| Código | Cenário | Status |
+| Código | Cenário e resultado esperado | Teste |
 |---|---|---|
-| TC-AUT-01 | Cadastro de usuário conforme fluxo definido | Pendente de definição |
-| TC-AUT-02 | Login com credenciais válidas | Pendente de definição |
-| TC-AUT-03 | Login com credenciais inválidas | Pendente de definição |
-| TC-AUT-04 | Logout e invalidação de sessão | Pendente de definição |
-| TC-AUT-05 | Recuperação e redefinição de senha | Pendente de definição |
-| TC-AUT-06 | Verificação de e-mail (se obrigatória) | Pendente de definição |
-| TC-AUT-07 | Acesso a área protegida sem autenticação deve ser negado | Pendente de definição |
-| TC-AUT-08 | Acesso a área protegida com perfil sem permissão deve ser negado | Pendente de definição |
-| TC-AUT-09 | Validação de entradas e preservação de CSRF | Pendente de definição |
-| TC-AUT-10 | Mensagens e telas em português brasileiro | Pendente de definição |
+| TC-AUT-01 | Estudante cria a própria conta e entra | `RegistrationTest::test_estudante_cria_a_propria_conta_e_entra` |
+| TC-AUT-02 | Entrada com credenciais válidas | `AuthenticationTest::test_usuario_entra_com_credenciais_validas` |
+| TC-AUT-03 | Entrada com credenciais inválidas é recusada | `AuthenticationTest::test_credenciais_invalidas_sao_recusadas_com_a_mesma_mensagem` |
+| TC-AUT-04 | Saída encerra o acesso | `AuthenticationTest::test_usuario_sai_e_perde_o_acesso` |
+| TC-AUT-05 | Redefinição de senha com link válido | `PasswordResetTest::test_usuario_cria_nova_senha_com_link_valido` |
+| TC-AUT-06 | Bloqueio depois de cinco tentativas | `AuthenticationTest::test_entrada_e_bloqueada_depois_de_cinco_tentativas` |
+| TC-AUT-07 | Área protegida exige entrada | `AuthenticationTest::test_area_protegida_exige_entrada` |
+| TC-AUT-08 | Conta inativa não entra, e a sessão aberta é encerrada | `AuthenticationTest::test_sessao_de_quem_foi_inativado_e_encerrada` |
+| TC-AUT-09 | Cadastro ignora perfil enviado na requisição | `RegistrationTest::test_cadastro_ignora_perfil_enviado_na_requisicao` |
+| TC-AUT-10 | Mensagens em português | `RegistrationTest::test_cadastro_exige_os_campos_obrigatorios_com_mensagens_em_portugues` |
+| TC-AUT-11 | Comando cria o primeiro administrador | `CreateAdministratorTest::test_comando_cria_administrador` |
 
-## 2. Requisitos de teste aplicáveis
-
-- Testes de permissões e autorizações são obrigatórios.
-- Cobrir cenários alternativos e situações de erro.
-- Seguir [.claude/rules/tests.md](../../../.claude/rules/tests.md).
-- Não expor credenciais reais nos testes.
-
-## 3. Pendências
-
-- Definir fluxos e regras para transformar os cenários em casos com dados, passos e resultados esperados.
-- Definir a estratégia de testes de banco (DIV-05 em [../../04-arquitetura.md](../../04-arquitetura.md)).
+A verificação de e-mail, prevista como TC-AUT-06 na versão preliminar, saiu porque não é exigida. O Laravel desativa a checagem de CSRF durante os testes, por isso a suíte confere apenas a presença do token no formulário de entrada.

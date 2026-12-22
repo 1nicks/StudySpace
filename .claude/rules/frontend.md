@@ -14,15 +14,9 @@ Ver [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md) e [../../spec
 
 Não introduzir novas bibliotecas ou tecnologias de interface sem justificativa e aprovação.
 
-## 2. Divergência atual do projeto
+## 2. Estado atual
 
-O repositório contém apenas o esqueleto Laravel com **Tailwind CSS 4** configurado (`package.json`, `resources/css/app.css`, `vite.config.js`) e a página padrão do Laravel em `resources/views/welcome.blade.php`. Bootstrap 5 e jQuery 4.x não estão instalados.
-
-A divergência está registrada (DIV-01, DIV-02 e DIV-10 em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md)) e **pendente de decisão**. Até que seja resolvida:
-
-- não ampliar o uso de Tailwind em novas telas sem decisão registrada;
-- não presumir que o esqueleto atual representa a identidade visual do StudySpace;
-- não instalar dependências para corrigir a divergência sem aprovação.
+Bootstrap 5 e jQuery 4 estão instalados, e o Tailwind foi removido. O layout e os componentes ficam em `resources/views/components`. Reutilize-os antes de criar marcação nova.
 
 ## 3. Identidade visual
 
@@ -36,7 +30,7 @@ Convenções:
 
 - Utilizar as variáveis CSS (`--bg`, `--surface`, `--text`, `--primary`, `--secondary`) em vez de repetir valores hexadecimais.
 - O tema é selecionado pelo atributo `data-theme` (`dark` ou `light`) em `:root`.
-- Esses tokens ainda não estão aplicados em `resources/css/app.css` (pendente da reconciliação DIV-01).
+- Os tokens ficam em `resources/css/app.css`, ligados às variáveis do Bootstrap. Para texto e botões, use `--primary-strong`, que garante contraste nos dois temas.
 
 Princípios:
 
@@ -47,7 +41,7 @@ Princípios:
 - Não utilizar emojis na interface.
 - Não alterar a identidade visual sem necessidade.
 
-Tipografia, tema padrão, catálogo de componentes, ícones e logo estão **pendentes de definição**.
+O tema segue a preferência do sistema. Tipografia da marca, ícones e logo estão **pendentes de definição**.
 
 ## 4. Estrutura e padrões
 

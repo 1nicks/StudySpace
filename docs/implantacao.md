@@ -7,7 +7,7 @@
 O projeto **não possui processo de implantação definido**. Foram verificados no repositório e não existem:
 
 - `Dockerfile` ou arquivos de container;
-- pipeline de CI/CD (por exemplo, workflows em `.github/`);
+- publicação automática (o GitHub Actions apenas executa os testes);
 - arquivo `.env.production` ou `.env.production.example`;
 - documentação ou script de deploy;
 - configuração de servidor web, PHP-FPM, fila ou agendador;
@@ -22,10 +22,10 @@ Conforme as instruções do projeto, procedimentos só devem ser documentados qu
 | PHP | 8.4.29 definido; o servidor de produção deve atender a essa versão |
 | Laravel | 13 (`composer.json` exige `^8.3` e `^13.17`) |
 | Banco de dados | MariaDB 11.4.12, InnoDB, `utf8mb4`, `utf8mb4_unicode_ci`; produção deve usar a mesma versão do ambiente local |
-| Fuso e idioma | `America/Sao_Paulo` e `pt_BR` definidos, mas `config/app.php` mantém `timezone` fixo em `UTC` (DIV-03) — pendente de correção |
+| Fuso e idioma | `America/Sao_Paulo` e `pt_BR` padrões em `config/app.php` |
 | Sessão, cache e fila | `.env` local usa `database` para sessão, cache e fila (`sessions`, `cache`, `jobs`), o que exige essas tabelas no banco de produção |
 | Armazenamento de arquivos | `FILESYSTEM_DISK=local` no `.env` local; `config/filesystems.php` contém disco `local` e `s3` — estratégia de produção pendente |
-| E-mail | `.env` local usa `MAIL_MAILER=log` e remetente `noreply@studyspace.local`; configuração de produção pendente |
+| E-mail | A redefinição de senha depende dele. `.env` local usa `MAIL_MAILER=log` e remetente `noreply@studyspace.local`; configuração de produção pendente |
 | Build de recursos | `npm run build` gera `public/build` (ignorado pelo Git); o processo precisa garantir o build no deploy |
 | Dependências | `vendor/` é ignorado pelo Git; o deploy precisa instalar dependências via Composer |
 | Ambiente | `.env` é ignorado pelo Git; variáveis de produção devem ser fornecidas pelo servidor |
@@ -44,7 +44,7 @@ Conforme as instruções do projeto, procedimentos só devem ser documentados qu
 | IMP-08 | Monitoramento, logs, alertas e política de retenção | Este documento |
 | IMP-09 | Política de backup, recuperação e janela de manutenção | Este documento |
 | IMP-10 | Processo de rollback | Este documento |
-| IMP-11 | Resolução das divergências DIV-01 a DIV-10 antes da publicação | [../specs/04-arquitetura.md](../specs/04-arquitetura.md) |
+| IMP-11 | Resolução das divergências que restam (DIV-07 e DIV-08) | [../specs/04-arquitetura.md](../specs/04-arquitetura.md) |
 
 ## 4. Observação
 

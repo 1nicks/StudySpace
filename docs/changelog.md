@@ -3,6 +3,31 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Primeira versão] — 22/12/2026
+
+### Adicionado
+
+- Cadastro do próprio estudante, entrada, saída e redefinição de senha.
+- Perfis de estudante e administrador, com Policies.
+- Gestão de cursos, disciplinas e usuários, com inativação no lugar de exclusão.
+- Painel do estudante, com as disciplinas do curso por período, e painel do administrador.
+- Comando `php artisan studyspace:criar-admin`.
+- Temas claro e escuro, conforme a preferência do sistema.
+- Mensagens do framework e páginas de erro em português.
+- Testes automatizados no GitHub Actions, em MariaDB 11.4.12 e SQLite.
+- Decisão [DEC-005](../specs/decisions/005-regras-iniciais-do-dominio.md).
+
+### Alterado
+
+- Bootstrap 5 e jQuery 4 no lugar do Tailwind.
+- Configuração padrão em `pt_BR`, `America/Sao_Paulo` e MariaDB com InnoDB.
+- Especificações, README e documentação atualizados conforme a implementação.
+
+### Removido
+
+- Página inicial e testes de exemplo do Laravel.
+- Usuário de teste do `DatabaseSeeder`.
+
 ## [Documentação inicial] — 22/12/2026
 
 ### Adicionado

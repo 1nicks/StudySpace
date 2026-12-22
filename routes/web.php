@@ -1,7 +1,50 @@
 <?php
 
+use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\SubjectController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::resourceVerbs(['create' => 'cadastrar', 'edit' => 'editar']);
+
+Route::view('/', 'home')->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::get('cadastro', [RegisterController::class, 'create'])->name('register');
+    Route::post('cadastro', [RegisterController::class, 'store'])->middleware('throttle:10,1')->name('register.store');
+
+    Route::get('entrar', [LoginController::class, 'create'])->name('login');
+    Route::post('entrar', [LoginController::class, 'store'])->name('login.store');
+
+    Route::get('esqueci-a-senha', [ForgotPasswordController::class, 'create'])->name('password.request');
+    Route::post('esqueci-a-senha', [ForgotPasswordController::class, 'store'])->middleware('throttle:6,1')->name('password.email');
+
+    Route::get('redefinir-senha/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
+    Route::post('redefinir-senha', [ResetPasswordController::class, 'store'])->middleware('throttle:6,1')->name('password.update');
+});
+
+Route::post('sair', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('painel', DashboardController::class)->name('dashboard');
+
+    // Sem rota de exclusão: registros são apenas inativados.
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::resource('cursos', CourseController::class)
+            ->except(['show', 'destroy'])->parameters(['cursos' => 'course'])->names('courses');
+        Route::patch('cursos/{course}/situacao', [CourseController::class, 'updateStatus'])->name('courses.status');
+
+        Route::resource('disciplinas', SubjectController::class)
+            ->except(['show', 'destroy'])->parameters(['disciplinas' => 'subject'])->names('subjects');
+        Route::patch('disciplinas/{subject}/situacao', [SubjectController::class, 'updateStatus'])->name('subjects.status');
+
+        Route::resource('usuarios', UserController::class)
+            ->except(['show', 'destroy'])->parameters(['usuarios' => 'user'])->names('users');
+        Route::patch('usuarios/{user}/situacao', [UserController::class, 'updateStatus'])->name('users.status');
+    });
 });

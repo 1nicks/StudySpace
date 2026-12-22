@@ -33,7 +33,7 @@ A decisão já estava estabelecida antes da documentação, não havendo registr
 
 - A aplicação segue as convenções oficiais do Laravel: Eloquent ORM, migrations, Form Requests, Policies e componentes Blade.
 - `composer.json` declara `php: ^8.3` e `laravel/framework: ^13.17`, compatíveis com PHP 8.4.29, porém sem fixar exatamente a versão definida (ver DIV-07 em [../04-arquitetura.md](../04-arquitetura.md)).
-- O diretório `app/` contém apenas o modelo `User` padrão, a classe base de controlador e o `AppServiceProvider`; não há funcionalidades de negócio implementadas.
+- A organização do código está em [../04-arquitetura.md](../04-arquitetura.md).
 - `AGENTS.md` ainda contém instruções padrão do Laravel Boost, cujo pacote `laravel/boost` não está instalado em `composer.json` (DIV-07).
 - Novas tecnologias ou dependências não devem ser introduzidas sem justificativa técnica.
 

@@ -26,25 +26,24 @@ Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md) e [../.
 - Preservar a integridade dos dados.
 - Utilizar transações quando necessário.
 - Nomear tabelas e colunas conforme as convenções do Laravel (tabelas em plural, chaves estrangeiras `*_id`, timestamps `created_at`/`updated_at`).
-- Não presumir curso único: o modelo deve suportar organização independente por curso, conforme RN-01 a RN-03 em [../../specs/02-regras-de-negocio.md](../../specs/02-regras-de-negocio.md). O modelo concreto de cursos, disciplinas, vínculos e conteúdos está pendente de definição.
+- Não presumir curso único: o modelo deve suportar organização independente por curso, conforme RN-01 a RN-03 em [../../specs/02-regras-de-negocio.md](../../specs/02-regras-de-negocio.md). O modelo de conteúdos está pendente de definição.
 - Não criar tabelas, colunas ou relacionamentos sem requisito especificado.
 
 ## 4. Charset e engine
 
 - Garantir que tabelas e colunas utilizem `utf8mb4` / `utf8mb4_unicode_ci`.
 - Garantir o uso de InnoDB.
-- Observação: as migrations padrão atuais não declaram `engine` explicitamente e a configuração de conexão mantém `engine` como `null`; ponto pendente de verificação.
+- `config/database.php` declara InnoDB nas conexões `mysql` e `mariadb`.
 
-## 5. Ambientes e divergências
+## 5. Ambientes
 
-- O `.env` local usa `DB_CONNECTION=mysql` apesar de o SGBD definido ser MariaDB; `config/database.php` disponibiliza a conexão `mariadb` (DIV-06).
-- O `.env.example` aponta para SQLite (DIV-04).
-- Os testes usam SQLite em memória (`phpunit.xml`), divergente da regra de paridade com produção (DIV-05).
-- Essas divergências estão registradas em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md) e **pendentes de decisão**. Não alterar configurações sem autorização.
+- `.env.example` e a configuração padrão usam a conexão `mariadb`.
+- `phpunit.xml` usa SQLite em memória na máquina local. O GitHub Actions também testa em MariaDB 11.4.12, então as migrations precisam funcionar nos dois.
+- Não alterar configurações sem autorização.
 
 ## 6. Estado atual
 
-Somente as tabelas padrão do Laravel existem (`users`, `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`). Não há tabelas de domínio do StudySpace.
+Além das tabelas padrão do Laravel, existem `courses` e `subjects`, e `users` tem `role`, `is_active` e `course_id`. Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md).
 
 ## 7. Segurança das credenciais
 

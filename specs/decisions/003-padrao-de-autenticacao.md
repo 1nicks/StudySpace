@@ -10,39 +10,29 @@ Padrão de autenticação da plataforma
 
 ## 3. Contexto
 
-O projeto possui apenas a estrutura padrão de autenticação do Laravel: modelo `User`, tabelas `users`, `password_reset_tokens` e `sessions`, e o guard `web` com driver `session` em `config/auth.php`. Não há rotas, controladores, telas ou pacotes de autenticação instalados. A página inicial padrão referencia rotas `login`/`register` que não existem.
+O projeto tinha apenas a estrutura padrão do Laravel: modelo `User`, tabelas de apoio e o guard `web` com driver `session`. Os starter kits oficiais trazem Tailwind e outras dependências fora da stack definida.
 
 ## 4. Decisão tomada
 
-**Pendente de definição.**
+- Implementação própria sobre os recursos do Laravel, sem starter kit nem pacote adicional.
+- Cadastro feito pelo próprio estudante, com e-mail e senha.
+- Redefinição de senha por link enviado ao e-mail.
+- Verificação de e-mail não obrigatória.
+- Primeiro administrador criado por comando no terminal.
 
-Nenhuma decisão foi registrada sobre o padrão de autenticação. Este documento existe como registro da pendência e não deve ser interpretado como decisão tomada.
+**Status:** aprovada em 22/12/2026.
 
 ## 5. Justificativa
 
-Não aplicável enquanto pendente.
+Mantém a stack definida e aproveita os mecanismos de segurança do framework: hash de senha, CSRF, limite de tentativas e renovação de sessão.
 
 ## 6. Consequências
 
-Enquanto a decisão não for tomada:
-
-- não é possível implementar cadastro, login, logout, recuperação de senha ou verificação de e-mail;
-- qualquer funcionalidade que dependa de usuário autenticado permanece bloqueada;
-- não devem ser instalados kits de autenticação ou pacotes relacionados sem definição e aprovação.
-
-Itens que precisam ser definidos:
-
-- mecanismo adotado (starter kit oficial do Laravel ou implementação própria);
-- fluxo de cadastro (auto-cadastro ou criação por administrador);
-- fluxo de login e logout;
-- recuperação e redefinição de senha;
-- verificação de e-mail (obrigatória ou não);
-- regras de sessão e "lembrar-me";
-- vínculo do usuário autenticado com curso e perfil/permissões;
-- política de senha e bloqueio por tentativas.
+- As telas e os controladores de acesso são mantidos no projeto.
+- A redefinição de senha depende de um serviço de e-mail configurado em produção (IMP-07 em [../../docs/implantacao.md](../../docs/implantacao.md)).
+- Regras detalhadas em [../features/autenticacao/spec.md](../features/autenticacao/spec.md).
 
 ## 7. Referências
 
 - [../03-perfis-e-permissoes.md](../03-perfis-e-permissoes.md)
-- [../04-arquitetura.md](../04-arquitetura.md)
-- [../02-regras-de-negocio.md](../02-regras-de-negocio.md)
+- [005-regras-iniciais-do-dominio.md](005-regras-iniciais-do-dominio.md)

@@ -49,7 +49,7 @@ Metodologia definida nas instruções oficiais do projeto para garantir que requ
 
 - Toda nova funcionalidade deve passar pelo ciclo antes de código ser escrito.
 - As regras de negócio pendentes ([../02-regras-de-negocio.md](../02-regras-de-negocio.md)) precisam ser definidas antes de funcionalidades correspondentes.
-- Atualmente não existe pasta de funcionalidade em `specs/features/`, pois nenhuma funcionalidade de negócio está confirmada ou implementada ([../features/README.md](../features/README.md)).
+- As funcionalidades documentadas estão em [../features/README.md](../features/README.md).
 - Alterações de código devem atualizar a documentação correspondente.
 
 ## 7. Referências

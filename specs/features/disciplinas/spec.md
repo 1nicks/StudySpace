@@ -4,110 +4,86 @@
 
 - **Nome:** Disciplinas
 - **Módulo:** Organização acadêmica
-- **Status da especificação:** Preliminar — escopo confirmado, regras pendentes de definição
-- **Status de implementação:** Não implementada
+- **Status da especificação:** Aprovada em 22/12/2026 ([DEC-005](../../decisions/005-regras-iniciais-do-dominio.md))
+- **Status de implementação:** Implementada
 
 ## 2. Objetivo
 
-Permitir o cadastro e a organização de disciplinas, cada uma vinculada ao seu respectivo curso.
+Permitir o cadastro de disciplinas, cada uma vinculada a um curso, e a consulta pelo estudante.
 
 ## 3. Contexto
 
-As instruções do projeto estabelecem que a plataforma deve permitir "o cadastro de diferentes cursos e suas respectivas disciplinas", com organização independente por curso. Não existe modelo, tabela, rota ou tela de disciplina no repositório; apenas o esqueleto Laravel.
+Cada curso tem as próprias disciplinas, sem compartilhamento entre cursos.
 
 ## 4. Problema que resolve
 
-Organizar as disciplinas de acordo com os cursos aos quais pertencem, evitando que toda a plataforma fique concentrada nas disciplinas de um único curso (historicamente, Sistemas de Informação).
+Organizar as disciplinas de acordo com o curso a que pertencem.
 
 ## 5. Atores envolvidos
 
-**Pendente de definição.** Não está definido quem cadastra e mantém disciplinas.
+Administrador, que mantém o cadastro, e estudante, que consulta.
 
 ## 6. Pré-condições
 
-- Cursos cadastrados e regras de curso definidas ([../cursos/spec.md](../cursos/spec.md)).
-- Autenticação e permissões definidas ([../../decisions/003-padrao-de-autenticacao.md](../../decisions/003-padrao-de-autenticacao.md), [../../03-perfis-e-permissoes.md](../../03-perfis-e-permissoes.md)).
+Existir ao menos um curso ativo.
 
 ## 7. Requisitos funcionais
 
-Confirmado como escopo:
-
-- Permitir o cadastro de disciplinas vinculadas aos respectivos cursos, com organização independente por curso.
-
-Demais requisitos: **Pendente de definição.** A especificar:
-
-- atributos da disciplina (nome, código, período/semestre, carga horária, descrição etc.);
-- operações de consulta, edição, ativação/inativação e exclusão;
-- regras de unicidade (por curso ou global);
-- possibilidade de uma disciplina pertencer a mais de um curso;
-- pré-requisitos entre disciplinas;
-- relação com conteúdos e recursos de estudo.
+- Cadastrar, listar, buscar, filtrar por curso, editar, inativar e reativar disciplinas.
+- Mostrar ao estudante, no painel, as disciplinas ativas do curso dele, agrupadas por período.
 
 ## 8. Requisitos não funcionais
 
-- Interface e mensagens em português brasileiro (`pt_BR`).
-- Validação de entradas, proteção CSRF, autorização e prevenção de XSS/SQL Injection.
-- Persistência em MariaDB 11.4.12, InnoDB, `utf8mb4`, `utf8mb4_unicode_ci` ([../../05-banco-de-dados.md](../../05-banco-de-dados.md)).
-- Identidade visual definida em [../../06-interface-e-identidade-visual.md](../../06-interface-e-identidade-visual.md).
-- Demais requisitos: [../../01-requisitos.md](../../01-requisitos.md).
+- Interface e mensagens em português brasileiro.
+- Entradas validadas no servidor, proteção CSRF ativa e autorização por Policies.
+- Persistência conforme [../../05-banco-de-dados.md](../../05-banco-de-dados.md).
+- Identidade visual conforme [../../06-interface-e-identidade-visual.md](../../06-interface-e-identidade-visual.md).
 
 ## 9. Regras de negócio
 
-Confirmadas:
-
-- Existe vínculo entre disciplina e seu respectivo curso (RN-01).
-- A organização deve ser independente por curso, sem presumir curso único (RN-01 a RN-03).
-
-Pendentes:
-
-- Se uma disciplina pode ser compartilhada entre cursos.
-- Se existe unicidade de nome/código por curso ou global.
-- Regras de exclusão e integridade com cursos e conteúdos.
-- O que ocorre com disciplinas de curso inativo.
-
-Ver [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md).
+- Toda disciplina pertence a um só curso.
+- Nome e código são únicos dentro do curso. Cursos diferentes podem repetir os dois.
+- Curso e nome são obrigatórios. Código, período (1 a 20) e carga horária em horas (1 a 2000) são opcionais.
+- Disciplina não é excluída, apenas inativada (RN-13).
+- Disciplina inativa some do painel do estudante.
 
 ## 10. Fluxos principais
 
-**Pendente de definição.**
+1. O administrador abre **Disciplinas** e escolhe **Cadastrar disciplina**.
+2. Seleciona o curso, preenche os dados e salva.
+3. Os estudantes do curso passam a ver a disciplina no painel.
 
 ## 11. Fluxos alternativos
 
-**Pendente de definição.**
+- O administrador filtra a listagem por curso.
+- Disciplina de curso inativo continua editável.
+- Curso sem disciplina ativa mostra um aviso no painel do estudante.
 
 ## 12. Exceções e situações de erro
 
-**Pendente de definição.** A cobrir, entre outros: curso inexistente, dados inválidos, duplicidade, exclusão com registros vinculados, falta de permissão.
+- Curso inexistente ou inativo, valor fora da faixa e duplicidade no mesmo curso voltam para o formulário com a mensagem no campo.
 
 ## 13. Permissões necessárias
 
-**Pendente de definição.** Depende da matriz de perfis/permissões e de eventual escopo por curso.
+Cadastro somente por administrador (`SubjectPolicy`). O estudante consulta apenas o próprio curso.
 
 ## 14. Dados envolvidos
 
-**Pendente de definição.** Não existe entidade de disciplina implementada. É confirmado apenas o vínculo conceitual com curso. Não presumir tabelas, colunas ou relacionamentos adicionais.
+Tabela `subjects`. Ver [../../05-banco-de-dados.md](../../05-banco-de-dados.md).
 
 ## 15. Critérios de aceitação
 
-Preliminares:
+- A disciplina fica vinculada ao curso escolhido.
+- O estudante não vê disciplinas de outro curso.
+- Estudante não acessa a gestão de disciplinas.
 
-- É possível cadastrar disciplinas vinculadas ao respectivo curso.
-- Disciplinas de cursos diferentes permanecem organizadas de forma independente.
-- O sistema não presume curso único nem restringe a disciplinas de Sistemas de Informação.
-
-Critérios de permissão, validação e fluxo: **Pendente de definição.**
+Os cenários e os testes que os cobrem estão em [test-cases.md](test-cases.md).
 
 ## 16. Dependências
 
-- funcionalidade de cursos ([../cursos/spec.md](../cursos/spec.md));
-- autenticação e perfis/permissões;
-- definição de conteúdos/recursos de estudo, se houver vínculo;
-- indefinições de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md).
+[Cursos](../cursos/spec.md).
 
 ## 17. Pendências de definição
 
-- Atributos e regras de unicidade da disciplina.
-- Operações permitidas.
-- Possibilidade de compartilhamento entre cursos.
-- Regras de integridade com curso e conteúdos.
-- Perfis autorizados e permissões.
+- Pré-requisitos entre disciplinas.
+- Vínculo com conteúdos e recursos de estudo, que ainda não têm especificação.
