@@ -12,28 +12,19 @@ Inferências não são apresentadas como fatos confirmados.
 
 ## 2. Requisitos funcionais
 
-Nenhum requisito funcional detalhado foi especificado ou implementado. As áreas abaixo são declaradas como escopo do produto, com detalhamento pendente.
-
-| Código | Área | Descrição declarada | Status |
+| Código | Área | Descrição | Status |
 |---|---|---|---|
-| RF-A01 | Organização acadêmica | Centralizar recursos que auxiliem na organização da vida acadêmica do estudante universitário | Confirmado (escopo); detalhamento pendente |
-| RF-A02 | Cursos | Permitir organização independente por curso, com cadastro de diferentes cursos | Confirmado (escopo); regras pendentes |
-| RF-A03 | Disciplinas | Permitir cadastro de disciplinas vinculadas aos respectivos cursos | Confirmado (escopo); regras pendentes |
-| RF-A04 | Usuários | Gerenciar usuários da plataforma | Confirmado (escopo); regras e perfis pendentes |
-| RF-A05 | Organização dos conteúdos | Organizar conteúdos relacionados aos estudos | Confirmado (escopo); regras pendentes |
-| RF-A06 | Recursos de estudo | Disponibilizar ferramentas e recursos relacionados aos estudos | Confirmado (escopo); regras pendentes |
-| RF-A07 | Administração da plataforma | Permitir a administração da plataforma | Confirmado (escopo); regras pendentes |
-| RF-A08 | Permissões e níveis de acesso | Controlar permissões e níveis de acesso | Confirmado (escopo); regras pendentes |
-| RF-A09 | Relacionamentos entre os dados | Modelar relacionamentos entre cursos, disciplinas, usuários, conteúdos e recursos | Confirmado (escopo); modelo pendente |
+| RF-A01 | Organização acadêmica | Centralizar recursos que auxiliem na organização da vida acadêmica do estudante universitário | Parcial: cursos e disciplinas |
+| RF-A02 | Cursos | Permitir organização independente por curso, com cadastro de diferentes cursos | Implementado |
+| RF-A03 | Disciplinas | Permitir cadastro de disciplinas vinculadas aos respectivos cursos | Implementado |
+| RF-A04 | Usuários | Gerenciar usuários da plataforma | Implementado |
+| RF-A05 | Organização dos conteúdos | Organizar conteúdos relacionados aos estudos | Confirmado (escopo), regras pendentes |
+| RF-A06 | Recursos de estudo | Disponibilizar ferramentas e recursos relacionados aos estudos | Confirmado (escopo), regras pendentes |
+| RF-A07 | Administração da plataforma | Permitir a administração da plataforma | Implementado para cursos, disciplinas e usuários |
+| RF-A08 | Permissões e níveis de acesso | Controlar permissões e níveis de acesso | Implementado |
+| RF-A09 | Relacionamentos entre os dados | Modelar relacionamentos entre cursos, disciplinas, usuários, conteúdos e recursos | Parcial: faltam conteúdos e recursos |
 
-### 2.1 Requisito funcional identificado no código
-
-| Código | Descrição | Status |
-|---|---|---|
-| RF-I01 | A rota `GET /` retorna a página inicial padrão do Laravel (`welcome`), com HTTP 200 | Identificado no código |
-| RF-I02 | A rota `GET /up` disponibiliza verificação de integridade da aplicação | Identificado no código (configuração padrão do Laravel em `bootstrap/app.php`) |
-
-Esses itens correspondem ao esqueleto do framework, não a funcionalidades do produto.
+O detalhe de cada requisito implementado está em [features/](features/README.md). A rota `GET /up` verifica a integridade da aplicação.
 
 ## 3. Requisitos não funcionais
 
@@ -62,7 +53,7 @@ Esses itens correspondem ao esqueleto do framework, não a funcionalidades do pr
 
 ### 3.1 Pendências de requisitos não funcionais
 
-- **Compatibilidade de ambiente:** divergências entre o ambiente configurado no código e as decisões acima (Tailwind no lugar de Bootstrap/jQuery; fuso UTC no `config/app.php`; SQLite nos testes e no `.env.example`) estão registradas em [04-arquitetura.md](04-arquitetura.md).
+- **Compatibilidade de ambiente:** as divergências e a situação de cada uma estão em [04-arquitetura.md](04-arquitetura.md).
 - **Metas quantitativas** de desempenho, disponibilidade, navegadores suportados e acessibilidade (nível de conformidade) não foram definidas — **Pendente de definição**.
 
 ## 4. Requisitos de processo

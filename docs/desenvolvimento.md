@@ -51,6 +51,8 @@ Não inventar regras de negócio. Quando faltar informação, registrar **Penden
 | Build de recursos | `npm run build` |
 | Executar testes | `composer test` ou `php artisan test` |
 | Executar migrations | `php artisan migrate` |
+| Criar um administrador | `php artisan studyspace:criar-admin` |
+| Verificar o estilo do código | `vendor/bin/pint --test` |
 | Instalação completa (script existente) | `composer run setup` |
 
 Configuração de instalação em [instalacao.md](instalacao.md).
@@ -69,9 +71,9 @@ Observação: o histórico atual contém apenas `first commit` e `FEAT: install 
 
 ## 7. Situação atual do projeto
 
-- O repositório é o esqueleto do Laravel 13; não há funcionalidades de negócio implementadas.
-- As pendências e divergências estão registradas em [../specs/04-arquitetura.md](../specs/04-arquitetura.md), [../specs/02-regras-de-negocio.md](../specs/02-regras-de-negocio.md) e [../specs/03-perfis-e-permissoes.md](../specs/03-perfis-e-permissoes.md).
-- Próximo passo possível: definir regras de negócio e escolher a primeira funcionalidade a especificar, além de resolver as divergências de ambiente/frontend.
+- Implementadas: autenticação, usuários, cursos e disciplinas. Ver [../specs/features/README.md](../specs/features/README.md).
+- Próximo passo: definir as regras de conteúdos e recursos de estudo.
+- Pendências em [../specs/02-regras-de-negocio.md](../specs/02-regras-de-negocio.md) e [../specs/04-arquitetura.md](../specs/04-arquitetura.md).
 
 ## 8. Documentação
 

@@ -15,43 +15,33 @@ Centralizar recursos e funcionalidades que auxiliem estudantes universitários n
 
 ## 3. Contexto atual
 
-O StudySpace encontra-se em **estágio inicial**. O repositório contém apenas o esqueleto padrão do Laravel 13, com:
+A primeira versão está implementada, com quatro funcionalidades: autenticação, usuários, cursos e disciplinas. O estudante cria a conta, escolhe o curso e consulta as disciplinas. O administrador gerencia os cadastros.
 
-- rota pública `/` que exibe a página inicial padrão do Laravel (`resources/views/welcome.blade.php`);
-- endpoint de verificação de integridade `/up`;
-- modelo `User` padrão e migrations padrão (`users`, `password_reset_tokens`, `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`);
-- testes de exemplo padrão do Laravel;
-- configuração de ambiente local apontando para MariaDB/MySQL em banco denominado `studyspace`.
-
-**Não há funcionalidades de negócio implementadas** (cursos, disciplinas, conteúdos, recursos de estudo, autenticação, perfis, permissões ou administração). Os detalhes técnicos do estado atual estão em [04-arquitetura.md](04-arquitetura.md).
+Conteúdos e recursos de estudo ainda não têm regras definidas nem implementação. Os detalhes técnicos estão em [04-arquitetura.md](04-arquitetura.md).
 
 ## 4. Problema que a plataforma propõe resolver
 
 Estudantes universitários lidam com informações acadêmicas dispersas (cursos, disciplinas, conteúdos e materiais de estudo). O StudySpace pretende centralizar esses recursos em uma única plataforma, conforme o propósito declarado no documento de instruções do projeto.
 
-As regras específicas de cada problema de negócio ainda não foram definidas. Ver [02-regras-de-negocio.md](02-regras-de-negocio.md).
+As regras definidas até agora estão em [02-regras-de-negocio.md](02-regras-de-negocio.md).
 
 ## 5. Escopo previsto
 
-As áreas abaixo são declaradas como escopo a investigar e desenvolver. **Nenhuma delas está implementada ou especificada em detalhe neste momento.**
-
-| Área | Situação | Fonte |
-|---|---|---|
-| Organização acadêmica | Escopo declarado; regras pendentes | Instruções do projeto |
-| Cursos | Escopo declarado; regras pendentes | Instruções do projeto |
-| Disciplinas | Escopo declarado; regras pendentes | Instruções do projeto |
-| Usuários | Escopo declarado; apenas modelo `User` padrão existe | Instruções do projeto / código |
-| Organização dos conteúdos | Escopo declarado; regras pendentes | Instruções do projeto |
-| Recursos de estudo | Escopo declarado; regras pendentes | Instruções do projeto |
-| Administração da plataforma | Escopo declarado; regras pendentes | Instruções do projeto |
-| Permissões e níveis de acesso | Escopo declarado; regras pendentes | Instruções do projeto |
-| Relacionamentos entre os dados | Escopo declarado; apenas relações padrão do Laravel | Instruções do projeto / código |
+| Área | Situação |
+|---|---|
+| Cursos | Implementada. Ver [features/cursos](features/cursos/spec.md) |
+| Disciplinas | Implementada. Ver [features/disciplinas](features/disciplinas/spec.md) |
+| Usuários | Implementada. Ver [features/usuarios](features/usuarios/spec.md) |
+| Permissões e níveis de acesso | Implementada. Ver [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
+| Administração da plataforma | Implementada para cursos, disciplinas e usuários |
+| Organização dos conteúdos | Escopo declarado, regras pendentes |
+| Recursos de estudo | Escopo declarado, regras pendentes |
 
 ### 5.1 Regra importante sobre cursos
 
 Os registros iniciais da plataforma estavam concentrados no curso de **Sistemas de Informação**. O projeto deve permitir **organização independente por curso**, com cadastro de diferentes cursos e suas respectivas disciplinas. Não se deve presumir que todos os estudantes pertençam ao mesmo curso.
 
-O detalhamento dessa regra (atributos de curso, vínculo de usuários, vínculo de disciplinas etc.) está pendente de definição. Ver [02-regras-de-negocio.md](02-regras-de-negocio.md) e [05-banco-de-dados.md](05-banco-de-dados.md).
+O detalhamento está nas regras RN-01 a RN-03, RN-11 e RN-12 de [02-regras-de-negocio.md](02-regras-de-negocio.md).
 
 ## 6. Fora de escopo
 

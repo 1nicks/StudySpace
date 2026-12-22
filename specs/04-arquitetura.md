@@ -21,87 +21,58 @@ Decisões já estabelecidas para o projeto:
 | Controle de versão | Git | — |
 | Arquitetura de aplicação | MVC | — |
 
-## 2. Estado real do repositório
+## 2. Estado do repositório
 
-### 2.1 Estrutura observada
+### 2.1 Estrutura
 
 ```
 app/
-  Http/Controllers/Controller.php      (classe base abstrata, vazia)
-  Models/User.php                      (modelo padrão Laravel)
-  Providers/AppServiceProvider.php     (padrão, sem lógica)
-bootstrap/
-  app.php                              (rotas web, console e health /up)
-  providers.php
-config/                                (configurações padrão do Laravel 13)
-database/
-  factories/UserFactory.php
-  migrations/                          (3 migrations padrão do Laravel)
-  seeders/DatabaseSeeder.php
-public/
-resources/
-  css/app.css                          (Tailwind CSS 4)
-  js/app.js                            (vazio)
-  views/welcome.blade.php              (página inicial padrão do Laravel)
-routes/
-  web.php                              (apenas GET / -> view welcome)
-  console.php                          (comando inspire padrão)
-specs/                                 (documentação de especificação)
-docs/                                  (documentação técnica)
-.claude/rules/                         (regras para agentes)
-tests/
-  Feature/ExampleTest.php
-  Unit/ExampleTest.php
+  Console/Commands/CreateAdministrator.php   (cria o primeiro administrador)
+  Enums/UserRole.php                         (perfis)
+  Http/Controllers/Auth/                     (cadastro, entrada e senha)
+  Http/Controllers/Admin/                    (cursos, disciplinas e usuários)
+  Http/Controllers/DashboardController.php   (painel do estudante e do administrador)
+  Http/Middleware/EnsureUserIsActive.php     (encerra a sessão de conta inativa)
+  Http/Requests/                             (validação)
+  Models/                                    (User, Course e Subject)
+  Policies/                                  (autorização)
+  Services/UserService.php                   (regra que liga perfil e curso)
+lang/pt_BR/                                  (mensagens do framework)
+resources/css/app.css                        (tokens da identidade visual e Bootstrap)
+resources/js/app.js                          (Bootstrap e jQuery)
+resources/views/components/                  (layout e componentes reutilizáveis)
+routes/web.php                               (rotas em português)
+.github/workflows/testes.yml                 (testes a cada pull request)
 ```
 
-### 2.2 Versões identificadas no código
+### 2.2 Rotas e fluxo de requisição
 
-| Item | Observação |
-|---|---|
-| `composer.json` — `php` | `^8.3` (compatível com o PHP 8.4.29 definido, porém não fixa a versão) |
-| `composer.json` — `laravel/framework` | `^13.17` |
-| `package.json` — `vite` | `^8.0.0` |
-| `package.json` — `tailwindcss` | `^4.0.0` |
-| `package.json` — `@tailwindcss/vite` | `^4.0.0` |
-| `composer.json` (dev) — `phpunit/phpunit` | `^12.5.12` |
-| `composer.json` (dev) | `laravel/pail`, `laravel/pao`, `laravel/pint`, `collision`, `mockery`, `fakerphp/faker` |
-| `phpunit.xml` | Suítes `Unit` e `Feature`; banco de teste `sqlite` em memória |
-| `.env` local | `APP_NAME=StudySpace`, `APP_LOCALE=pt_BR`, `APP_TIMEZONE=America/Sao_Paulo`, `DB_CONNECTION=mysql`, `DB_DATABASE=studyspace`, `DB_CHARSET=utf8mb4`, `DB_COLLATION=utf8mb4_unicode_ci` |
+- `/`: página inicial.
+- `/cadastro`, `/entrar`, `/sair`, `/esqueci-a-senha` e `/redefinir-senha`: acesso.
+- `/painel`: painel, com conteúdo conforme o perfil.
+- `/admin/cursos`, `/admin/disciplinas` e `/admin/usuarios`: gestão, protegida por Policies.
+- `/up`: verificação de integridade.
 
-### 2.3 Rotas e fluxo de requisição
+A requisição passa por Form Request (validação), Policy (autorização) e controlador. Regras compartilhadas ficam em `app/Services`.
 
-- `GET /` → closure que retorna `view('welcome')`.
-- `GET /up` → verificação de integridade registrada por `withRouting(health: '/up')` em `bootstrap/app.php`.
-- Sem middleware customizado, sem rotas de API, sem rotas nomeadas além das padrão do framework.
-- Não há controladores, Form Requests, Policies, serviços, jobs ou eventos de domínio.
+### 2.3 Integração contínua
 
-### 2.4 Autenticação
+O GitHub Actions instala o projeto com PHP 8.4, verifica o estilo com Pint, aplica e desfaz as migrations em MariaDB 11.4.12 e executa os testes em MariaDB e em SQLite.
 
-Apenas configuração padrão do Laravel (`config/auth.php`, guard `web`/session). Não há fluxo de autenticação implementado. Ver [decisions/003-padrao-de-autenticacao.md](decisions/003-padrao-de-autenticacao.md).
+## 3. Divergências
 
-### 2.5 Documentação e assets
-
-- `README.md` e `AGENTS.md` ainda contêm conteúdo padrão em inglês do esqueleto Laravel e do Laravel Boost.
-- `CLAUDE.md` contém as instruções do StudySpace em português.
-- `vite.config.js` usa plugin Laravel + Tailwind e fontes Bunny (`Instrument Sans`).
-- `resources/views/welcome.blade.php` é a página padrão do Laravel (aproximadamente 72 KB, com CSS Tailwind embutido como fallback).
-
-## 3. Divergências identificadas
-
-Registradas para análise; não foram corrigidas.
-
-| Código | Divergência | Evidência | Documentos afetados |
-|---|---|---|---|
-| DIV-01 | Frontend definido como Bootstrap 5 + jQuery 4.x + CSS3, mas o projeto instala e configura Tailwind CSS 4. Não há Bootstrap nem jQuery em `package.json`; `resources/js/app.js` está vazio e `resources/css/app.css` importa Tailwind. | `package.json`, `resources/css/app.css`, `vite.config.js` | Este documento, [06-interface-e-identidade-visual.md](06-interface-e-identidade-visual.md), [.claude/rules/frontend.md](../.claude/rules/frontend.md) |
-| DIV-02 | A página inicial (`welcome.blade.php`) é a página padrão do Laravel, com identidade visual do framework e textos em inglês; não aplica a identidade visual nem o idioma do StudySpace. | `resources/views/welcome.blade.php` | [06-interface-e-identidade-visual.md](06-interface-e-identidade-visual.md) |
-| DIV-03 | `config/app.php` define `'timezone' => 'UTC'` fixo, enquanto `.env` define `APP_TIMEZONE=America/Sao_Paulo`. O valor do `.env` não é lido pelo arquivo de configuração. | `config/app.php`, `.env` | [01-requisitos.md](01-requisitos.md) |
-| DIV-04 | `.env` define `APP_LOCALE=pt_BR`, mas os padrões de `config/app.php` são `en`, e `.env.example` está em inglês (`APP_NAME=Laravel`, `APP_LOCALE=en`, `DB_CONNECTION=sqlite`). | `config/app.php`, `.env.example` | [docs/instalacao.md](../docs/instalacao.md) |
-| DIV-05 | Testes usam SQLite em memória (`phpunit.xml`), enquanto a regra do projeto exige que o ambiente local mantenha a mesma versão do banco de produção (MariaDB 11.4.12). | `phpunit.xml`, `CLAUDE.md` | [.claude/rules/tests.md](../.claude/rules/tests.md), [05-banco-de-dados.md](05-banco-de-dados.md) |
-| DIV-06 | Banco definido como MariaDB 11.4.12, porém `.env` usa `DB_CONNECTION=mysql`; `config/database.php` possui a conexão `mariadb` disponível, não utilizada. | `.env`, `config/database.php` | [05-banco-de-dados.md](05-banco-de-dados.md) |
-| DIV-07 | `composer.json` exige PHP `^8.3`, não fixando PHP 8.4.29; o pacote `laravel/boost` instruído em `AGENTS.md` não está instalado. | `composer.json`, `AGENTS.md` | Este documento |
-| DIV-08 | `CLAUDE.md` cita `CHANGELOG.md` na raiz, mas o changelog está em `docs/changelog.md`. | `CLAUDE.md`, `docs/changelog.md` | [docs/changelog.md](../docs/changelog.md) |
-| DIV-09 | `CLAUDE.md` menciona PHPUnit/Pest, mas apenas PHPUnit está instalado. | `composer.json`, `CLAUDE.md` | [.claude/rules/tests.md](../.claude/rules/tests.md) |
-| DIV-10 | `resources/css/app.css` e `vite.config.js` configuram a fonte `Instrument Sans`, não definida na identidade visual do StudySpace. | `vite.config.js`, `resources/css/app.css` | [06-interface-e-identidade-visual.md](06-interface-e-identidade-visual.md) |
+| Código | Divergência | Situação |
+|---|---|---|
+| DIV-01 | Tailwind no lugar de Bootstrap 5 e jQuery 4 | Resolvida |
+| DIV-02 | Página inicial padrão do Laravel, em inglês | Resolvida |
+| DIV-03 | Fuso fixo em UTC em `config/app.php` | Resolvida: lê `APP_TIMEZONE`, com `America/Sao_Paulo` como padrão |
+| DIV-04 | `.env.example` em inglês e com SQLite | Resolvida |
+| DIV-05 | Testes em SQLite, sem paridade com produção | Resolvida: o GitHub Actions também testa em MariaDB 11.4.12. O `phpunit.xml` continua com SQLite para a máquina local |
+| DIV-06 | `.env` com `DB_CONNECTION=mysql` | Resolvida no `.env.example`, que usa `mariadb`. O `.env` de cada máquina precisa ser ajustado |
+| DIV-07 | `composer.json` exige PHP `^8.3`, mas o `composer.lock` tem pacotes que exigem 8.4.1 ou superior. `AGENTS.md` pede o `laravel/boost`, que não está instalado | Pendente de decisão. Use PHP 8.4 |
+| DIV-08 | `CLAUDE.md` cita `CHANGELOG.md` na raiz, e o arquivo está em `docs/changelog.md` | Pendente de decisão |
+| DIV-09 | `CLAUDE.md` menciona Pest, e apenas PHPUnit está instalado | Mantido PHPUnit |
+| DIV-10 | Fonte `Instrument Sans` sem definição na identidade visual | Resolvida: a interface usa a fonte do sistema |
 
 ## 4. Padrões arquiteturais definidos
 
@@ -124,11 +95,9 @@ Detalhamento operacional em [.claude/rules/backend.md](../.claude/rules/backend.
 - [decisions/002-escolha-do-mariadb.md](decisions/002-escolha-do-mariadb.md)
 - [decisions/003-padrao-de-autenticacao.md](decisions/003-padrao-de-autenticacao.md)
 - [decisions/004-organizacao-das-funcionalidades.md](decisions/004-organizacao-das-funcionalidades.md)
+- [decisions/005-regras-iniciais-do-dominio.md](decisions/005-regras-iniciais-do-dominio.md)
 
 ## 6. Pendências de definição
 
-- Estratégia para reconciliar DIV-01 (Tailwind x Bootstrap/jQuery).
-- Arquitetura de módulos/domínios das funcionalidades futuras.
-- Estratégia de autenticação e autorização.
-- Política de deploy e ambientes (ver [docs/implantacao.md](../docs/implantacao.md)).
-- Definição de camada de serviços/ações para regras de negócio (não há padrão específico além das convenções do Laravel).
+- Política de implantação e ambientes (ver [docs/implantacao.md](../docs/implantacao.md)).
+- Arquitetura das funcionalidades futuras (conteúdos e recursos de estudo).

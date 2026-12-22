@@ -4,115 +4,84 @@
 
 - **Nome:** Cursos
 - **Módulo:** Organização acadêmica
-- **Status da especificação:** Preliminar — escopo confirmado, regras pendentes de definição
-- **Status de implementação:** Não implementada
+- **Status da especificação:** Aprovada em 22/12/2026 ([DEC-005](../../decisions/005-regras-iniciais-do-dominio.md))
+- **Status de implementação:** Implementada
 
 ## 2. Objetivo
 
-Permitir o cadastro de diferentes cursos e a organização independente dos dados da plataforma por curso.
+Permitir o cadastro de diferentes cursos e a organização das disciplinas e dos estudantes por curso.
 
 ## 3. Contexto
 
-Historicamente, os registros iniciais da plataforma estavam concentrados no curso de Sistemas de Informação. A decisão de produto estabelece que a plataforma deve permitir organização independente por curso, com cadastro de diferentes cursos e suas respectivas disciplinas, sem presumir que todos os estudantes pertençam ao mesmo curso.
-
-Não existe modelo, tabela, rota ou tela de curso no repositório; apenas o esqueleto Laravel.
+Os registros iniciais da plataforma estavam concentrados em Sistemas de Informação. A plataforma atende qualquer curso, e nenhum curso vem cadastrado.
 
 ## 4. Problema que resolve
 
-Evitar que a plataforma fique restrita a um único curso e permitir que cursos diferentes possuam suas próprias disciplinas e organização de dados.
+Evitar que a plataforma fique restrita a um único curso.
 
 ## 5. Atores envolvidos
 
-**Pendente de definição.** Não está definido quem cadastra e mantém cursos (por exemplo, administrador ou outro perfil).
+Administrador. O estudante escolhe o curso no cadastro.
 
 ## 6. Pré-condições
 
-- Perfis e permissões definidos ([../../03-perfis-e-permissoes.md](../../03-perfis-e-permissoes.md)) para saber quem pode gerenciar cursos.
-- Padrão de autenticação definido ([../../decisions/003-padrao-de-autenticacao.md](../../decisions/003-padrao-de-autenticacao.md)).
+Administrador com conta ativa.
 
 ## 7. Requisitos funcionais
 
-Confirmados como escopo:
-
-- Permitir o cadastro de diferentes cursos.
-- Permitir organização independente por curso.
-- Permitir que cada curso possua suas respectivas disciplinas.
-
-Demais requisitos: **Pendente de definição.** A especificar:
-
-- atributos de um curso (nome, sigla, situação, descrição etc.);
-- operações de consulta, edição, ativação/inativação e exclusão;
-- regras de unicidade;
-- relação de usuários e disciplinas com o curso;
-- comportamento de cursos inativos ou com registros vinculados.
+- Cadastrar, listar, buscar, editar, inativar e reativar cursos.
+- Mostrar quantas disciplinas e quantos usuários cada curso tem.
 
 ## 8. Requisitos não funcionais
 
-- Interface e mensagens em português brasileiro (`pt_BR`).
-- Validação de entradas, proteção CSRF, autorização e prevenção de XSS/SQL Injection.
-- Persistência em MariaDB 11.4.12, InnoDB, `utf8mb4`, `utf8mb4_unicode_ci` ([../../05-banco-de-dados.md](../../05-banco-de-dados.md)).
-- Identidade visual definida em [../../06-interface-e-identidade-visual.md](../../06-interface-e-identidade-visual.md).
-- Demais requisitos: [../../01-requisitos.md](../../01-requisitos.md).
+- Interface e mensagens em português brasileiro.
+- Entradas validadas no servidor, proteção CSRF ativa e autorização por Policies.
+- Persistência conforme [../../05-banco-de-dados.md](../../05-banco-de-dados.md).
+- Identidade visual conforme [../../06-interface-e-identidade-visual.md](../../06-interface-e-identidade-visual.md).
 
 ## 9. Regras de negócio
 
-Confirmadas:
-
-- **RN-01:** A plataforma deve permitir organização independente por curso, com cadastro de diferentes cursos e suas respectivas disciplinas.
-- **RN-02:** Não se deve presumir que todos os estudantes pertencem ao mesmo curso.
-- **RN-03:** O foco histórico inicial em Sistemas de Informação não limita a plataforma a um único curso.
-
-Pendentes:
-
-- O que significa exatamente "organização independente por curso" no modelo de dados e nas permissões (AMB-01).
-- Se disciplinas podem ser compartilhadas entre cursos.
-- Se um usuário pode pertencer a mais de um curso.
-- Regras de exclusão e integridade.
-
-Ver [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md).
+- **RN-01 a RN-03** de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md).
+- O nome é obrigatório e único. A sigla é opcional, única e gravada em maiúsculas.
+- Curso não é excluído, apenas inativado (RN-13).
+- Curso inativo não recebe novos estudantes nem novas disciplinas. Os vínculos que já existem continuam.
 
 ## 10. Fluxos principais
 
-**Pendente de definição.** (Provável fluxo a especificar: cadastro de curso; consulta; vínculo de disciplinas.)
+1. O administrador abre **Cursos** e escolhe **Cadastrar curso**.
+2. Informa nome e sigla e salva.
+3. O curso passa a aparecer no cadastro de estudantes e disciplinas.
 
 ## 11. Fluxos alternativos
 
-**Pendente de definição.**
+- Na listagem, o administrador busca por nome ou sigla.
+- O administrador inativa ou reativa um curso.
 
 ## 12. Exceções e situações de erro
 
-**Pendente de definição.** A cobrir, entre outros: curso duplicado, dados inválidos, tentativa de exclusão com registros vinculados, falta de permissão.
+- Nome ou sigla repetidos e nome vazio voltam para o formulário com a mensagem no campo.
+- O banco impede apagar curso que tenha disciplinas ou usuários.
 
 ## 13. Permissões necessárias
 
-**Pendente de definição.** Depende da matriz de perfis e permissões e de eventual escopo por curso.
+Somente administrador (`CoursePolicy`).
 
 ## 14. Dados envolvidos
 
-**Pendente de definição.** Não existe entidade de curso implementada. Não devem ser presumidos nomes de tabelas, colunas ou relacionamentos além do vínculo conceitual curso–disciplinas estabelecido em RN-01. Se houver vínculo com usuários, depende da definição da funcionalidade de usuários.
+Tabela `courses`. Ver [../../05-banco-de-dados.md](../../05-banco-de-dados.md).
 
 ## 15. Critérios de aceitação
 
-Preliminares (derivados das regras confirmadas; detalhamento pendente):
-
 - É possível cadastrar mais de um curso de forma independente.
-- O sistema não presume que os estudantes pertençam ao mesmo curso.
-- Cursos diferentes mantêm suas respectivas disciplinas organizadas de forma independente.
-- O foco em Sistemas de Informação não restringe o cadastro a esse curso.
+- O cadastro não se limita a Sistemas de Informação.
+- Estudante não acessa a gestão de cursos.
 
-Critérios de permissão, mensagens e validações: **Pendente de definição.**
+Os cenários e os testes que os cobrem estão em [test-cases.md](test-cases.md).
 
 ## 16. Dependências
 
-- autenticação e perfis/permissões;
-- funcionalidade de disciplinas ([../disciplinas/spec.md](../disciplinas/spec.md));
-- eventual vínculo com usuários ([../usuarios/spec.md](../usuarios/spec.md));
-- indefinições registradas em [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md).
+[Disciplinas](../disciplinas/spec.md) e [Usuários](../usuarios/spec.md).
 
 ## 17. Pendências de definição
 
-- Atributos e regras de unicidade do curso.
-- Operações permitidas (criar, listar, editar, ativar/inativar, excluir).
-- Significado operacional de "organização independente por curso".
-- Vínculo de disciplinas e usuários com cursos.
-- Perfis autorizados e permissões.
+Nenhuma para o escopo atual.

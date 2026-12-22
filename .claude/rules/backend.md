@@ -43,7 +43,7 @@ Nunca inventar regras de negócio, funcionalidades ou comportamentos. Quando fal
 - Código e identificadores seguem as convenções do Laravel (inglês técnico).
 - Interfaces, mensagens ao usuário e documentação em português brasileiro.
 - Localidade `pt_BR`, fuso `America/Sao_Paulo`, datas DD/MM/AAAA, horários 24 h, valores em R$.
-- Atenção: `config/app.php` mantém `timezone` fixo em `UTC` enquanto o `.env` define `APP_TIMEZONE=America/Sao_Paulo` (divergência DIV-03 em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md)); não ampliar a divergência.
+- `config/app.php` lê `APP_TIMEZONE` e usa `America/Sao_Paulo` como padrão.
 
 ## 5. Segurança
 
@@ -75,8 +75,7 @@ Nunca inventar regras de negócio, funcionalidades ou comportamentos. Quando fal
 - A documentação deve refletir o comportamento efetivamente implementado.
 - Não duplicar conteúdo: referenciar o documento oficial.
 
-## 9. Estado atual observado
+## 9. Estado atual
 
-- O backend contém apenas o esqueleto Laravel (`app/Models/User.php`, `app/Http/Controllers/Controller.php`, `app/Providers/AppServiceProvider.php`).
-- Não há funcionalidades de domínio implementadas.
-- `AGENTS.md` contém instrução de instalar `laravel/boost`, que não consta em `composer.json`. A divergência está registrada em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md) e não deve ser executada sem decisão.
+- Autenticação, usuários, cursos e disciplinas estão implementados. A estrutura está em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md).
+- `AGENTS.md` contém instrução de instalar `laravel/boost`, que não consta em `composer.json`. Não executar sem decisão (DIV-07).

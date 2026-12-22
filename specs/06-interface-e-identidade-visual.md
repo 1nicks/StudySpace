@@ -45,7 +45,7 @@ Seletores de referência:
 - `:root[data-theme="dark"]` — tema escuro;
 - `:root[data-theme="light"]` — tema claro.
 
-**Status:** definição de tokens confirmada; ainda não aplicada nos arquivos do projeto (`resources/css/app.css` continua com Tailwind e a página inicial não usa esses tokens).
+**Status:** aplicados em `resources/css/app.css`. O arquivo define ainda variáveis derivadas, como `--primary-strong`, que escurece o azul no tema claro para o texto e os botões atingirem contraste adequado.
 
 ## 2. Princípios de interface
 
@@ -71,48 +71,39 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | Estilos | CSS3 |
 | Compilação | Vite |
 
-## 4. Estado real da interface
+## 4. Estado da interface
 
-A interface do StudySpace **não está implementada**. O que existe:
-
-| Item | Situação identificada |
+| Item | Situação |
 |---|---|
-| `resources/views/welcome.blade.php` | Página inicial padrão do Laravel (~72 KB), em inglês, com marca e links do Laravel; usa classes Tailwind e CSS de fallback embutido |
-| `resources/css/app.css` | Importa Tailwind CSS 4 e define a fonte `Instrument Sans` |
-| `resources/js/app.js` | Vazio |
-| `vite.config.js` | Plugin Laravel + Tailwind e carregamento da fonte `Instrument Sans` via Bunny |
-| Componentes Blade reutilizáveis | Nenhum criado |
-| Layout base / cabeçalho / rodapé | Nenhum criado |
-| Bootstrap 5 | Não instalado |
-| jQuery 4.x | Não instalado |
-| Temas claro/escuro | Não implementados |
-| Paleta do StudySpace aplicada | Não implementada |
+| Layout base | `components/layout.blade.php`, com cabeçalho, menu e rodapé |
+| Temas claro e escuro | Seguem a preferência do sistema, por `data-theme` e `data-bs-theme` em `:root` |
+| Paleta e tokens | Aplicados sobre as variáveis do Bootstrap |
+| Gradiente da marca | Faixa fina no topo do cabeçalho |
+| Tipografia | Fonte do sistema operacional |
+| Páginas de erro | 403, 404, 419, 429, 500 e 503 em português |
 
-A página inicial verifica a existência das rotas `login` e `register` e referencia `/dashboard` e `/register`, que não existem no projeto.
+## 5. Componentes
 
-## 5. Componentes e comportamentos existentes
+| Componente | Uso |
+|---|---|
+| `layout`, `site-header` e `nav-item` | Estrutura e navegação |
+| `page-header` | Título da página e ação principal |
+| `forms.input` e `forms.select` | Campos com rótulo, dica e mensagem de erro |
+| `search-form` | Busca das listagens |
+| `status-badge` e `status-form` | Situação e botão de ativar ou inativar |
+| `error-page` | Páginas de erro, sem depender de sessão |
 
-Não há componentes de interface do StudySpace. O único comportamento de interface existente é a renderização da página padrão do Laravel na rota `/`.
+Inativar pede confirmação no navegador. O campo de curso some do formulário de usuário quando o perfil é administrador.
 
 ## 6. Divergências
 
-| Código | Divergência |
-|---|---|
-| DIV-01 | Tailwind CSS 4 instalado/ativo em vez de Bootstrap 5 + jQuery 4.x definidos. Ver [04-arquitetura.md](04-arquitetura.md). |
-| DIV-02 | Página inicial usa identidade visual do Laravel e textos em inglês, não a identidade do StudySpace. |
-| DIV-10 | Fonte `Instrument Sans` configurada no Vite sem definição na identidade visual do StudySpace. |
-| DIV-04 | `.env.example` padrão em inglês; `.env` local define `pt_BR`. |
-
-Nenhuma correção foi realizada; os itens ficam registrados para análise.
+DIV-01, DIV-02, DIV-04 e DIV-10 foram resolvidas. Ver [04-arquitetura.md](04-arquitetura.md).
 
 ## 7. Pendências de definição
 
-- **Tipografia:** não há família de fontes definida para a identidade visual. **Pendente de definição.**
-- **Tema padrão:** qual tema é exibido por padrão e como a preferência é persistida. **Pendente de definição.**
-- **Catálogo de componentes:** botões, formulários, alertas, navegação, tabelas, ícones etc. **Pendente de definição** (devem ser especificados conforme as funcionalidades forem criadas).
-- **Ícones:** biblioteca ou padrão de ícones. **Pendente de definição.**
-- **Logo e marca:** arquivos e regras de uso. **Pendente de definição.**
-- **Reconciliação de stack de frontend** (DIV-01) antes de implementar novas telas. **Pendente de decisão.**
+- **Tipografia da marca:** a interface usa a fonte do sistema até haver uma definição.
+- **Escolha manual de tema:** hoje o tema segue o sistema, sem botão de troca.
+- **Ícones, logo e marca:** arquivos e regras de uso. O nome aparece apenas como texto.
 
 ## 8. Padrões para futuras implementações
 

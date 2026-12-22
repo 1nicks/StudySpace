@@ -11,7 +11,7 @@
 ## 2. Ambiente de teste
 
 - `phpunit.xml` define `APP_ENV=testing`, `DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`, `CACHE_STORE=array`, `SESSION_DRIVER=array`, `QUEUE_CONNECTION=sync`, `MAIL_MAILER=array`, `BCRYPT_ROUNDS=4`.
-- **Divergência (DIV-05):** a regra do projeto exige que o ambiente local mantenha a mesma versão do banco de produção (MariaDB 11.4.12), mas os testes usam SQLite em memória. A definição de como os testes de banco serão executados está **pendente de decisão**. Não alterar `phpunit.xml` sem autorização.
+- O GitHub Actions (`.github/workflows/testes.yml`) executa a mesma suíte em MariaDB 11.4.12 e em SQLite. Um teste precisa passar nos dois. Não alterar `phpunit.xml` sem autorização.
 
 ## 3. O que deve ser testado
 
@@ -42,9 +42,7 @@
 
 ## 6. Estado atual
 
-Existem apenas os testes de exemplo padrão do Laravel:
-
-- `tests/Unit/ExampleTest.php` — asserção trivial.
-- `tests/Feature/ExampleTest.php` — verifica que `GET /` retorna HTTP 200.
-
-Não há testes de regras de negócio ou de permissões, pois nenhuma funcionalidade de domínio foi implementada.
+- `tests/Feature/Auth`: cadastro, entrada, saída e redefinição de senha.
+- `tests/Feature/Admin`: cursos, disciplinas, usuários e permissões.
+- `tests/Feature`: página inicial, painel e comando de administrador.
+- `tests/Unit`: perfis.

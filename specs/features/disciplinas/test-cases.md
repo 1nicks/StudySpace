@@ -1,38 +1,17 @@
 # Casos de Teste — Disciplinas
 
-> **Status:** Preliminar. A funcionalidade não está implementada; existem apenas cenários derivados das regras confirmadas. Os demais dependem de definição.
+> **Status:** Automatizados em `tests/Feature/Admin/SubjectManagementTest.php` e `tests/Feature/DashboardTest.php`.
 
-## 1. Casos derivados de regras confirmadas
-
-| Código | Cenário | Resultado esperado | Status |
-|---|---|---|---|
-| TC-DIS-01 | Cadastrar disciplina vinculada a um curso existente | Disciplina registrada com vínculo ao curso | Pendente de detalhamento (dados e fluxo) |
-| TC-DIS-02 | Cadastrar disciplinas em cursos diferentes | Cada disciplina permanece vinculada ao seu respectivo curso | Pendente de detalhamento |
-| TC-DIS-03 | Consultar disciplinas de um curso | São exibidas apenas as disciplinas daquele curso | Pendente de detalhamento |
-| TC-DIS-04 | Cadastrar disciplinas sem restrição ao curso de Sistemas de Informação | Disciplinas de outros cursos são aceitas | Pendente de detalhamento |
-
-## 2. Casos dependentes de definição
-
-| Código | Cenário | Status |
+| Código | Cenário e resultado esperado | Teste |
 |---|---|---|
-| TC-DIS-05 | Validação de campos obrigatórios da disciplina | Pendente de definição |
-| TC-DIS-06 | Vinculação a curso inexistente | Pendente de definição |
-| TC-DIS-07 | Duplicidade conforme regra de unicidade definida | Pendente de definição |
-| TC-DIS-08 | Edição de disciplina por usuário autorizado | Pendente de definição |
-| TC-DIS-09 | Tentativa de operação por usuário sem permissão | Pendente de definição |
-| TC-DIS-10 | Exclusão de disciplina conforme regra definida | Pendente de definição |
-| TC-DIS-11 | Comportamento de disciplina quando o curso é inativado/excluído | Pendente de definição |
-| TC-DIS-12 | Integridade referencial entre disciplina e curso | Pendente de definição |
-| TC-DIS-13 | Interface e mensagens em português brasileiro | Pendente de definição |
-
-## 3. Requisitos de teste aplicáveis
-
-- Testar o vínculo e a independência por curso (RN-01 a RN-03).
-- Testar permissões e autorizações.
-- Cobrir cenários alternativos e situações de erro.
-- Seguir [.claude/rules/tests.md](../../../.claude/rules/tests.md).
-
-## 4. Pendências
-
-- Definir fluxos, dados de entrada e resultados esperados após aprovação da [spec.md](spec.md).
-- Definir a estratégia de testes de banco (DIV-05 em [../../04-arquitetura.md](../../04-arquitetura.md)).
+| TC-DIS-01 | Disciplina registrada com vínculo ao curso | `SubjectManagementTest::test_administrador_cadastra_disciplina_em_um_curso` |
+| TC-DIS-02 | Cursos diferentes podem repetir nome e código | `SubjectManagementTest::test_cursos_diferentes_podem_ter_disciplinas_com_o_mesmo_nome_e_codigo` |
+| TC-DIS-03 | Estudante vê apenas as disciplinas ativas do próprio curso | `DashboardTest::test_estudante_ve_somente_disciplinas_ativas_do_proprio_curso` |
+| TC-DIS-04 | Listagem filtrada por curso | `SubjectManagementTest::test_listagem_filtra_por_curso` |
+| TC-DIS-05 | Validação dos campos e de curso inexistente | `SubjectManagementTest::test_disciplina_valida_os_campos` |
+| TC-DIS-06 | Curso inativo não recebe disciplina nova | `SubjectManagementTest::test_curso_inativo_nao_recebe_disciplina_nova` |
+| TC-DIS-07 | Nome e código únicos no curso | `SubjectManagementTest::test_nome_e_codigo_nao_se_repetem_no_mesmo_curso` |
+| TC-DIS-08 | Disciplina de curso inativo ainda pode ser editada | `SubjectManagementTest::test_disciplina_de_curso_inativo_ainda_pode_ser_editada` |
+| TC-DIS-09 | Estudante não acessa a gestão de disciplinas | `SubjectManagementTest::test_estudante_nao_acessa_a_gestao_de_disciplinas` |
+| TC-DIS-10 | Inativar sem apagar | `SubjectManagementTest::test_administrador_inativa_disciplina_sem_apagar` |
+| TC-DIS-11 | Integridade entre disciplina e curso | `SubjectManagementTest::test_banco_impede_apagar_curso_com_disciplinas` |
