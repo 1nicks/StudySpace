@@ -54,6 +54,7 @@ app/
 database/grades/                             (grades curriculares prontas)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
+resources/images/                            (logo e livro, em uma versão por tema)
 resources/js/app.js                          (Bootstrap e jQuery)
 resources/js/progress.js                     (marcação sem recarregar a página)
 resources/js/photo.js                        (prévia e redução da foto antes do envio)

@@ -9,6 +9,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="light dark">
         <title>{{ $title ? "{$title} | StudySpace" : 'StudySpace' }}</title>
+        <x-favicon />
         <x-theme-script />
         @if ($hasSidebar)
             <x-sidebar-state-script />
