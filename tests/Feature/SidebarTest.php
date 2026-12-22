@@ -30,18 +30,18 @@ class SidebarTest extends TestCase
         );
     }
 
-    public function test_estudante_ve_somente_o_painel(): void
+    public function test_estudante_ve_o_painel_e_os_compartilhados(): void
     {
         $response = $this->actingAs(User::factory()->create(['name' => 'Bruno Lima']))->get(route('dashboard'));
 
-        $this->assertSame([route('dashboard') => true], $this->sidebarLinks($response));
+        $this->assertSame([route('dashboard') => true, route('study.shared') => false], $this->sidebarLinks($response));
         $response->assertSee('Bruno Lima')->assertSee('Estudante')->assertSee('Sair');
     }
 
     public function test_administrador_ve_os_links_de_gestao_com_a_pagina_atual_marcada(): void
     {
         $this->actingAs(User::factory()->administrator()->create());
-        $routes = ['dashboard', 'admin.courses.index', 'admin.subjects.index', 'admin.users.index'];
+        $routes = ['dashboard', 'admin.courses.index', 'admin.subjects.index', 'admin.users.index', 'study.shared'];
 
         foreach ($routes as $current) {
             $expected = [];
@@ -85,7 +85,7 @@ class SidebarTest extends TestCase
 
         preg_match_all('/class="[^"]*sidebar-item[^"]*".*?<svg[^>]*aria-hidden="true".*?<span class="sidebar-label">([^<]+)<\/span>/su', $html, $items);
 
-        $this->assertSame(['Painel', 'Cursos', 'Disciplinas', 'Usuários', 'Sair'], $items[1]);
+        $this->assertSame(['Painel', 'Cursos', 'Disciplinas', 'Usuários', 'Compartilhados', 'Sair'], $items[1]);
     }
 
     public function test_estado_salvo_e_aplicado_antes_do_conteudo_so_na_area_interna(): void

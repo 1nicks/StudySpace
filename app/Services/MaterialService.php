@@ -8,8 +8,6 @@ use App\Models\Subject;
 use App\Support\MaterialFiles;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
-use RuntimeException;
 
 class MaterialService
 {
@@ -88,26 +86,9 @@ class MaterialService
         $material->fill($data);
 
         if (($data['file'] ?? null) instanceof UploadedFile) {
-            $path = $data['file']->store('materials', MaterialFiles::DISK);
-            throw_if($path === false, RuntimeException::class, 'Não foi possível gravar o arquivo do material.');
-
             // O arquivo anterior continua no disco: nada é apagado sem autorização (RN-06).
-            $material->file_path = $path;
-            $material->file_name = $this->cleanName($data['file']);
-            $material->file_size = $data['file']->getSize();
+            $material->forceFill(MaterialFiles::store($data['file'], 'materials'));
         }
-    }
-
-    /**
-     * Nome mostrado no download, sem caracteres de controle e dentro da coluna.
-     */
-    private function cleanName(UploadedFile $file): string
-    {
-        $name = preg_replace('/[[:cntrl:]\/\\\\]/u', '', $file->getClientOriginalName()) ?? '';
-        $extension = Str::lower($file->getClientOriginalExtension());
-        $base = Str::substr(Str::beforeLast($name, '.'), 0, 200);
-
-        return ($base === '' ? 'material' : $base).'.'.$extension;
     }
 
     /**

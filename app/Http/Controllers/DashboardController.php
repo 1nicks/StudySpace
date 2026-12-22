@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\StudyItem;
 use App\Models\Subject;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -21,6 +23,7 @@ class DashboardController extends Controller
 
         if ($user->isAdministrator()) {
             return view('dashboard-administrator', [
+                'studySubjects' => $this->studySubjectsOutsideCourse($user),
                 'courses' => Course::active()
                     ->with(['subjects' => fn ($query) => $query->active()->select('id', 'course_id', 'term')])
                     ->orderBy('name')
@@ -35,6 +38,7 @@ class DashboardController extends Controller
         // O estudante vê somente as disciplinas ativas do próprio curso.
         return view('dashboard-student', [
             'course' => $user->course,
+            'studySubjects' => $this->studySubjectsOutsideCourse($user),
             'subjectsByTerm' => $user->course
                 ? $user->course->subjects()->active()
                     ->withCount(['materials' => fn ($query) => $query->active()])
@@ -43,5 +47,20 @@ class DashboardController extends Controller
                 : collect(),
             'statuses' => $user->enrollments()->pluck('status', 'subject_id'),
         ]);
+    }
+
+    /**
+     * Disciplinas em que a pessoa guardou itens e que não abrem mais pela grade,
+     * porque ela mudou de curso ou de perfil ou porque a disciplina foi inativada.
+     *
+     * @return Collection<int, Subject>
+     */
+    private function studySubjectsOutsideCourse(User $user): Collection
+    {
+        return Subject::query()
+            ->whereIn('id', StudyItem::withTrashed()->whereBelongsTo($user, 'owner')->select('subject_id'))
+            ->orderBy('name')
+            ->get()
+            ->reject(fn (Subject $subject) => $user->can('create', [StudyItem::class, $subject]));
     }
 }

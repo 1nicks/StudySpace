@@ -172,6 +172,7 @@ return [
         'file' => 'arquivo',
         'is_active' => 'situação',
         'name' => 'nome',
+        'parent_id' => 'pasta',
         'password' => 'senha',
         'password_confirmation' => 'confirmação da senha',
         'photo' => 'foto',

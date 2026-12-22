@@ -97,6 +97,6 @@ Os cenários e os testes que os cobrem estão em [test-cases.md](test-cases.md).
 
 ## 17. Pendências de definição
 
-- Materiais do próprio estudante.
+- Materiais do estudante têm especificação própria, em [Materiais pessoais](../materiais-pessoais/spec.md).
 - Limpeza de arquivos substituídos.
 - Aviso ao estudante quando um material novo é publicado.

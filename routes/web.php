@@ -13,6 +13,9 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\MaterialDownloadController;
+use App\Http\Controllers\Study\ReceivedShareController;
+use App\Http\Controllers\Study\StudyItemAccessController;
+use App\Http\Controllers\Study\StudyItemController;
 use App\Http\Controllers\SubjectController as StudentSubjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,6 +51,36 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('disciplinas/{subject}', [StudentSubjectController::class, 'show'])->name('subjects.show');
     Route::get('materiais/{material}/arquivo', MaterialDownloadController::class)->name('materials.download');
+
+    // Itens pessoais. Só a remoção reversível existe, sem rota de exclusão.
+    Route::name('study.')->group(function () {
+        Route::controller(StudyItemController::class)->group(function () {
+            Route::get('disciplinas/{subject}/meus-materiais', 'index')->name('index');
+            Route::get('disciplinas/{subject}/meus-materiais/removidos', 'removed')->name('removed');
+            Route::get('disciplinas/{subject}/meus-materiais/cadastrar', 'create')->name('create');
+            Route::post('disciplinas/{subject}/meus-materiais', 'store')->middleware('throttle:60,1,itens')->name('store');
+
+            Route::get('meus-materiais/{item}', 'show')->name('items.show');
+            Route::get('meus-materiais/{item}/arquivo', 'download')->name('items.download');
+            Route::get('meus-materiais/{item}/editar', 'edit')->name('items.edit');
+            Route::put('meus-materiais/{item}', 'update')->name('items.update');
+            Route::patch('meus-materiais/{item}/remover', 'remove')->name('items.remove');
+            Route::patch('meus-materiais/{item}/restaurar', 'restore')->withTrashed()->name('items.restore');
+        });
+
+        Route::controller(StudyItemAccessController::class)->group(function () {
+            Route::get('meus-materiais/{item}/acesso', 'index')->name('access.index');
+            Route::post('meus-materiais/{item}/acesso', 'store')->middleware('throttle:30,60,convites')->name('access.store');
+            Route::patch('meus-materiais/{item}/acesso/{share}/retirar', 'revoke')->scopeBindings()->name('access.revoke');
+        });
+
+        Route::controller(ReceivedShareController::class)->group(function () {
+            Route::get('compartilhados', 'index')->name('shared');
+            Route::patch('compartilhados/{share}/aceitar', 'accept')->name('invitations.accept');
+            Route::patch('compartilhados/{share}/recusar', 'decline')->name('invitations.decline');
+            Route::patch('compartilhados/{share}/sair', 'leave')->name('shared.leave');
+        });
+    });
 
     // Sem rota de exclusão: registros são apenas inativados.
     Route::prefix('admin')->name('admin.')->group(function () {

@@ -20,9 +20,10 @@ A estrutura e o fluxo de trabalho são definidos em [decisions/004-organizacao-d
 | Progresso do estudante | [progresso/](progresso/spec.md) | Aprovada | Implementada |
 | Conta | [conta/](conta/spec.md) | Aprovada | Implementada |
 | Materiais | [materiais/](materiais/spec.md) | Aprovada | Implementada |
+| Materiais pessoais | [materiais-pessoais/](materiais-pessoais/spec.md) | Aprovada | Implementada |
 | Usuários | [usuarios/](usuarios/spec.md) | Aprovada | Implementada |
 
-Materiais do próprio estudante e outros recursos de estudo ainda não têm definição suficiente para uma pasta própria. Ver [02-regras-de-negocio.md](../02-regras-de-negocio.md).
+Outros recursos de estudo ainda não têm definição suficiente para uma pasta própria. Ver [02-regras-de-negocio.md](../02-regras-de-negocio.md).
 
 ## 3. Próximos passos
 

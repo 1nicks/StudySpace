@@ -141,12 +141,13 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | `search-form` | Busca das listagens |
 | `status-badge` e `status-form` | Situação e botão de ativar ou inativar |
 | `move-form` | Botões de subir e descer uma linha na ordem |
+| `study.*` | Itens pessoais: lista, caminho de pastas, botões de criar e remover |
 | `error-page` | Páginas de erro, sem depender de sessão |
 
 ### 5.1 Navegação
 
 - A sidebar é a navegação principal de quem entrou, estudante ou administrador. As páginas públicas (inicial, entrada, cadastro e senha) não a exibem.
-- Mostra apenas os links que o perfil pode usar, conforme as Policies: **Painel** para todos, e **Cursos**, **Disciplinas** e **Usuários** para o administrador.
+- Mostra apenas os links que o perfil pode usar, conforme as Policies: **Painel** e **Compartilhados** para todos, e **Cursos**, **Disciplinas** e **Usuários** para o administrador.
 - A página atual fica destacada e marcada com `aria-current="page"`.
 - A foto ou as iniciais, o nome e o perfil ficam no fim da sidebar e abrem **Minha conta**. O botão **Sair** vem logo abaixo.
 - Recolhida, a sidebar mantém o quadro da foto, na mesma coluna dos ícones.
@@ -172,6 +173,8 @@ No painel do estudante, os botões da grade são de alternar: marcam, trocam ou 
 As grades de exemplo das páginas públicas ficam em `app/Support/ExampleGrades.php`. São ilustrativas e não vêm do banco.
 
 No painel do estudante, o nome de cada disciplina na grade abre a página dela, e o bloco mostra quantos materiais há. O cabeçalho dessa página repete a cor do período. Texto com mais de 600 caracteres abre a pedido, e link externo abre em nova aba.
+
+A mesma página tem a seção **Meus materiais**, com os itens pessoais. Cada item diz quem o vê, em texto e com o marcador de situação. No celular, as ações descem para baixo do nome.
 
 O formulário de material mostra só o campo do tipo escolhido e avisa antes do envio quando o arquivo passa do limite.
 

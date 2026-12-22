@@ -59,4 +59,6 @@
             </ol>
         @endif
     </section>
+
+    <x-study.area :$subject :$items :$removedCount />
 </x-layout>

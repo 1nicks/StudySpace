@@ -49,5 +49,14 @@
         @case('down')
             <path d="M6 9l6 6 6-6" />
             @break
+        @case('folder')
+            <path d="M3 6a1 1 0 0 1 1-1h5l2 2.5h9a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+            @break
+        @case('shared')
+            <circle cx="6" cy="12" r="2.5" />
+            <circle cx="17.5" cy="6" r="2.5" />
+            <circle cx="17.5" cy="18" r="2.5" />
+            <path d="M8.2 10.8l7-3.6M8.2 13.2l7 3.6" />
+            @break
     @endswitch
 </svg>

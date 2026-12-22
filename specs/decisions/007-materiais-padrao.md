@@ -37,7 +37,7 @@ Atende ao pedido com uma tabela só. O disco privado mantém a regra de acesso n
 
 - A pasta `storage/app/private/materials` passa a fazer parte do backup.
 - Um material usado em duas disciplinas é cadastrado em cada uma.
-- Materiais do próprio estudante exigem nova decisão. Ver a seção 7 de [../05-banco-de-dados.md](../05-banco-de-dados.md).
+- Materiais do próprio estudante foram definidos depois, na [DEC-008](008-materiais-pessoais.md).
 
 ## 7. Referências
 

@@ -49,7 +49,9 @@
             <p class="notice notice-error" role="alert" data-progress-error hidden>Não foi possível salvar a marcação. Recarregue a página e tente de novo.</p>
 
             <x-grade :periods="$subjectsByTerm" :label="'Grade de '.$course->name" :$statuses linked />
-            <p class="grade-key">Abra uma disciplina para ver os materiais dela. Quanto mais alto o bloco, maior a carga horária. A cor vai do azul ao roxo conforme o curso avança.</p>
+            <p class="grade-key">Abra uma disciplina para ver os materiais dela e guardar os seus. Quanto mais alto o bloco, maior a carga horária. A cor vai do azul ao roxo conforme o curso avança.</p>
         @endif
     @endif
+
+    <x-study.elsewhere :subjects="$studySubjects" />
 </x-layout>
