@@ -1,6 +1,6 @@
 {{-- Cabeçalho das páginas públicas. Quem entrou navega pela sidebar. --}}
 <header class="site-header">
-    <a class="wordmark" href="{{ route('home') }}">StudySpace</a>
+    <a class="brand" href="{{ route('home') }}"><x-logo /></a>
 
     <nav class="d-flex gap-2" aria-label="Acesso">
         @auth

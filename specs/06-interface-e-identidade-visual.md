@@ -62,7 +62,7 @@ O azul do tema claro não tem contraste suficiente para texto pequeno. Por isso 
 ### 1.6 Tipografia
 
 - **Família única:** Archivo, da Omnibus-Type, com licença SIL OFL 1.1. O arquivo e a licença ficam em `resources/fonts/archivo`, servidos pela própria aplicação.
-- **A largura da letra separa os papéis:** larga (116% a 122%) nos títulos e no nome da marca, normal no texto e estreita (88%) nos blocos da grade, onde o espaço é pouco.
+- **A largura da letra separa os papéis:** larga (116% a 122%) nos títulos, normal no texto e estreita (88%) nos blocos da grade, onde o espaço é pouco.
 - Números de horas, datas e quantidades usam algarismos de largura fixa.
 
 ### 1.7 A grade curricular
@@ -83,6 +83,21 @@ O azul do tema claro não tem contraste suficiente para texto pequeno. Por isso 
 | Concluída | Preenchido com a cor do período | "Concluída" e botão do visto marcado |
 
 - O preenchimento escurece no tema claro e clareia no tema escuro, para manter o contraste do texto.
+
+### 1.8 Logo
+
+A logo é um livro aberto em gradiente, do azul ao roxo, acima do nome StudySpace. Há uma versão para cada tema, e cada uma tem as próprias cores e letras.
+
+| Versão | Arquivos em `resources/images` | Onde aparece |
+|---|---|---|
+| Completa | `logo-light.webp` e `logo-dark.webp` | Cabeçalho das páginas públicas, sidebar aberta e menu do celular |
+| Só o livro | `symbol-light.webp` e `symbol-dark.webp` | Sidebar recolhida e topo do celular |
+| Ícone da aba | `favicon-light.png`, `favicon-dark.png` e `favicon.ico`, em `public` | Aba do navegador |
+
+- Os arquivos foram recortados das artes originais, com fundo transparente e sem margem. Não redesenhe, não troque as cores e não mude a posição do nome em relação ao livro.
+- O componente `logo` escolhe a versão pelos tokens `--logo` e `--symbol`, que mudam com `data-theme`. O ícone da aba segue a preferência do sistema.
+- O nome StudySpace acompanha a imagem em texto, para leitores de tela.
+- Fora do cabeçalho e da navegação, o nome aparece em texto comum. As páginas de erro têm só o ícone da aba, e os e-mails continuam sem a imagem.
 
 ## 2. Princípios de interface
 
@@ -116,6 +131,7 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | Temas claro e escuro | Seguem a preferência do sistema, por `data-theme` e `data-bs-theme` em `:root` |
 | Paleta e tokens | Aplicados sobre as variáveis do Bootstrap |
 | Gradiente da marca | Escala de cor da grade curricular |
+| Logo | Aplicada nos dois temas, conforme o item 1.8 |
 | Tipografia | Archivo, conforme o item 1.6 |
 | Movimento | A grade da página inicial se monta ao abrir e ao trocar de exemplo. Quem pede menos movimento no sistema não vê a animação |
 | Páginas de erro | 403, 404, 419, 429, 500 e 503 em português |
@@ -127,6 +143,8 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | `layout` | Estrutura das páginas. O atributo `public` dispensa a sidebar |
 | `sidebar` e `nav-item` | Navegação da área interna |
 | `sidebar-state-script` | Aplica o estado salvo da sidebar antes da primeira pintura |
+| `logo` | Logo completa ou, com o atributo `symbol`, só o livro |
+| `favicon` | Ícone da aba, em uma versão por tema |
 | `icon` | Ícones em SVG, desenhados no projeto |
 | `site-header` | Cabeçalho das páginas públicas |
 | `auth-page` | Telas de entrada, cadastro e senha, com a grade de exemplo ao lado no computador |
@@ -147,6 +165,7 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 ### 5.1 Navegação
 
 - A sidebar é a navegação principal de quem entrou, estudante ou administrador. As páginas públicas (inicial, entrada, cadastro e senha) não a exibem.
+- No topo, a logo leva ao **Painel**. Recolhida, a sidebar mostra só o livro.
 - Mostra apenas os links que o perfil pode usar, conforme as Policies: **Painel** e **Compartilhados** para todos, e **Cursos**, **Disciplinas** e **Usuários** para o administrador.
 - A página atual fica destacada e marcada com `aria-current="page"`.
 - A foto ou as iniciais, o nome e o perfil ficam no fim da sidebar e abrem **Minha conta**. O botão **Sair** vem logo abaixo.
@@ -187,7 +206,7 @@ DIV-01, DIV-02, DIV-04 e DIV-10 foram resolvidas. Ver [04-arquitetura.md](04-arq
 ## 7. Pendências de definição
 
 - **Escolha manual de tema:** hoje o tema segue o sistema, sem botão de troca.
-- **Biblioteca de ícones, logo e marca:** a sidebar usa ícones próprios até haver uma definição. O nome aparece apenas como texto, em Archivo largo.
+- **Biblioteca de ícones:** a sidebar usa ícones próprios até haver uma definição.
 
 ## 8. Padrões para futuras implementações
 

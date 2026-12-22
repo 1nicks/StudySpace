@@ -3,6 +3,17 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Logo] — 22/12/2026
+
+### Adicionado
+
+- Logo do StudySpace no cabeçalho das páginas públicas, na sidebar e no menu do celular, com uma versão para cada tema.
+- Livro da logo na sidebar recolhida, no topo do celular e no ícone da aba.
+
+### Alterado
+
+- O nome em texto deu lugar à logo. Ele continua disponível para leitores de tela.
+
 ## [Segurança do compartilhamento e limites] — 22/12/2026
 
 ### Adicionado
