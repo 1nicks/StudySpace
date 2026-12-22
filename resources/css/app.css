@@ -45,7 +45,7 @@
     --bs-font-sans-serif: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-a:not(.btn, .nav-link, .navbar-brand, .page-link, .visually-hidden-focusable) {
+a:not(.btn, .nav-link, .navbar-brand, .page-link) {
     color: var(--primary-strong);
     text-underline-offset: 0.2em;
 }
@@ -55,18 +55,60 @@ a:not(.btn, .nav-link, .navbar-brand, .page-link, .visually-hidden-focusable) {
     outline-offset: 2px;
 }
 
-.site-header {
+/* Recebem foco por código, para leitores de tela, e não são controles. */
+main:focus-visible,
+.sidebar .offcanvas-lg:focus-visible {
+    outline: 0;
+}
+
+/* Aparece só quando recebe foco, sem ocupar espaço na página. */
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 1080;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* Estrutura: páginas públicas em uma coluna, área interna com sidebar. */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    border-top: 3px solid;
+    border-image: var(--brand-gradient) 1;
+}
+
+.app-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.site-header,
+.topbar {
     background-color: var(--surface);
     border-bottom: 1px solid var(--border);
 }
 
-.brand-bar {
-    height: 3px;
-    background: var(--brand-gradient);
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
 }
 
 .navbar-brand {
     color: var(--text);
+    font-size: 1.25rem;
     font-weight: 700;
     letter-spacing: -0.01em;
 }
@@ -75,17 +117,74 @@ a:not(.btn, .nav-link, .navbar-brand, .page-link, .visually-hidden-focusable) {
     color: var(--text);
 }
 
-.navbar .nav-link {
+.sidebar .offcanvas-lg {
+    --bs-offcanvas-width: 17rem;
+    --bs-offcanvas-bg: var(--surface);
+    --bs-offcanvas-color: var(--text);
+}
+
+.sidebar .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .nav {
+    gap: 0.25rem;
+}
+
+.sidebar .nav-link {
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
     color: var(--muted);
 }
 
-.navbar .nav-link:hover,
-.navbar .nav-link.active {
+.sidebar .nav-link:hover {
+    background-color: color-mix(in srgb, var(--text) 7%, var(--surface));
     color: var(--text);
 }
 
-.navbar .nav-link.active {
+.sidebar .nav-link.active {
+    background-color: color-mix(in srgb, var(--primary) 16%, var(--surface));
+    color: var(--text);
     font-weight: 600;
+}
+
+.sidebar-account {
+    margin-top: auto;
+    padding: 1.5rem 0.75rem 0;
+}
+
+@media (min-width: 992px) {
+    .app-shell-sidebar {
+        flex-direction: row;
+    }
+
+    .app-shell-sidebar .app-content > .container {
+        padding-inline: 1.75rem;
+    }
+
+    .sidebar {
+        flex: 0 0 15rem;
+        background-color: var(--surface);
+        border-right: 1px solid var(--border);
+    }
+
+    .sidebar .offcanvas-lg {
+        position: sticky;
+        top: 0;
+        height: calc(100vh - 3px);
+        overflow-y: auto;
+    }
+
+    .sidebar .offcanvas-body {
+        min-height: 100%;
+        padding: 1.25rem 0.75rem;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 1.25rem;
+        padding-inline: 0.75rem;
+    }
 }
 
 .panel {

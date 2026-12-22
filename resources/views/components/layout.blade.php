@@ -1,4 +1,6 @@
-@props(['title' => null])
+@props(['title' => null, 'public' => false])
+
+@php($hasSidebar = auth()->check() && ! $public)
 
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light" data-bs-theme="light">
@@ -10,21 +12,29 @@
         <x-theme-script />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="d-flex flex-column min-vh-100">
-        <a class="visually-hidden-focusable btn btn-primary m-2" href="#conteudo">Ir para o conteúdo</a>
+    <body>
+        <a class="skip-link btn btn-primary" href="#conteudo">Ir para o conteúdo</a>
 
-        <x-site-header />
-
-        <main id="conteudo" class="container py-4 py-lg-5 flex-grow-1" tabindex="-1">
-            @if (session('status'))
-                <div class="panel p-3 mb-4" role="status">{{ session('status') }}</div>
+        <div @class(['app-shell', 'app-shell-sidebar' => $hasSidebar])>
+            @if ($hasSidebar)
+                <x-sidebar />
+            @else
+                <x-site-header />
             @endif
 
-            {{ $slot }}
-        </main>
+            <div class="app-content">
+                <main id="conteudo" class="container py-4 py-lg-5 flex-grow-1" tabindex="-1">
+                    @if (session('status'))
+                        <div class="panel p-3 mb-4" role="status">{{ session('status') }}</div>
+                    @endif
 
-        <footer class="container py-4 text-body-secondary small">
-            StudySpace, plataforma de organização acadêmica.
-        </footer>
+                    {{ $slot }}
+                </main>
+
+                <footer class="container py-4 text-body-secondary small">
+                    StudySpace, plataforma de organização acadêmica.
+                </footer>
+            </div>
+        </div>
     </body>
 </html>
