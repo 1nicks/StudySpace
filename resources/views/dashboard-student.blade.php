@@ -16,9 +16,9 @@
                     <table class="table mb-0">
                         <thead>
                             <tr>
-                                <th scope="col">Disciplina</th>
-                                <th scope="col">Código</th>
-                                <th scope="col">Carga horária</th>
+                                <th scope="col" class="w-50">Disciplina</th>
+                                <th scope="col" class="w-25">Código</th>
+                                <th scope="col" class="w-25">Carga horária</th>
                             </tr>
                         </thead>
                         <tbody>
