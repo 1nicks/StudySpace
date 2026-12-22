@@ -75,6 +75,12 @@ Depois, crie o primeiro administrador. O comando pergunta nome, e-mail e senha:
 php artisan studyspace:criar-admin
 ```
 
+Opcionalmente, cadastre Sistemas de Informação com as disciplinas da matriz da Unoeste. O comando pode ser repetido sem duplicar nada:
+
+```sh
+php artisan studyspace:cadastrar-grade sistemas-de-informacao
+```
+
 ## 7. Dependências frontend e build
 
 O projeto possui `.npmrc` com `ignore-scripts=true`:
