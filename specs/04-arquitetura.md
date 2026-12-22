@@ -51,6 +51,7 @@ app/
   Services/StudyItemService.php              (pastas, documentos e notas pessoais)
   Services/StudySharingService.php           (convites e acesso aos itens pessoais)
   Support/MaterialFiles.php                  (formatos, limite, gravação e download dos arquivos)
+config/studyspace.php                        (limite de espaço dos documentos pessoais)
 database/grades/                             (grades curriculares prontas)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
@@ -67,6 +68,7 @@ routes/web.php                               (rotas em português)
 
 - `/`: página inicial.
 - `/cadastro`, `/entrar`, `/sair`, `/esqueci-a-senha` e `/redefinir-senha`: acesso.
+- `/confirmar-email` e `/confirmar-email/{id}/{hash}`: pedido e abertura do link de confirmação, para quem está conectado.
 - `/painel`: painel, com conteúdo conforme o perfil.
 - `/painel/disciplinas/{disciplina}`: recebe a marcação do estudante (`PATCH`).
 - `/conta` e `/conta/foto`: nome e foto de quem está conectado.
@@ -124,6 +126,7 @@ Detalhamento operacional em [.claude/rules/backend.md](../.claude/rules/backend.
 - [decisions/006-progresso-do-estudante.md](decisions/006-progresso-do-estudante.md)
 - [decisions/007-materiais-padrao.md](decisions/007-materiais-padrao.md)
 - [decisions/008-materiais-pessoais.md](decisions/008-materiais-pessoais.md)
+- [decisions/009-confirmacao-de-email-e-limites.md](decisions/009-confirmacao-de-email-e-limites.md)
 
 ## 6. Pendências de definição
 

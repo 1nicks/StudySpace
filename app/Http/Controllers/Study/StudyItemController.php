@@ -60,6 +60,7 @@ class StudyItemController extends Controller
             'item' => null,
             'parentId' => $request->integer('pasta') ?: null,
             'destinations' => $this->items->destinations($request->user(), $subject, $type),
+            'usedBytes' => $type === StudyItemType::Document ? $this->items->usedBytes($request->user()) : 0,
         ]);
     }
 

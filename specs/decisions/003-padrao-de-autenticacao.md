@@ -17,7 +17,7 @@ O projeto tinha apenas a estrutura padrão do Laravel: modelo `User`, tabelas de
 - Implementação própria sobre os recursos do Laravel, sem starter kit nem pacote adicional.
 - Cadastro feito pelo próprio estudante, com e-mail e senha.
 - Redefinição de senha por link enviado ao e-mail.
-- Verificação de e-mail não obrigatória.
+- Verificação de e-mail não obrigatória para entrar. A [DEC-009](009-confirmacao-de-email-e-limites.md) passou a exigi-la para receber convites.
 - Primeiro administrador criado por comando no terminal.
 
 **Status:** aprovada em 22/12/2026.

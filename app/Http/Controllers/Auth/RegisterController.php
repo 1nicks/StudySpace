@@ -24,7 +24,9 @@ class RegisterController extends Controller
     {
         $user = $users->registerStudent($request->validated());
 
-        event(new Registered($user));
+        // Envia o link de confirmação. Se o envio falhar, o erro é registrado e o
+        // cadastro continua: a pessoa pede outro link em Compartilhados.
+        rescue(fn () => event(new Registered($user)));
 
         Auth::login($user);
         $request->session()->regenerate();

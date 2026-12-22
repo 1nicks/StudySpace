@@ -45,6 +45,7 @@ Administrador com conta ativa.
 - **RN-02 e RN-03** de [../../02-regras-de-negocio.md](../../02-regras-de-negocio.md).
 - Cada estudante tem exatamente um curso. Administrador não tem curso.
 - O administrador define a senha inicial no cadastro. A edição não altera a senha.
+- Trocar o e-mail de uma conta desfaz a confirmação do e-mail (RN-24), e a pessoa confirma o novo.
 - Ninguém altera o próprio perfil nem inativa a própria conta, para que a plataforma não fique sem administrador.
 - Usuário não é excluído, apenas inativado (RN-13).
 

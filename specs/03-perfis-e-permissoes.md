@@ -19,7 +19,7 @@ Cada usuário tem um só perfil. O primeiro administrador é criado por `php art
 | Alterar o próprio nome e a própria foto | Não | Sim | Sim |
 | Ver e baixar materiais | Não | Sim, os ativos do próprio curso | Sim, pela gestão |
 | Guardar itens pessoais nas disciplinas | Não | Sim, no próprio curso | Não |
-| Ver itens pessoais de outra pessoa | Não | Só com convite aceito | Só com convite aceito |
+| Ver itens pessoais de outra pessoa | Não | Só com convite aceito e e-mail confirmado | Só com convite aceito e e-mail confirmado |
 | Gerenciar cursos | Não | Não | Sim |
 | Gerenciar disciplinas | Não | Não | Sim |
 | Gerenciar materiais das disciplinas | Não | Não | Sim |

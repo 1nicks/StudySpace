@@ -21,6 +21,10 @@
 - **Mudanças de lugar:** a pasta de destino é conferida com bloqueio da linha do dono, para dois pedidos simultâneos não formarem um ciclo.
 - **Convite:** uma linha por pessoa e item, reaproveitada em um novo convite.
 
+- **Mudança de situação do convite:** `changeStatus` relê a linha com bloqueio e só aceita as passagens de `ShareStatus::allowedFrom`. Quem chega tarde recebe 404, como na Policy.
+- **Contador do menu:** uma só consulta, que sobe até `StudyItemService::MAX_DEPTH` pastas por junção. A lista completa só é carregada em **Compartilhados**.
+- **Espaço da conta:** a soma é conferida com a linha do dono bloqueada, antes de gravar o arquivo.
+
 ## 3. Testes
 
 Casos em [test-cases.md](test-cases.md). A suíte roda em SQLite na máquina local e em MariaDB 11.4.12 e SQLite no GitHub Actions.

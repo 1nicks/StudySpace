@@ -50,3 +50,12 @@
 | TC-PES-44 | Administrador convidado vê só o que aceitou | `StudyPrivacyTest::test_administrador_convidado_ve_somente_o_que_aceitou` |
 | TC-PES-45 | Convite só muda pelo item a que pertence | `StudyPrivacyTest::test_convite_de_um_item_nao_e_alterado_pelo_endereco_de_outro` |
 | TC-PES-46 | Banco impede apagar dono ou pasta com itens | `StudyPrivacyTest::test_banco_impede_apagar_dono_ou_pasta_com_itens` |
+| TC-PES-47 | Documento que passa do espaço da conta é recusado | `StudyItemTest::test_documento_que_passa_do_espaco_da_conta_e_recusado` |
+| TC-PES-48 | Espaço cheio não impede o uso do que já existe | `StudyItemTest::test_espaco_cheio_nao_impede_pastas_notas_nem_o_uso_do_que_ja_existe` |
+| TC-PES-49 | Formulário mostra o espaço usado | `StudyItemTest::test_formulario_de_documento_mostra_o_espaco_usado` |
+| TC-PES-50 | Contador do menu confere com a lista, em uma consulta | `StudySharingTest::test_contador_do_menu_usa_uma_consulta_e_confere_com_a_lista` |
+| TC-PES-51 | Conta sem e-mail confirmado não recebe convites | `StudySharingTest::test_conta_sem_email_confirmado_nao_recebe_convites` |
+| TC-PES-52 | Acesso já aceito fica suspenso até a confirmação | `StudySharingTest::test_acesso_ja_aceito_fica_suspenso_ate_confirmar_o_email` |
+| TC-PES-53 | Conta sem e-mail confirmado usa os próprios itens | `StudySharingTest::test_conta_sem_email_confirmado_usa_os_proprios_itens` |
+| TC-PES-54 | Aceite simultâneo não desfaz a retirada | `StudySharingTest::test_aceite_simultaneo_nao_desfaz_a_retirada` |
+| TC-PES-55 | Mudança de situação parte do estado gravado | `StudySharingTest::test_mudanca_de_situacao_parte_do_estado_gravado` |

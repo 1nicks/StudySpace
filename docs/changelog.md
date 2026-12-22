@@ -3,6 +3,26 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Segurança do compartilhamento e limites] — 22/12/2026
+
+### Adicionado
+
+- Confirmação de e-mail por link, enviado no cadastro e disponível em **Compartilhados**.
+- Limite de 500 MB por conta para documentos pessoais, contando os removidos (`STUDY_STORAGE_QUOTA_MB`).
+- Limite de 50 entradas erradas por IP a cada 10 minutos, somando todas as contas.
+- Decisão [DEC-009](../specs/decisions/009-confirmacao-de-email-e-limites.md).
+
+### Alterado
+
+- Só quem confirmou o e-mail recebe convites e abre o que foi compartilhado. As contas que já existem também precisam confirmar, e o que tinham aceitado volta quando confirmam.
+- O contador de convites do menu usa uma só consulta.
+
+### Corrigido
+
+- Um aceite simultâneo não desfaz mais a retirada do acesso.
+
+Não há migration. O compartilhamento passa a depender do envio de e-mail.
+
 ## [Materiais pessoais] — 22/12/2026
 
 ### Adicionado

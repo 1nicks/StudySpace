@@ -4,7 +4,7 @@
 
 ## 1. Componentes
 
-- Rotas `cadastro`, `entrar`, `sair`, `esqueci-a-senha` e `redefinir-senha`.
+- Rotas `cadastro`, `entrar`, `sair`, `esqueci-a-senha`, `redefinir-senha` e `confirmar-email`.
 - Controladores em `app/Http/Controllers/Auth`.
 - `LoginRequest` e `RegisterRequest` em `app/Http/Requests/Auth`.
 - Middleware `EnsureUserIsActive`.
@@ -15,6 +15,8 @@
 
 - Sem starter kit, porque os oficiais trazem Tailwind e outras dependências fora da stack definida.
 - `AuthenticateSession` do Laravel encerra as outras sessões quando a senha muda.
+- A confirmação usa `MustVerifyEmail` e a notificação do Laravel, sem o middleware `verified`, porque só o compartilhamento depende dela. A assinatura do link é conferida no controlador, para o link vencido levar à tela em que se pede outro.
+- O limite por IP usa um contador separado do limite por conta, e só conta os erros.
 
 ## 3. Testes
 

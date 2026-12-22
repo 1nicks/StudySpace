@@ -75,6 +75,19 @@ class UserManagementTest extends TestCase
         $this->assertSame($password, $user->password);
     }
 
+    public function test_trocar_o_email_desfaz_a_confirmacao(): void
+    {
+        $user = User::factory()->create();
+        $data = ['name' => 'Novo Nome', 'role' => 'student', 'course_id' => $user->course_id];
+        $this->actingAs($this->administrator);
+
+        $this->put(route('admin.users.update', $user), [...$data, 'email' => $user->email])->assertSessionHasNoErrors();
+        $this->assertTrue($user->refresh()->hasVerifiedEmail());
+
+        $this->put(route('admin.users.update', $user), [...$data, 'email' => 'outro@example.com'])->assertSessionHasNoErrors();
+        $this->assertFalse($user->refresh()->hasVerifiedEmail());
+    }
+
     public function test_estudante_pode_continuar_no_curso_que_ficou_inativo(): void
     {
         $user = User::factory()->for(Course::factory()->inactive())->create();

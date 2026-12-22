@@ -52,12 +52,14 @@ class LoginRequest extends FormRequest
 
         if (! $authenticated) {
             RateLimiter::hit($this->throttleKey());
+            RateLimiter::hit($this->ipThrottleKey(), config('auth.login_ip_limit.decay_seconds'));
 
             throw ValidationException::withMessages([
                 'email' => __($inactive ? 'auth.inactive' : 'auth.failed'),
             ]);
         }
 
+        // O limite por IP não é zerado: entrar na própria conta não libera novas tentativas nas outras.
         RateLimiter::clear($this->throttleKey());
     }
 
@@ -66,7 +68,13 @@ class LoginRequest extends FormRequest
      */
     private function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), self::MAX_ATTEMPTS)) {
+        $blockedKey = match (true) {
+            RateLimiter::tooManyAttempts($this->throttleKey(), self::MAX_ATTEMPTS) => $this->throttleKey(),
+            RateLimiter::tooManyAttempts($this->ipThrottleKey(), config('auth.login_ip_limit.max_failures')) => $this->ipThrottleKey(),
+            default => null,
+        };
+
+        if ($blockedKey === null) {
             return;
         }
 
@@ -74,7 +82,7 @@ class LoginRequest extends FormRequest
 
         throw ValidationException::withMessages([
             'email' => __('auth.throttle', [
-                'seconds' => RateLimiter::availableIn($this->throttleKey()),
+                'seconds' => RateLimiter::availableIn($blockedKey),
             ]),
         ]);
     }
@@ -82,6 +90,11 @@ class LoginRequest extends FormRequest
     private function throttleKey(): string
     {
         return Str::transliterate(Str::lower($this->string('email')->toString()).'|'.$this->ip());
+    }
+
+    private function ipThrottleKey(): string
+    {
+        return 'login-ip|'.$this->ip();
     }
 
     protected function prepareForValidation(): void

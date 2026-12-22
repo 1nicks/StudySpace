@@ -34,6 +34,7 @@ Visitante, estudante e administrador.
 - Entrada e saída.
 - Opção "Continuar conectado".
 - Redefinição de senha por link enviado ao e-mail.
+- Confirmação do e-mail da conta por link.
 - Criação do primeiro administrador por `php artisan studyspace:criar-admin`.
 
 ## 8. Requisitos não funcionais
@@ -48,8 +49,12 @@ Visitante, estudante e administrador.
 - O cadastro público sempre cria um estudante ativo. Perfil e situação enviados na requisição são ignorados.
 - A senha tem no mínimo 8 caracteres, com letras e números.
 - Depois de 5 tentativas erradas de entrada, o par e-mail e IP espera até 60 segundos.
+- Depois de 50 tentativas erradas em 10 minutos, somando todas as contas, o IP espera até o fim do período. Entrar com sucesso não zera essa soma. Os valores ficam em `config/auth.php`, em `login_ip_limit`.
 - O e-mail é gravado em minúsculas e é único.
-- A verificação de e-mail não é exigida.
+- A confirmação do e-mail não é exigida para entrar, só para receber convites (RN-24). O link é enviado no cadastro e pode ser pedido de novo em **Compartilhados**, até 5 vezes por hora.
+- O link de confirmação vale 60 minutos e só funciona para quem entrou na conta a que ele pertence.
+- Se o envio falha no cadastro, a conta é criada, e o erro vai para o log.
+- Conta criada pelo administrador ou pelo terminal também começa sem confirmação, e a pessoa pede o link.
 - O link de redefinição vale 60 minutos.
 - Trocar a senha encerra as outras sessões da conta.
 
@@ -58,6 +63,7 @@ Visitante, estudante e administrador.
 1. **Cadastro:** o estudante preenche o formulário, a conta é criada e ele chega ao painel.
 2. **Entrada:** o usuário informa e-mail e senha e chega ao painel ou à página que tentou abrir.
 3. **Redefinição:** o usuário pede o link, cria a nova senha e volta para a entrada.
+4. **Confirmação:** o usuário abre o link do e-mail, entra se for preciso e chega a **Compartilhados**.
 
 ## 11. Fluxos alternativos
 
@@ -69,6 +75,7 @@ Visitante, estudante e administrador.
 - **Credenciais inválidas:** a mensagem é a mesma para e-mail desconhecido e senha errada.
 - **Conta inativa:** o aviso só aparece quando a senha está certa.
 - **Conta inativada com sessão aberta:** a sessão é encerrada na requisição seguinte.
+- **Link de confirmação vencido, alterado ou de outra conta:** nada é confirmado, e a pessoa é orientada a pedir outro.
 - **Pedido de redefinição para e-mail sem conta:** a resposta é igual à de um e-mail com conta.
 
 ## 13. Permissões necessárias

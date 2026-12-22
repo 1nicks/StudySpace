@@ -103,6 +103,36 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Confirmação de e-mail
+    |--------------------------------------------------------------------------
+    |
+    | Por quantos minutos vale o link enviado para confirmar o e-mail da conta.
+    |
+    */
+
+    'verification' => [
+        'expire' => 60,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Limite de entradas erradas por IP
+    |--------------------------------------------------------------------------
+    |
+    | Soma as tentativas erradas de um mesmo IP em qualquer conta. Fica acima
+    | do limite de 5 por conta porque uma rede de faculdade costuma sair para a
+    | internet com um só IP. Atrás de um proxy, a aplicação precisa receber o
+    | IP real, ou todos dividem o mesmo limite.
+    |
+    */
+
+    'login_ip_limit' => [
+        'max_failures' => (int) env('AUTH_LOGIN_IP_MAX_FAILURES', 50),
+        'decay_seconds' => (int) env('AUTH_LOGIN_IP_DECAY_SECONDS', 600),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Password Confirmation Timeout
     |--------------------------------------------------------------------------
     |
