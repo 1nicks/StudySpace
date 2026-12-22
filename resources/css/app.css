@@ -881,7 +881,7 @@ main:focus-visible,
 }
 
 .table .cell-course {
-    min-width: 10rem;
+    min-width: 8.5rem;
 }
 
 .table tr:last-child td {
