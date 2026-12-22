@@ -584,9 +584,9 @@ main:focus-visible,
         gap: 0.625rem;
     }
 
-    /* Espaço para o texto da situação ao lado dos dois botões. */
+    /* Espaço para a situação ao lado dos botões e para nomes longos sem quebra. */
     .app-shell-sidebar .grade {
-        grid-auto-columns: minmax(9.25rem, 1fr);
+        grid-auto-columns: minmax(9.75rem, 1fr);
     }
 }
 
