@@ -39,6 +39,7 @@ app/
   Http/Controllers/AccountPhotoController.php (entrega e remoção da própria foto)
   Http/Controllers/SubjectController.php     (página da disciplina para o estudante)
   Http/Controllers/MaterialDownloadController.php (entrega do arquivo de um material)
+  Http/Controllers/Study/                    (itens pessoais, acesso e convites recebidos)
   Http/Middleware/EnsureUserIsActive.php     (encerra a sessão de conta inativa)
   Http/Requests/                             (validação)
   Models/                                    (User, Course, Subject e Enrollment)
@@ -47,7 +48,9 @@ app/
   Services/CurriculumService.php             (leitura e cadastro das grades)
   Services/AccountService.php                (nome e arquivo da foto da conta)
   Services/MaterialService.php               (cadastro, arquivo e ordem dos materiais)
-  Support/MaterialFiles.php                  (formatos e limite dos arquivos)
+  Services/StudyItemService.php              (pastas, documentos e notas pessoais)
+  Services/StudySharingService.php           (convites e acesso aos itens pessoais)
+  Support/MaterialFiles.php                  (formatos, limite, gravação e download dos arquivos)
 database/grades/                             (grades curriculares prontas)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
@@ -69,6 +72,8 @@ routes/web.php                               (rotas em português)
 - `/conta` e `/conta/foto`: nome e foto de quem está conectado.
 - `/disciplinas/{id}`: disciplina e materiais, para estudantes do curso.
 - `/materiais/{id}/arquivo`: download, depois da Policy.
+- `/disciplinas/{id}/meus-materiais` e `/meus-materiais/{id}`: itens pessoais, para o dono e para quem aceitou um convite.
+- `/compartilhados`: convites recebidos e itens aceitos.
 - `/admin/cursos`, `/admin/disciplinas` e `/admin/usuarios`: gestão, protegida por Policies.
 - `/admin/disciplinas/{id}/materiais` e `/admin/materiais/{id}`: gestão dos materiais.
 - `/up`: verificação de integridade.
@@ -118,8 +123,8 @@ Detalhamento operacional em [.claude/rules/backend.md](../.claude/rules/backend.
 - [decisions/005-regras-iniciais-do-dominio.md](decisions/005-regras-iniciais-do-dominio.md)
 - [decisions/006-progresso-do-estudante.md](decisions/006-progresso-do-estudante.md)
 - [decisions/007-materiais-padrao.md](decisions/007-materiais-padrao.md)
+- [decisions/008-materiais-pessoais.md](decisions/008-materiais-pessoais.md)
 
 ## 6. Pendências de definição
 
 - Política de implantação e ambientes (ver [docs/implantacao.md](../docs/implantacao.md)).
-- Arquitetura das funcionalidades futuras, como materiais do próprio estudante.

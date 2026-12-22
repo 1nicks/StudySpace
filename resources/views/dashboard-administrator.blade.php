@@ -45,4 +45,6 @@
             @endif
         </section>
     @endif
+
+    <x-study.elsewhere :subjects="$studySubjects" />
 </x-layout>

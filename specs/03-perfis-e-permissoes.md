@@ -18,6 +18,8 @@ Cada usuário tem um só perfil. O primeiro administrador é criado por `php art
 | Marcar disciplinas como cursando ou concluídas | Não | Sim, só para si e no próprio curso | Não |
 | Alterar o próprio nome e a própria foto | Não | Sim | Sim |
 | Ver e baixar materiais | Não | Sim, os ativos do próprio curso | Sim, pela gestão |
+| Guardar itens pessoais nas disciplinas | Não | Sim, no próprio curso | Não |
+| Ver itens pessoais de outra pessoa | Não | Só com convite aceito | Só com convite aceito |
 | Gerenciar cursos | Não | Não | Sim |
 | Gerenciar disciplinas | Não | Não | Sim |
 | Gerenciar materiais das disciplinas | Não | Não | Sim |
@@ -29,9 +31,10 @@ As permissões são globais. O escopo por curso vale para a consulta e a marcaç
 
 ## 3. Aplicação no código
 
-- Policies: `CoursePolicy`, `SubjectPolicy`, `MaterialPolicy` e `UserPolicy`.
+- Policies: `CoursePolicy`, `SubjectPolicy`, `MaterialPolicy`, `StudyItemPolicy`, `StudyItemSharePolicy` e `UserPolicy`.
 - A página da conta não usa Policy: a rota não recebe outro usuário e sempre trabalha com quem está conectado.
 - Sem conta, a pessoa vai para a tela de entrada. Sem permissão, recebe a página "Acesso negado" (HTTP 403).
+- Item pessoal sem acesso responde "Página não encontrada" (HTTP 404), igual a um item que não existe.
 - Conta inativa perde o acesso na requisição seguinte (`EnsureUserIsActive`).
 
 ## 4. Pendências

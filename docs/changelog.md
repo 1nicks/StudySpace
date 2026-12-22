@@ -3,6 +3,16 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Materiais pessoais] — 22/12/2026
+
+### Adicionado
+
+- Cada estudante guarda pastas, documentos e notas em cada disciplina, vistos só por ele.
+- Convite por e-mail para ver um item. O conteúdo só abre depois do aceite, e quem aceita não edita.
+- Página **Compartilhados comigo**, com os convites e os itens aceitos, e contador no menu.
+- Lista de removidos por disciplina, com restauração.
+- Tabelas `study_items` e `study_item_shares`. Exige `php artisan migrate`.
+
 ## [Materiais padrão] — 22/12/2026
 
 ### Adicionado

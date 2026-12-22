@@ -24,7 +24,7 @@
 
             <nav aria-label="Navegação principal">
                 <ul class="nav flex-column">
-                    <x-nav-item route="dashboard" :active="['dashboard', 'subjects.show']" icon="dashboard">Painel</x-nav-item>
+                    <x-nav-item route="dashboard" :active="['dashboard', 'subjects.show', 'study.index', 'study.removed', 'study.create', 'study.access.*', ...($viewingShared ? [] : ['study.items.*'])]" icon="dashboard">Painel</x-nav-item>
 
                     @can('viewAny', App\Models\Course::class)
                         <x-nav-item route="admin.courses.index" active="admin.courses.*" icon="courses">Cursos</x-nav-item>
@@ -35,6 +35,7 @@
                     @can('viewAny', App\Models\User::class)
                         <x-nav-item route="admin.users.index" active="admin.users.*" icon="users">Usuários</x-nav-item>
                     @endcan
+                    <x-nav-item route="study.shared" :active="['study.shared', ...($viewingShared ? ['study.items.*'] : [])]" icon="shared" :count="$pendingInvitations" count-label="{{ $pendingInvitations === 1 ? 'convite novo' : 'convites novos' }}">Compartilhados</x-nav-item>
                 </ul>
             </nav>
 

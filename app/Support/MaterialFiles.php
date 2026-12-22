@@ -3,9 +3,14 @@
 namespace App\Support;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use RuntimeException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Regras dos arquivos enviados como material: formatos, limite e tamanho por extenso.
+ * Regras dos arquivos enviados, pelo administrador ou pelo estudante: formatos,
+ * limite, gravação no disco privado, download e tamanho por extenso.
  */
 class MaterialFiles
 {
@@ -69,5 +74,81 @@ class MaterialFiles
         }
 
         return str_replace(',0', '', number_format($bytes / $megabyte, 1, ',', '')).' MB';
+    }
+
+    /**
+     * Regras do campo de arquivo em qualquer formulário.
+     *
+     * @return array<int, string>
+     */
+    public static function rules(bool $required = true): array
+    {
+        return [
+            $required ? 'required' : 'nullable',
+            'file',
+            'extensions:'.implode(',', self::EXTENSIONS),
+            'mimetypes:'.implode(',', self::MIME_TYPES),
+            'max:'.self::maxKilobytes(),
+        ];
+    }
+
+    /**
+     * Mensagens das regras acima, para um campo chamado file.
+     *
+     * @return array<string, string>
+     */
+    public static function messages(): array
+    {
+        $tooLarge = 'O arquivo passa do limite de '.self::formatSize(self::maxBytes()).'.';
+        $wrongFormat = 'O formato deste arquivo não é aceito. Use um destes: '.implode(', ', self::EXTENSIONS).'.';
+
+        return [
+            'file.required' => 'Escolha um arquivo.',
+            'file.max' => $tooLarge,
+            'file.uploaded' => $tooLarge,
+            'file.extensions' => $wrongFormat,
+            'file.mimetypes' => $wrongFormat,
+        ];
+    }
+
+    /**
+     * Grava o arquivo com um nome sorteado e devolve as colunas que o descrevem.
+     *
+     * @return array{file_path: string, file_name: string, file_size: int}
+     */
+    public static function store(UploadedFile $file, string $directory): array
+    {
+        $path = $file->store($directory, self::DISK);
+        throw_if($path === false, RuntimeException::class, 'Não foi possível gravar o arquivo.');
+
+        return [
+            'file_path' => $path,
+            'file_name' => self::cleanName($file),
+            'file_size' => $file->getSize(),
+        ];
+    }
+
+    /**
+     * O arquivo é sempre baixado, nunca aberto como página do StudySpace.
+     */
+    public static function download(string $path, string $name): StreamedResponse
+    {
+        $disk = Storage::disk(self::DISK);
+
+        abort_unless($disk->exists($path), 404);
+
+        return $disk->download($path, $name, ['X-Content-Type-Options' => 'nosniff']);
+    }
+
+    /**
+     * Nome mostrado no download, sem caracteres de controle e dentro da coluna.
+     */
+    private static function cleanName(UploadedFile $file): string
+    {
+        $name = preg_replace('/[[:cntrl:]\/\\\\]/u', '', $file->getClientOriginalName()) ?? '';
+        $extension = Str::lower($file->getClientOriginalExtension());
+        $base = Str::substr(Str::beforeLast($name, '.'), 0, 200);
+
+        return ($base === '' ? 'material' : $base).'.'.$extension;
     }
 }

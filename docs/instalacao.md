@@ -67,7 +67,7 @@ php artisan key:generate
 php artisan migrate
 ```
 
-As migrations criam as tabelas do Laravel e as tabelas `courses`, `subjects` e `materials`. Nenhum dado é criado.
+As migrations criam as tabelas do Laravel e as tabelas `courses`, `subjects`, `materials`, `study_items` e `study_item_shares`. Nenhum dado é criado.
 
 Depois, crie o primeiro administrador. O comando pergunta nome, e-mail e senha:
 

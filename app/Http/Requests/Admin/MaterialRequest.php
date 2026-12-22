@@ -35,13 +35,7 @@ class MaterialRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:500'],
             ...match ($material->type ?? $this->chosenType()) {
                 MaterialType::Link => ['url' => ['required', 'string', 'max:2048', 'url:http,https']],
-                MaterialType::File => ['file' => [
-                    $material ? 'nullable' : 'required',
-                    'file',
-                    'extensions:'.implode(',', MaterialFiles::EXTENSIONS),
-                    'mimetypes:'.implode(',', MaterialFiles::MIME_TYPES),
-                    'max:'.MaterialFiles::maxKilobytes(),
-                ]],
+                MaterialType::File => ['file' => MaterialFiles::rules(required: ! $material)],
                 MaterialType::Text => ['content' => ['required', 'string', 'max:20000']],
                 null => [],
             },
@@ -53,17 +47,10 @@ class MaterialRequest extends FormRequest
      */
     public function messages(): array
     {
-        $tooLarge = 'O arquivo passa do limite de '.MaterialFiles::formatSize(MaterialFiles::maxBytes()).'.';
-        $wrongFormat = 'O formato deste arquivo não é aceito. Use um destes: '.implode(', ', MaterialFiles::EXTENSIONS).'.';
-
         return [
             'type.required' => 'Escolha o tipo do material.',
             'url.url' => 'Informe o endereço completo, começando com http:// ou https://.',
-            'file.required' => 'Escolha um arquivo.',
-            'file.max' => $tooLarge,
-            'file.uploaded' => $tooLarge,
-            'file.extensions' => $wrongFormat,
-            'file.mimetypes' => $wrongFormat,
+            ...MaterialFiles::messages(),
         ];
     }
 

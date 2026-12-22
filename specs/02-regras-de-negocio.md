@@ -27,10 +27,14 @@ As regras de contas, perfis, cursos, disciplinas, usuários, progresso do estuda
 | RN-17 | O administrador publica materiais padrão nas disciplinas: links, arquivos e textos. O estudante consulta e não altera. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
 | RN-18 | O estudante vê os materiais ativos das disciplinas ativas do próprio curso, de qualquer período. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
 | RN-19 | Material não é excluído, apenas inativado. Trocar o arquivo de um material não apaga o anterior do armazenamento. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
+| RN-20 | Cada estudante guarda pastas, documentos e notas nas disciplinas ativas do próprio curso. Só o dono vê, e o administrador não tem acesso especial. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
+| RN-21 | O dono pode convidar outros usuários para um item. O convidado só vê depois de aceitar. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
+| RN-22 | Quem aceita um convite vê e baixa, mas não altera. O convite para uma pasta vale para tudo o que está nela, agora e depois. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
+| RN-23 | Item pessoal não é excluído. O dono remove e pode restaurar, e o acesso de outras pessoas fica suspenso enquanto isso. | Confirmado | [DEC-008](decisions/008-materiais-pessoais.md) |
 
 ## 3. Regras de domínio pendentes de definição
 
-- **Materiais do próprio estudante:** se existirão, com quais tipos, visibilidade e compartilhamento.
+- **Materiais pessoais:** aviso de convite por e-mail, limite de espaço por pessoa e exclusão definitiva.
 - **Disciplinas:** pré-requisitos. Hoje não existem na plataforma e não limitam a marcação (RN-16).
 - **Progresso do estudante:** notas, datas de conclusão e reprovações.
 - **Usuários:** tratamento de pedidos de exclusão de dados pessoais.
@@ -41,7 +45,7 @@ As regras de contas, perfis, cursos, disciplinas, usuários, progresso do estuda
 | Código | Ambiguidade | Situação |
 |---|---|---|
 | AMB-01 | Significado de "organização independente por curso". | Resolvida: cada curso tem as próprias disciplinas e os próprios estudantes (RN-11 e RN-12) |
-| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Resolvida para os materiais padrão (RN-17 a RN-19). Materiais do estudante seguem pendentes |
+| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Resolvida para os materiais padrão (RN-17 a RN-19). E para os pessoais (RN-20 a RN-23) |
 | AMB-03 | Perfis existentes e atribuição de permissões. | Resolvida: RN-09 e [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
 
 ## 5. Regras técnicas aplicáveis ao domínio
