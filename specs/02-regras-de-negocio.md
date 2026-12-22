@@ -21,6 +21,7 @@ As regras de contas, perfis, cursos, disciplinas e usuários estão implementada
 | RN-11 | Cada estudante pertence a um curso. Administrador não tem curso. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
 | RN-12 | Cada disciplina pertence a um só curso, e o estudante vê apenas as disciplinas do próprio curso. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
 | RN-13 | Usuários, cursos e disciplinas não são excluídos, apenas inativados. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
+| RN-14 | Cada pessoa altera o nome e a foto da própria conta, e só da própria. A foto é opcional. | Confirmado | Pedido do responsável em 22/12/2026, em [conta](features/conta/spec.md) |
 
 ## 3. Regras de domínio pendentes de definição
 

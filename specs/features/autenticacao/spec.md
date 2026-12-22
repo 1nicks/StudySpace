@@ -94,4 +94,4 @@ Os cenários e os testes que os cobrem estão em [test-cases.md](test-cases.md).
 ## 17. Pendências de definição
 
 - Serviço de e-mail de produção (IMP-07). No ambiente local, o e-mail é gravado em `storage/logs/laravel.log`.
-- Alteração de nome, e-mail e senha pelo próprio estudante dentro da plataforma.
+- Alteração de e-mail e senha pela própria pessoa dentro da plataforma. Nome e foto estão em [Conta](../conta/spec.md).

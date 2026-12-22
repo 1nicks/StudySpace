@@ -17,6 +17,7 @@ A estrutura e o fluxo de trabalho são definidos em [decisions/004-organizacao-d
 | Autenticação | [autenticacao/](autenticacao/spec.md) | Aprovada | Implementada |
 | Cursos | [cursos/](cursos/spec.md) | Aprovada | Implementada |
 | Disciplinas | [disciplinas/](disciplinas/spec.md) | Aprovada | Implementada |
+| Conta | [conta/](conta/spec.md) | Aprovada | Implementada |
 | Usuários | [usuarios/](usuarios/spec.md) | Aprovada | Implementada |
 
 Organização dos conteúdos e recursos de estudo ainda não têm definição suficiente para uma pasta própria. Ver [02-regras-de-negocio.md](../02-regras-de-negocio.md).

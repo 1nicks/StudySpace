@@ -15,7 +15,7 @@ Centralizar recursos e funcionalidades que auxiliem estudantes universitários n
 
 ## 3. Contexto atual
 
-A primeira versão está implementada, com quatro funcionalidades: autenticação, usuários, cursos e disciplinas. O estudante cria a conta, escolhe o curso e consulta as disciplinas. O administrador gerencia os cadastros.
+A primeira versão está implementada, com cinco funcionalidades: autenticação, conta, usuários, cursos e disciplinas. O estudante cria a conta, escolhe o curso e consulta as disciplinas. O administrador gerencia os cadastros.
 
 Conteúdos e recursos de estudo ainda não têm regras definidas nem implementação. Os detalhes técnicos estão em [04-arquitetura.md](04-arquitetura.md).
 
@@ -31,6 +31,7 @@ As regras definidas até agora estão em [02-regras-de-negocio.md](02-regras-de-
 |---|---|
 | Cursos | Implementada. Ver [features/cursos](features/cursos/spec.md) |
 | Disciplinas | Implementada. Ver [features/disciplinas](features/disciplinas/spec.md) |
+| Conta | Implementada. Ver [features/conta](features/conta/spec.md) |
 | Usuários | Implementada. Ver [features/usuarios](features/usuarios/spec.md) |
 | Permissões e níveis de acesso | Implementada. Ver [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
 | Administração da plataforma | Implementada para cursos, disciplinas e usuários |

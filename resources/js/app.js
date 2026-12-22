@@ -1,9 +1,11 @@
 import 'bootstrap';
 import $ from 'jquery';
+import { initPhotoField } from './photo';
 import { initSidebar } from './sidebar';
 
 $(function () {
     initSidebar();
+    initPhotoField();
 
     // Pede confirmação antes de ações sensíveis, como inativar um registro.
     $(document).on('submit', 'form[data-confirm]', function (event) {
