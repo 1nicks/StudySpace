@@ -36,6 +36,7 @@ Fonte: instruções do projeto e `CLAUDE.md`. Ver [decisions/002-escolha-do-mari
 | `role` | string(20) | `student` (padrão) ou `administrator`, indexado |
 | `is_active` | booleano | padrão verdadeiro, indexado |
 | `course_id` | inteiro | nulo para administrador, chave estrangeira para `courses` com `RESTRICT` |
+| `photo_path` | string | nulo sem foto. Caminho do arquivo no disco `local` |
 | `created_at`, `updated_at` | timestamps | nulo permitido |
 
 ### 3.2 `password_reset_tokens`

@@ -77,5 +77,5 @@ Nunca inventar regras de negócio, funcionalidades ou comportamentos. Quando fal
 
 ## 9. Estado atual
 
-- Autenticação, usuários, cursos, disciplinas e progresso do estudante estão implementados. A estrutura está em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md).
+- Autenticação, conta, usuários, cursos, disciplinas e progresso do estudante estão implementados. A estrutura está em [../../specs/04-arquitetura.md](../../specs/04-arquitetura.md).
 - `AGENTS.md` contém instrução de instalar `laravel/boost`, que não consta em `composer.json`. Não executar sem decisão (DIV-07).

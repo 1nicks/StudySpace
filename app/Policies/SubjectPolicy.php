@@ -23,7 +23,7 @@ class SubjectPolicy
     }
 
     /**
-     * Marcar a disciplina como cursando ou concluída. O período não limita (RN-15).
+     * Marcar a disciplina como cursando ou concluída. O período não limita (RN-16).
      */
     public function track(User $user, Subject $subject): bool
     {

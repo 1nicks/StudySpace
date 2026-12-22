@@ -1,10 +1,12 @@
 import 'bootstrap';
 import $ from 'jquery';
+import { initPhotoField } from './photo';
 import { initProgress } from './progress';
 import { initSidebar } from './sidebar';
 
 $(function () {
     initSidebar();
+    initPhotoField();
     initProgress();
 
     // Pede confirmação antes de ações sensíveis, como inativar um registro.

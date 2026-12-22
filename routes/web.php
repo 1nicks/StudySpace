@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountPhotoController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\UserController;
@@ -34,6 +36,12 @@ Route::post('sair', [LoginController::class, 'destroy'])->middleware('auth')->na
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('painel', DashboardController::class)->name('dashboard');
     Route::patch('painel/disciplinas/{subject}', [EnrollmentController::class, 'update'])->name('enrollments.update');
+
+    // Sempre a conta de quem está conectado, por isso sem identificador no endereço.
+    Route::get('conta', [AccountController::class, 'edit'])->name('account.edit');
+    Route::put('conta', [AccountController::class, 'update'])->name('account.update');
+    Route::get('conta/foto', [AccountPhotoController::class, 'show'])->name('account.photo');
+    Route::delete('conta/foto', [AccountPhotoController::class, 'destroy'])->name('account.photo.destroy');
 
     // Sem rota de exclusão: registros são apenas inativados.
     Route::prefix('admin')->name('admin.')->group(function () {

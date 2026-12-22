@@ -45,7 +45,7 @@ Existir ao menos um curso ativo.
 - Nome e código são únicos dentro do curso. Cursos diferentes podem repetir os dois.
 - Curso e nome são obrigatórios. Código, período (1 a 20) e carga horária em horas (1 a 2000) são opcionais.
 - Disciplina não é excluída, apenas inativada (RN-13).
-- Disciplina inativa some do painel do estudante. As marcações dos estudantes ficam guardadas (RN-14).
+- Disciplina inativa some do painel do estudante. As marcações dos estudantes ficam guardadas (RN-15).
 
 ## 10. Fluxos principais
 

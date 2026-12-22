@@ -43,9 +43,9 @@ Ter um curso com ao menos uma disciplina ativa.
 
 ## 9. Regras de negócio
 
-- Cada disciplina tem uma situação por estudante: não cursada (inicial), cursando ou concluída (RN-14).
+- Cada disciplina tem uma situação por estudante: não cursada (inicial), cursando ou concluída (RN-15).
 - Qualquer situação pode virar qualquer outra. Marcar de novo a situação atual a desfaz, e a disciplina volta a não cursada.
-- O período não limita a escolha. Não há ordem obrigatória, pré-requisito nem número máximo de disciplinas em andamento (RN-15).
+- O período não limita a escolha. Não há ordem obrigatória, pré-requisito nem número máximo de disciplinas em andamento (RN-16).
 - O estudante marca somente disciplinas ativas do próprio curso, e somente para si.
 - Disciplina inativada some do painel e deixa de contar no progresso. A marcação fica guardada e volta se a disciplina for reativada.
 - Ao trocar de curso, o progresso passa a ser o do novo curso. As marcações do curso anterior ficam guardadas e voltam se o estudante retornar.
