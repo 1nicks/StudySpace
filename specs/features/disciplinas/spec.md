@@ -87,4 +87,4 @@ Os cenários e os testes que os cobrem estão em [test-cases.md](test-cases.md).
 ## 17. Pendências de definição
 
 - Pré-requisitos entre disciplinas.
-- Vínculo com conteúdos e recursos de estudo, que ainda não têm especificação.
+- Vínculo com outros recursos de estudo. Os materiais padrão estão em [Materiais](../materiais/spec.md).

@@ -43,6 +43,6 @@
 ## 6. Estado atual
 
 - `tests/Feature/Auth`: cadastro, entrada, saída e redefinição de senha.
-- `tests/Feature/Admin`: cursos, disciplinas, usuários e permissões.
-- `tests/Feature`: página inicial, painel e comandos de administrador e de grade.
+- `tests/Feature/Admin`: cursos, disciplinas, materiais, usuários e permissões.
+- `tests/Feature`: página inicial, painel, página da disciplina e comandos de administrador e de grade.
 - `tests/Unit`: perfis.

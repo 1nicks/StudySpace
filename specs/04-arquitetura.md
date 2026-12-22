@@ -33,12 +33,16 @@ app/
   Http/Controllers/Auth/                     (cadastro, entrada e senha)
   Http/Controllers/Admin/                    (cursos, disciplinas e usuários)
   Http/Controllers/DashboardController.php   (painel do estudante e do administrador)
+  Http/Controllers/SubjectController.php     (página da disciplina para o estudante)
+  Http/Controllers/MaterialDownloadController.php (entrega do arquivo de um material)
   Http/Middleware/EnsureUserIsActive.php     (encerra a sessão de conta inativa)
   Http/Requests/                             (validação)
   Models/                                    (User, Course e Subject)
   Policies/                                  (autorização)
   Services/UserService.php                   (regra que liga perfil e curso)
   Services/CurriculumService.php             (leitura e cadastro das grades)
+  Services/MaterialService.php               (cadastro, arquivo e ordem dos materiais)
+  Support/MaterialFiles.php                  (formatos e limite dos arquivos)
 database/grades/                             (grades curriculares prontas)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
@@ -53,7 +57,10 @@ routes/web.php                               (rotas em português)
 - `/`: página inicial.
 - `/cadastro`, `/entrar`, `/sair`, `/esqueci-a-senha` e `/redefinir-senha`: acesso.
 - `/painel`: painel, com conteúdo conforme o perfil.
+- `/disciplinas/{id}`: disciplina e materiais, para estudantes do curso.
+- `/materiais/{id}/arquivo`: download, depois da Policy.
 - `/admin/cursos`, `/admin/disciplinas` e `/admin/usuarios`: gestão, protegida por Policies.
+- `/admin/disciplinas/{id}/materiais` e `/admin/materiais/{id}`: gestão dos materiais.
 - `/up`: verificação de integridade.
 
 A requisição passa por Form Request (validação), Policy (autorização) e controlador. Regras compartilhadas ficam em `app/Services`.
@@ -99,8 +106,9 @@ Detalhamento operacional em [.claude/rules/backend.md](../.claude/rules/backend.
 - [decisions/003-padrao-de-autenticacao.md](decisions/003-padrao-de-autenticacao.md)
 - [decisions/004-organizacao-das-funcionalidades.md](decisions/004-organizacao-das-funcionalidades.md)
 - [decisions/005-regras-iniciais-do-dominio.md](decisions/005-regras-iniciais-do-dominio.md)
+- [decisions/007-materiais-padrao.md](decisions/007-materiais-padrao.md)
 
 ## 6. Pendências de definição
 
 - Política de implantação e ambientes (ver [docs/implantacao.md](../docs/implantacao.md)).
-- Arquitetura das funcionalidades futuras (conteúdos e recursos de estudo).
+- Arquitetura das funcionalidades futuras, como materiais do próprio estudante.

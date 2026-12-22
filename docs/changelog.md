@@ -3,6 +3,14 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Materiais padrão] — 22/12/2026
+
+### Adicionado
+
+- O administrador publica links, arquivos e textos em cada disciplina, define a ordem e inativa o que não deve aparecer.
+- Página da disciplina para o estudante, aberta pela grade, com os materiais ativos e o download dos arquivos.
+- Tabela `materials`. Exige `php artisan migrate`.
+
 ## [Grade de Sistemas de Informação] — 22/12/2026
 
 ### Adicionado

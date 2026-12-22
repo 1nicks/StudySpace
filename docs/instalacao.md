@@ -67,7 +67,7 @@ php artisan key:generate
 php artisan migrate
 ```
 
-As migrations criam as tabelas do Laravel e as tabelas `courses` e `subjects`. Nenhum dado é criado.
+As migrations criam as tabelas do Laravel e as tabelas `courses`, `subjects` e `materials`. Nenhum dado é criado.
 
 Depois, crie o primeiro administrador. O comando pergunta nome, e-mail e senha:
 
@@ -103,6 +103,15 @@ php artisan serve
 Endereço padrão: `http://localhost:8000` (conforme `APP_URL` do `.env`). Entre com o administrador e cadastre o primeiro curso. O cadastro de estudantes só abre quando existe um curso ativo.
 
 No ambiente local, o e-mail de redefinição de senha não é enviado. O link fica em `storage/logs/laravel.log`.
+
+### 8.1 Tamanho dos arquivos dos materiais
+
+O StudySpace aceita arquivos de até 20 MB, mas o PHP vem limitado a 2 MB. O formulário mostra o limite que vale na máquina. Para chegar aos 20 MB, abra o arquivo indicado por `php --ini`, altere estas linhas e reinicie o `php artisan serve`:
+
+```ini
+upload_max_filesize = 20M
+post_max_size = 25M
+```
 
 ## 9. Testes
 

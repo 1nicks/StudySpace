@@ -125,9 +125,10 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | `mini-grade` | Miniatura decorativa da grade, sempre com os números em texto ao lado |
 | `empty-state` | Tela vazia ou de erro: diz o que falta e oferece o próximo passo |
 | `page-header` | Título da página e ação principal |
-| `forms.input` e `forms.select` | Campos com rótulo, dica e mensagem de erro |
+| `forms.input`, `forms.select` e `forms.textarea` | Campos com rótulo, dica e mensagem de erro |
 | `search-form` | Busca das listagens |
 | `status-badge` e `status-form` | Situação e botão de ativar ou inativar |
+| `move-form` | Botões de subir e descer uma linha na ordem |
 | `error-page` | Páginas de erro, sem depender de sessão |
 
 ### 5.1 Navegação
@@ -150,6 +151,10 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 O painel do administrador resume os totais ativos em uma frase, com links, e mostra a grade de até 8 cursos.
 
 As grades de exemplo das páginas públicas ficam em `app/Support/ExampleGrades.php`. São ilustrativas e não vêm do banco.
+
+No painel do estudante, o nome de cada disciplina na grade abre a página dela, e o bloco mostra quantos materiais há. O cabeçalho dessa página repete a cor do período. Texto com mais de 600 caracteres abre a pedido, e link externo abre em nova aba.
+
+O formulário de material mostra só o campo do tipo escolhido e avisa antes do envio quando o arquivo passa do limite.
 
 Inativar pede confirmação no navegador. O campo de curso some do formulário de usuário quando o perfil é administrador.
 

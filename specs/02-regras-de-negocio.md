@@ -21,10 +21,13 @@ As regras de contas, perfis, cursos, disciplinas e usuários estão implementada
 | RN-11 | Cada estudante pertence a um curso. Administrador não tem curso. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
 | RN-12 | Cada disciplina pertence a um só curso, e o estudante vê apenas as disciplinas do próprio curso. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
 | RN-13 | Usuários, cursos e disciplinas não são excluídos, apenas inativados. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
+| RN-17 | O administrador publica materiais padrão nas disciplinas: links, arquivos e textos. O estudante consulta e não altera. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
+| RN-18 | O estudante vê os materiais ativos das disciplinas ativas do próprio curso, de qualquer período. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
+| RN-19 | Material não é excluído, apenas inativado. Trocar o arquivo de um material não apaga o anterior do armazenamento. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
 
 ## 3. Regras de domínio pendentes de definição
 
-- **Conteúdos e recursos de estudo:** tipos, organização, autoria, visibilidade e compartilhamento.
+- **Materiais do próprio estudante:** se existirão, com quais tipos, visibilidade e compartilhamento.
 - **Disciplinas:** pré-requisitos.
 - **Usuários:** tratamento de pedidos de exclusão de dados pessoais.
 - **Administração:** auditoria de ações administrativas.
@@ -34,7 +37,7 @@ As regras de contas, perfis, cursos, disciplinas e usuários estão implementada
 | Código | Ambiguidade | Situação |
 |---|---|---|
 | AMB-01 | Significado de "organização independente por curso". | Resolvida: cada curso tem as próprias disciplinas e os próprios estudantes (RN-11 e RN-12) |
-| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Pendente de definição |
+| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Resolvida para os materiais padrão (RN-17 a RN-19). Materiais do estudante seguem pendentes |
 | AMB-03 | Perfis existentes e atribuição de permissões. | Resolvida: RN-09 e [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
 
 ## 5. Regras técnicas aplicáveis ao domínio

@@ -17,7 +17,7 @@ Centralizar recursos e funcionalidades que auxiliem estudantes universitários n
 
 A primeira versão está implementada, com quatro funcionalidades: autenticação, usuários, cursos e disciplinas. O estudante cria a conta, escolhe o curso e consulta as disciplinas. O administrador gerencia os cadastros.
 
-Conteúdos e recursos de estudo ainda não têm regras definidas nem implementação. Os detalhes técnicos estão em [04-arquitetura.md](04-arquitetura.md).
+O administrador também publica materiais padrão em cada disciplina, e os estudantes do curso consultam. Materiais criados pelo próprio estudante ainda não têm regras definidas nem implementação. Os detalhes técnicos estão em [04-arquitetura.md](04-arquitetura.md).
 
 ## 4. Problema que a plataforma propõe resolver
 
@@ -34,8 +34,8 @@ As regras definidas até agora estão em [02-regras-de-negocio.md](02-regras-de-
 | Usuários | Implementada. Ver [features/usuarios](features/usuarios/spec.md) |
 | Permissões e níveis de acesso | Implementada. Ver [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
 | Administração da plataforma | Implementada para cursos, disciplinas e usuários |
-| Organização dos conteúdos | Escopo declarado, regras pendentes |
-| Recursos de estudo | Escopo declarado, regras pendentes |
+| Organização dos conteúdos | Implementada para materiais padrão, por disciplina. Ver [features/materiais](features/materiais/spec.md) |
+| Recursos de estudo | Implementada para links, arquivos e textos do administrador. Demais recursos pendentes |
 
 ### 5.1 Regra importante sobre cursos
 
