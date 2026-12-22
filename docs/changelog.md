@@ -3,6 +3,19 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Identidade visual] — 22/12/2026
+
+### Adicionado
+
+- Grade curricular no painel do estudante, na página inicial e, em miniatura, no painel do administrador.
+- Fonte Archivo, servida pela aplicação.
+- Orientação do próximo passo nas telas vazias e de erro.
+
+### Alterado
+
+- Todas as telas refeitas a partir da especificação de interface. O roxo passou a marcar a ação principal, e o azul voltou ao valor exato definido.
+- O gradiente deixou o topo da página e virou a escala de cor dos períodos.
+
 ## [Sidebar recolhível] — 22/12/2026
 
 ### Adicionado

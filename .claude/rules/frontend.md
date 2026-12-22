@@ -30,7 +30,9 @@ Convenções:
 
 - Utilizar as variáveis CSS (`--bg`, `--surface`, `--text`, `--primary`, `--secondary`) em vez de repetir valores hexadecimais.
 - O tema é selecionado pelo atributo `data-theme` (`dark` ou `light`) em `:root`.
-- Os tokens ficam em `resources/css/app.css`, ligados às variáveis do Bootstrap. Para texto e botões, use `--primary-strong`, que garante contraste nos dois temas.
+- Os tokens ficam em `resources/css/app.css`, ligados às variáveis do Bootstrap.
+- Roxo é a ação principal, azul mostra onde a pessoa está. Não use os dois como enfeite. Para texto, use `--text` ou `--muted`, porque o azul do tema claro não tem contraste para texto pequeno.
+- Dados de curso por período usam o componente `grade` ou `mini-grade`, e telas vazias usam `empty-state`.
 
 Princípios:
 
@@ -41,7 +43,7 @@ Princípios:
 - Não utilizar emojis na interface.
 - Não alterar a identidade visual sem necessidade.
 
-O tema segue a preferência do sistema. Tipografia da marca, ícones e logo estão **pendentes de definição**.
+O tema segue a preferência do sistema. A fonte é a Archivo, em `resources/fonts/archivo`. Biblioteca de ícones e logo estão **pendentes de definição**.
 
 ## 4. Estrutura e padrões
 

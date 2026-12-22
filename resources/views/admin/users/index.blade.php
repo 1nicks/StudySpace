@@ -30,7 +30,7 @@
                                 <td>{{ $user->name }}</td>
                                 <td>{{ $user->email }}</td>
                                 <td>{{ $user->role->label() }}</td>
-                                <td>{{ $user->course?->name ?? 'Sem curso' }}</td>
+                                <td class="cell-course">{{ $user->course?->name ?? 'Sem curso' }}</td>
                                 <td>{{ $user->created_at?->format('d/m/Y') }}</td>
                                 <td><x-status-badge :active="$user->is_active" /></td>
                                 <td>

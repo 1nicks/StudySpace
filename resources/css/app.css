@@ -20,7 +20,7 @@
     --primary: #1677ff;
     --secondary: #7028d9;
     --danger: #b4232f;
-    --block-tint: 17%;
+    --block-tint: 25%;
 }
 
 :root[data-theme='dark'] {
@@ -30,7 +30,7 @@
     --primary: #16a5ff;
     --secondary: #8b3dff;
     --danger: #ff8a93;
-    --block-tint: 32%;
+    --block-tint: 42%;
 }
 
 :root {
@@ -500,6 +500,7 @@ main:focus-visible,
 .grade-head h2 {
     margin: 0;
     font-size: 1.0625rem;
+    font-stretch: 100%;
     white-space: nowrap;
 }
 
@@ -565,9 +566,25 @@ main:focus-visible,
     }
 
     .grade {
-        grid-auto-columns: minmax(9.25rem, 1fr);
+        grid-auto-columns: minmax(8.5rem, 1fr);
         grid-auto-flow: column;
         gap: 0.625rem;
+    }
+}
+
+/* No celular, os períodos ficam um embaixo do outro, com blocos mais baixos. */
+@media (max-width: 767.98px) {
+    .app-shell-sidebar .grade-block {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        min-height: calc(2.25rem + var(--hours) * 0.02rem);
+    }
+
+    .app-shell-sidebar .grade-meta {
+        flex: none;
+        flex-direction: column;
+        align-items: end;
     }
 }
 
@@ -750,13 +767,14 @@ main:focus-visible,
 
 /* ------------------------------------------------------- Painel do administrador */
 .overview {
-    max-width: 24ch;
+    max-width: 26ch;
     margin-bottom: 2.75rem;
     font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
     font-stretch: var(--wide);
     font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.2;
+    text-wrap: balance;
 }
 
 .overview a:not(.btn) {
@@ -858,8 +876,12 @@ main:focus-visible,
 }
 
 .table td:first-child {
-    min-width: 11rem;
+    min-width: 8.5rem;
     font-weight: 620;
+}
+
+.table .cell-course {
+    min-width: 10rem;
 }
 
 .table tr:last-child td {
