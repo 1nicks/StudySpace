@@ -164,6 +164,11 @@ a:not(.btn, .nav-link, .navbar-brand, .page-link, .visually-hidden-focusable) {
     box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary) 30%, transparent);
 }
 
+/* Contém os textos .visually-hidden, que senão alargam a página no celular. */
+.table-responsive {
+    position: relative;
+}
+
 .table {
     --bs-table-bg: transparent;
     --bs-table-color: var(--text);
