@@ -144,12 +144,21 @@ main:focus-visible,
     align-items: center;
     gap: 0.75rem;
     width: 100%;
+    min-height: 2.75rem;
     padding: 0.625rem 0.875rem;
     border: 0;
     border-radius: 0.5rem;
     background: none;
     color: var(--muted);
     white-space: nowrap;
+}
+
+/* Por dentro, para a rolagem da sidebar não cortar o contorno. */
+.sidebar-item:focus-visible,
+.sidebar-toggle:focus-visible {
+    outline: 3px solid var(--primary-strong);
+    outline-offset: -3px;
+    box-shadow: none;
 }
 
 .sidebar-item:hover,
