@@ -211,6 +211,14 @@ main:focus-visible,
     background-color: var(--surface);
 }
 
+.form-control::file-selector-button {
+    background-color: color-mix(in srgb, var(--text) 7%, var(--surface));
+}
+
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background-color: color-mix(in srgb, var(--text) 14%, var(--surface));
+}
+
 .form-check-input {
     border-color: var(--control-line);
     background-color: var(--surface);

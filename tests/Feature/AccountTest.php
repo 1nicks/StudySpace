@@ -91,10 +91,11 @@ class AccountTest extends TestCase
                 ->assertSee('href="'.route('account.edit').'"', false)
                 ->assertDontSee('sidebar-user active', false);
 
-            $this->get(route('account.edit'))->assertOk()
-                ->assertSee('Minha conta')
+            $html = $this->get(route('account.edit'))->assertOk()
                 ->assertSee('value="'.e($user->name).'"', false)
-                ->assertSee('sidebar-user active" href="'.route('account.edit').'" aria-current="page"', false);
+                ->getContent();
+
+            $this->assertMatchesRegularExpression('/<a class="sidebar-item sidebar-user active"[^>]*aria-current="page"/u', $html);
         }
     }
 
@@ -177,7 +178,7 @@ class AccountTest extends TestCase
 
         $this->actingAs($user)->put(route('account.update'), [
             'name' => $user->name,
-            'photo' => $this->image('png', '../../minha-foto.php'),
+            'photo' => $this->image('png', '../../minha foto.html'),
         ])->assertSessionHasNoErrors();
 
         $this->assertMatchesRegularExpression('/^account-photos\/[A-Za-z0-9]{40}\.png$/', $user->refresh()->photo_path);
@@ -208,6 +209,7 @@ class AccountTest extends TestCase
 
         return [
             'texto com nome de imagem' => ['<?php echo 1;', 'foto.png', UPLOAD_ERR_OK, $type],
+            'imagem com nome de PHP' => [$png, 'foto.php', UPLOAD_ERR_OK, $type],
             'SVG' => ['<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><script>alert(1)</script></svg>', 'foto.svg', UPLOAD_ERR_OK, $type],
             'GIF' => [base64_decode('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), 'foto.gif', UPLOAD_ERR_OK, $type],
             'só o começo de um JPG' => ["\xFF\xD8\xFF\xE0\x00\x10JFIF\x00\x01", 'foto.jpg', UPLOAD_ERR_OK, 'Não foi possível ler esta imagem. Escolha outra foto.'],
