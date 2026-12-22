@@ -10,6 +10,9 @@
         <meta name="color-scheme" content="light dark">
         <title>{{ $title ? "{$title} | StudySpace" : 'StudySpace' }}</title>
         <x-theme-script />
+        @if ($hasSidebar)
+            <x-sidebar-state-script />
+        @endif
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>

@@ -88,6 +88,8 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 |---|---|
 | `layout` | Estrutura das páginas. O atributo `public` dispensa a sidebar |
 | `sidebar` e `nav-item` | Navegação da área interna |
+| `sidebar-state-script` | Aplica o estado salvo da sidebar antes da primeira pintura |
+| `icon` | Ícones em SVG, desenhados no projeto |
 | `site-header` | Cabeçalho das páginas públicas |
 | `page-header` | Título da página e ação principal |
 | `forms.input` e `forms.select` | Campos com rótulo, dica e mensagem de erro |
@@ -101,7 +103,14 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 - Mostra apenas os links que o perfil pode usar, conforme as Policies: **Painel** para todos, e **Cursos**, **Disciplinas** e **Usuários** para o administrador.
 - A página atual fica destacada e marcada com `aria-current="page"`.
 - O nome, o perfil e o botão **Sair** ficam no fim da sidebar.
-- A partir de 992 px de largura, fica fixa à esquerda. Abaixo disso, vira um menu lateral do Bootstrap, aberto pelo botão **Menu** e fechado pelo botão de fechar, pela tecla Esc ou por um toque fora dele.
+- A partir de 992 px de largura, fica à esquerda e tem dois estados: aberta, com ícones e textos, e recolhida, uma faixa estreita só com os ícones.
+  - Um clique em qualquer ponto fora da sidebar a recolhe. Se o clique for em um link, botão ou campo, a ação dele também acontece.
+  - Um clique na sidebar, fora dos links e botões, a abre.
+  - Os links e o botão **Sair** funcionam nos dois estados e não alteram a sidebar.
+  - O botão no topo dela alterna o estado, com `aria-expanded`. Pelo teclado, só ele abre ou recolhe.
+  - Recolhida, cada ícone mostra o nome ao passar o mouse e mantém o texto para leitores de tela.
+  - O estado fica salvo no navegador (`localStorage`) e vale para as próximas páginas. Na primeira visita, ela começa aberta.
+- Abaixo de 992 px, vira um menu lateral do Bootstrap, aberto pelo botão **Menu** e fechado pelo botão de fechar, pela tecla Esc ou por um toque fora dele.
 
 ### 5.2 Comportamentos
 
@@ -115,7 +124,7 @@ DIV-01, DIV-02, DIV-04 e DIV-10 foram resolvidas. Ver [04-arquitetura.md](04-arq
 
 - **Tipografia da marca:** a interface usa a fonte do sistema até haver uma definição.
 - **Escolha manual de tema:** hoje o tema segue o sistema, sem botão de troca.
-- **Ícones, logo e marca:** arquivos e regras de uso. O nome aparece apenas como texto.
+- **Biblioteca de ícones, logo e marca:** a sidebar usa ícones próprios até haver uma definição. O nome aparece apenas como texto.
 
 ## 8. Padrões para futuras implementações
 
