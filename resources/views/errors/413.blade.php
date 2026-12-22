@@ -1,1 +1,1 @@
-<x-error-page title="Arquivo grande demais">O arquivo passa do limite aceito. Volte e envie um arquivo menor.</x-error-page>
+<x-error-page title="Arquivo grande demais">O arquivo enviado passa do limite do servidor. Volte e escolha um arquivo menor.</x-error-page>

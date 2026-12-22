@@ -544,8 +544,13 @@ main:focus-visible,
 }
 
 .grade-link {
-    color: var(--text);
+    color: inherit;
     text-decoration: none;
+    text-underline-offset: 0.2em;
+}
+
+.grade-link:hover {
+    text-decoration: underline;
 }
 
 .grade-link::after {
@@ -562,10 +567,6 @@ main:focus-visible,
 .grade-link:focus-visible::after {
     outline: 3px solid var(--primary);
     outline-offset: 1px;
-}
-
-.grade-block:has(.grade-link:hover) {
-    background-color: color-mix(in oklab, var(--term) calc(var(--block-tint) + 12%), var(--surface));
 }
 
 .grade-materials {

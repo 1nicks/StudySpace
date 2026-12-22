@@ -79,9 +79,11 @@ class SubjectMaterialsTest extends TestCase
 
         $response = $this->actingAsStudentOf($material->subject->course)->get(route('materials.download', $material))
             ->assertOk()
-            ->assertDownload('Apostila de Cálculo.pdf')
+            ->assertDownload()
             ->assertHeader('X-Content-Type-Options', 'nosniff');
 
+        // O nome com acento vai codificado, como o padrão HTTP pede.
+        $this->assertStringContainsString("filename*=utf-8''".rawurlencode('Apostila de Cálculo.pdf'), $response->headers->get('Content-Disposition'));
         $this->assertSame('conteúdo do arquivo', $response->streamedContent());
     }
 
