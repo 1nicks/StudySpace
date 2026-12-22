@@ -14,15 +14,16 @@ Inferências não são apresentadas como fatos confirmados.
 
 | Código | Área | Descrição | Status |
 |---|---|---|---|
-| RF-A01 | Organização acadêmica | Centralizar recursos que auxiliem na organização da vida acadêmica do estudante universitário | Parcial: cursos e disciplinas |
+| RF-A01 | Organização acadêmica | Centralizar recursos que auxiliem na organização da vida acadêmica do estudante universitário | Parcial: cursos, disciplinas e progresso do estudante |
 | RF-A02 | Cursos | Permitir organização independente por curso, com cadastro de diferentes cursos | Implementado |
 | RF-A03 | Disciplinas | Permitir cadastro de disciplinas vinculadas aos respectivos cursos | Implementado |
 | RF-A04 | Usuários | Gerenciar usuários da plataforma | Implementado |
 | RF-A05 | Organização dos conteúdos | Organizar conteúdos relacionados aos estudos | Parcial: materiais padrão por disciplina |
 | RF-A06 | Recursos de estudo | Disponibilizar ferramentas e recursos relacionados aos estudos | Parcial: links, arquivos e textos do administrador |
-| RF-A07 | Administração da plataforma | Permitir a administração da plataforma | Implementado para cursos, disciplinas e usuários |
+| RF-A07 | Administração da plataforma | Permitir a administração da plataforma | Implementado para cursos, disciplinas, materiais e usuários |
 | RF-A08 | Permissões e níveis de acesso | Controlar permissões e níveis de acesso | Implementado |
 | RF-A09 | Relacionamentos entre os dados | Modelar relacionamentos entre cursos, disciplinas, usuários, conteúdos e recursos | Parcial: faltam conteúdos do próprio estudante |
+| RF-A10 | Progresso do estudante | Permitir que o estudante marque as disciplinas que está cursando e as que concluiu, em qualquer período | Implementado |
 
 O detalhe de cada requisito implementado está em [features/](features/README.md). A rota `GET /up` verifica a integridade da aplicação.
 

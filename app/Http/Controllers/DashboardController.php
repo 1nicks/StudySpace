@@ -41,6 +41,7 @@ class DashboardController extends Controller
                     ->orderByRaw('term is null')->orderBy('term')->orderBy('name')->get()
                     ->groupBy(fn (Subject $subject) => $subject->term ?? 0)
                 : collect(),
+            'statuses' => $user->enrollments()->pluck('status', 'subject_id'),
         ]);
     }
 }

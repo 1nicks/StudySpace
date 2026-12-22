@@ -11,6 +11,15 @@ Formato de data: DD/MM/AAAA.
 - Página da disciplina para o estudante, aberta pela grade, com os materiais ativos e o download dos arquivos.
 - Tabela `materials`. Exige `php artisan migrate`.
 
+## [Progresso do estudante] — 22/12/2026
+
+### Adicionado
+
+- O estudante marca na grade as disciplinas que está cursando e as que concluiu, de qualquer período e em qualquer ordem.
+- Lista **Cursando agora** e total de disciplinas e horas concluídas no painel do estudante.
+- Tabela `enrollments`. Exige `php artisan migrate`.
+- Decisão [DEC-006](../specs/decisions/006-progresso-do-estudante.md).
+
 ## [Conta] — 22/12/2026
 
 ### Adicionado

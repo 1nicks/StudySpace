@@ -176,6 +176,7 @@ return [
         'password_confirmation' => 'confirmação da senha',
         'photo' => 'foto',
         'role' => 'perfil',
+        'status' => 'situação',
         'term' => 'período',
         'title' => 'título',
         'type' => 'tipo',

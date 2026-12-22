@@ -44,5 +44,5 @@
 
 - `tests/Feature/Auth`: cadastro, entrada, saída e redefinição de senha.
 - `tests/Feature/Admin`: cursos, disciplinas, materiais, usuários e permissões.
-- `tests/Feature`: página inicial, painel, página da disciplina, conta e comandos de administrador e de grade.
-- `tests/Unit`: perfis e iniciais do nome.
+- `tests/Feature`: página inicial, painel, página da disciplina, progresso do estudante, conta e comandos de administrador e de grade.
+- `tests/Unit`: perfis, situações da disciplina e iniciais do nome.

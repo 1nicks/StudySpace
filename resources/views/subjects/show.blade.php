@@ -1,8 +1,7 @@
 @php
     use App\Enums\MaterialType;
+    use App\Support\TermScale;
 
-    // A mesma cor que a disciplina tem na grade do painel.
-    $mix = $subject->term && $lastTerm > 1 ? round(($subject->term - 1) / ($lastTerm - 1) * 100) : 0;
     $details = collect([
         $subject->code,
         $subject->term ? "{$subject->term}º período" : null,
@@ -13,7 +12,7 @@
 <x-layout :title="$subject->name">
     <p class="back-link"><a href="{{ route('dashboard') }}">Grade do curso</a></p>
 
-    <div @class(['subject-header', 'grade-term', 'grade-term-open' => ! $subject->term]) style="--mix: {{ $mix }}%">
+    <div @class(['subject-header', 'grade-term', 'grade-term-open' => ! $subject->term]) style="--mix: {{ TermScale::mix($subject->term, $lastTerm) }}%">
         <h1>{{ $subject->name }}</h1>
         @if ($details !== '')
             <p class="muted mb-0">{{ $details }}</p>
