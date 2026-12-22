@@ -172,6 +172,7 @@ return [
         'password_confirmation' => 'confirmação da senha',
         'photo' => 'foto',
         'role' => 'perfil',
+        'status' => 'situação',
         'term' => 'período',
         'workload_hours' => 'carga horária',
     ],

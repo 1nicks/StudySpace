@@ -8,7 +8,7 @@
 
 <div class="mini-grade" aria-hidden="true">
     @for ($term = 1; $term <= $lastTerm; $term++)
-        <div class="mini-term" style="--mix: {{ $lastTerm > 1 ? round(($term - 1) / ($lastTerm - 1) * 100) : 0 }}%">
+        <div class="mini-term" style="--mix: {{ App\Support\TermScale::mix($term, $lastTerm) }}%">
             @for ($i = 0; $i < min($byTerm[$term] ?? 0, 8); $i++)<i></i>@endfor
         </div>
     @endfor

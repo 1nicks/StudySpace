@@ -56,7 +56,7 @@ Administrador com conta ativa.
 
 ## 11. Fluxos alternativos
 
-- Ao virar administrador, o estudante perde o vínculo com o curso.
+- Ao virar administrador, o estudante perde o vínculo com o curso. As marcações de progresso ficam guardadas.
 - Estudante de curso inativo pode ser editado sem trocar de curso.
 
 ## 12. Exceções e situações de erro

@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EnrollmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::resourceVerbs(['create' => 'cadastrar', 'edit' => 'editar']);
@@ -34,6 +35,7 @@ Route::post('sair', [LoginController::class, 'destroy'])->middleware('auth')->na
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('painel', DashboardController::class)->name('dashboard');
+    Route::patch('painel/disciplinas/{subject}', [EnrollmentController::class, 'update'])->name('enrollments.update');
 
     // Sempre a conta de quem está conectado, por isso sem identificador no endereço.
     Route::get('conta', [AccountController::class, 'edit'])->name('account.edit');

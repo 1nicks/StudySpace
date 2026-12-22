@@ -43,7 +43,7 @@ Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md) e [../.
 
 ## 6. Estado atual
 
-Além das tabelas padrão do Laravel, existem `courses` e `subjects`, e `users` tem `role`, `is_active`, `course_id` e `photo_path`. Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md).
+Além das tabelas padrão do Laravel, existem `courses`, `subjects` e `enrollments`, e `users` tem `role`, `is_active`, `course_id` e `photo_path`. Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md).
 
 ## 7. Segurança das credenciais
 

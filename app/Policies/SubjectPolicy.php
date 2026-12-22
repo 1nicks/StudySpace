@@ -21,4 +21,14 @@ class SubjectPolicy
     {
         return $user->isAdministrator();
     }
+
+    /**
+     * Marcar a disciplina como cursando ou concluída. O período não limita (RN-16).
+     */
+    public function track(User $user, Subject $subject): bool
+    {
+        return ! $user->isAdministrator()
+            && $subject->is_active
+            && $user->course_id === $subject->course_id;
+    }
 }

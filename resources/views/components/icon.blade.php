@@ -21,6 +21,13 @@
         @case('logout')
             <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9" />
             @break
+        @case('in-progress')
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none" />
+            @break
+        @case('completed')
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+            @break
         @case('sidebar')
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <path d="M9 4v16" />
