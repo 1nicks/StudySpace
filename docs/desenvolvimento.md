@@ -72,7 +72,7 @@ Observação: o histórico atual contém apenas `first commit` e `FEAT: install 
 
 ## 7. Situação atual do projeto
 
-- Implementadas: autenticação, usuários, cursos, disciplinas e materiais padrão. Ver [../specs/features/README.md](../specs/features/README.md).
+- Implementadas: autenticação, conta, usuários, cursos, disciplinas e materiais padrão. Ver [../specs/features/README.md](../specs/features/README.md).
 - Próximo passo: definir se o estudante terá materiais próprios.
 - Pendências em [../specs/02-regras-de-negocio.md](../specs/02-regras-de-negocio.md) e [../specs/04-arquitetura.md](../specs/04-arquitetura.md).
 

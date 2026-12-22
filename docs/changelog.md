@@ -11,6 +11,15 @@ Formato de data: DD/MM/AAAA.
 - Página da disciplina para o estudante, aberta pela grade, com os materiais ativos e o download dos arquivos.
 - Tabela `materials`. Exige `php artisan migrate`.
 
+## [Conta] — 22/12/2026
+
+### Adicionado
+
+- Página **Minha conta**, aberta pelo nome na sidebar, onde estudantes e administradores alteram o nome e adicionam, trocam ou removem a foto.
+- Foto, ou as iniciais do nome, na sidebar aberta, recolhida e no menu do celular.
+- Coluna `photo_path` em `users`. Exige `php artisan migrate`.
+- Página de erro para envio acima do limite do servidor (413).
+
 ## [Grade de Sistemas de Informação] — 22/12/2026
 
 ### Adicionado

@@ -33,6 +33,8 @@ app/
   Http/Controllers/Auth/                     (cadastro, entrada e senha)
   Http/Controllers/Admin/                    (cursos, disciplinas e usuários)
   Http/Controllers/DashboardController.php   (painel do estudante e do administrador)
+  Http/Controllers/AccountController.php     (nome e foto da própria conta)
+  Http/Controllers/AccountPhotoController.php (entrega e remoção da própria foto)
   Http/Controllers/SubjectController.php     (página da disciplina para o estudante)
   Http/Controllers/MaterialDownloadController.php (entrega do arquivo de um material)
   Http/Middleware/EnsureUserIsActive.php     (encerra a sessão de conta inativa)
@@ -41,12 +43,15 @@ app/
   Policies/                                  (autorização)
   Services/UserService.php                   (regra que liga perfil e curso)
   Services/CurriculumService.php             (leitura e cadastro das grades)
+  Services/AccountService.php                (nome e arquivo da foto da conta)
   Services/MaterialService.php               (cadastro, arquivo e ordem dos materiais)
   Support/MaterialFiles.php                  (formatos e limite dos arquivos)
 database/grades/                             (grades curriculares prontas)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
 resources/js/app.js                          (Bootstrap e jQuery)
+resources/js/photo.js                        (prévia e redução da foto antes do envio)
+storage/app/private/account-photos/          (fotos das contas, fora do Git)
 resources/views/components/                  (layout e componentes reutilizáveis)
 routes/web.php                               (rotas em português)
 .github/workflows/testes.yml                 (testes a cada pull request)
@@ -57,6 +62,7 @@ routes/web.php                               (rotas em português)
 - `/`: página inicial.
 - `/cadastro`, `/entrar`, `/sair`, `/esqueci-a-senha` e `/redefinir-senha`: acesso.
 - `/painel`: painel, com conteúdo conforme o perfil.
+- `/conta` e `/conta/foto`: nome e foto de quem está conectado.
 - `/disciplinas/{id}`: disciplina e materiais, para estudantes do curso.
 - `/materiais/{id}/arquivo`: download, depois da Policy.
 - `/admin/cursos`, `/admin/disciplinas` e `/admin/usuarios`: gestão, protegida por Policies.

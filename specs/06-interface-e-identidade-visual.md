@@ -124,6 +124,7 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | `grade` | Grade curricular completa |
 | `mini-grade` | Miniatura decorativa da grade, sempre com os números em texto ao lado |
 | `empty-state` | Tela vazia ou de erro: diz o que falta e oferece o próximo passo |
+| `avatar` | Foto da pessoa ou, sem foto, as iniciais do primeiro e do último nome |
 | `page-header` | Título da página e ação principal |
 | `forms.input`, `forms.select` e `forms.textarea` | Campos com rótulo, dica e mensagem de erro |
 | `search-form` | Busca das listagens |
@@ -136,7 +137,8 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 - A sidebar é a navegação principal de quem entrou, estudante ou administrador. As páginas públicas (inicial, entrada, cadastro e senha) não a exibem.
 - Mostra apenas os links que o perfil pode usar, conforme as Policies: **Painel** para todos, e **Cursos**, **Disciplinas** e **Usuários** para o administrador.
 - A página atual fica destacada e marcada com `aria-current="page"`.
-- O nome, o perfil e o botão **Sair** ficam no fim da sidebar.
+- A foto ou as iniciais, o nome e o perfil ficam no fim da sidebar e abrem **Minha conta**. O botão **Sair** vem logo abaixo.
+- Recolhida, a sidebar mantém o quadro da foto, na mesma coluna dos ícones.
 - A partir de 992 px de largura, fica à esquerda e tem dois estados: aberta, com ícones e textos, e recolhida, uma faixa estreita só com os ícones.
   - Um clique em qualquer ponto fora da sidebar a recolhe. Se o clique for em um link, botão ou campo, a ação dele também acontece.
   - Um clique na sidebar, fora dos links e botões, a abre.
@@ -146,7 +148,11 @@ Fonte: instruções do projeto e `CLAUDE.md`.
   - O estado fica salvo no navegador (`localStorage`) e vale para as próximas páginas. Na primeira visita, ela começa aberta.
 - Abaixo de 992 px, vira um menu lateral do Bootstrap, aberto pelo botão **Menu** e fechado pelo botão de fechar, pela tecla Esc ou por um toque fora dele.
 
-### 5.2 Comportamentos
+### 5.2 Foto da conta
+
+Usa o mesmo quadro de cantos curtos dos blocos da grade. As iniciais ficam em cinza, como as disciplinas sem período, porque azul e roxo já têm papel definido (item 1.5). Uma foto que não é quadrada é recortada no centro.
+
+### 5.3 Comportamentos
 
 O painel do administrador resume os totais ativos em uma frase, com links, e mostra a grade de até 8 cursos.
 

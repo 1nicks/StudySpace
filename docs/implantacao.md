@@ -24,7 +24,7 @@ Conforme as instruções do projeto, procedimentos só devem ser documentados qu
 | Banco de dados | MariaDB 11.4.12, InnoDB, `utf8mb4`, `utf8mb4_unicode_ci`; produção deve usar a mesma versão do ambiente local |
 | Fuso e idioma | `America/Sao_Paulo` e `pt_BR` padrões em `config/app.php` |
 | Sessão, cache e fila | `.env` local usa `database` para sessão, cache e fila (`sessions`, `cache`, `jobs`), o que exige essas tabelas no banco de produção |
-| Armazenamento de arquivos | `FILESYSTEM_DISK=local` no `.env` local; `config/filesystems.php` contém disco `local` e `s3` — estratégia de produção pendente. Os arquivos dos materiais ficam em `storage/app/private/materials` e precisam entrar no backup |
+| Armazenamento de arquivos | `FILESYSTEM_DISK=local` no `.env` local; `config/filesystems.php` contém disco `local` e `s3` — estratégia de produção pendente. As fotos das contas ficam em `storage/app/private/account-photos`, e os arquivos dos materiais, em `storage/app/private/materials`. As duas pastas precisam entrar no backup |
 | E-mail | A redefinição de senha depende dele. `.env` local usa `MAIL_MAILER=log` e remetente `noreply@studyspace.local`; configuração de produção pendente |
 | Build de recursos | `npm run build` gera `public/build` (ignorado pelo Git); o processo precisa garantir o build no deploy |
 | Dependências | `vendor/` é ignorado pelo Git; o deploy precisa instalar dependências via Composer |
