@@ -30,8 +30,8 @@
                 <p>As disciplinas do seu curso ainda não foram cadastradas. Elas aparecem aqui assim que um administrador cadastrar a primeira.</p>
             </x-empty-state>
         @else
-            <x-grade :periods="$subjectsByTerm" :label="'Grade de '.$course->name" />
-            <p class="grade-key">Quanto mais alto o bloco, maior a carga horária. A cor vai do azul ao roxo conforme o curso avança.</p>
+            <x-grade :periods="$subjectsByTerm" :label="'Grade de '.$course->name" linked />
+            <p class="grade-key">Abra uma disciplina para ver os materiais dela. Quanto mais alto o bloco, maior a carga horária. A cor vai do azul ao roxo conforme o curso avança.</p>
         @endif
     @endif
 </x-layout>

@@ -1,9 +1,9 @@
-@props(['periods', 'heading' => 'h2', 'label' => 'Grade curricular'])
+@props(['periods', 'heading' => 'h2', 'label' => 'Grade curricular', 'linked' => false])
 
 {{--
     Grade curricular: uma coluna por período, um bloco por disciplina.
     $periods é uma lista no formato [período => disciplinas]. O período 0 reúne
-    as disciplinas sem período definido.
+    as disciplinas sem período definido. Com linked, o nome abre a página da disciplina.
 --}}
 @php($lastTerm = max(1, collect($periods)->keys()->max() ?? 1))
 
@@ -22,10 +22,17 @@
                 <ul class="grade-blocks">
                     @foreach ($subjects as $subject)
                         <li class="grade-block" style="--hours: {{ min($subject['workload_hours'] ?? 30, 200) }}">
-                            <span class="grade-name">{{ $subject['name'] }}</span>
+                            @if ($linked)
+                                <a class="grade-name grade-link" href="{{ route('subjects.show', $subject) }}">{{ $subject['name'] }}</a>
+                            @else
+                                <span class="grade-name">{{ $subject['name'] }}</span>
+                            @endif
                             <span class="grade-meta">
                                 <span>{{ $subject['code'] ?? '' }}</span>
                                 <span>{{ isset($subject['workload_hours']) ? "{$subject['workload_hours']} h" : 'Sem carga horária' }}</span>
+                                @if ($subject['materials_count'] ?? 0)
+                                    <span class="grade-materials">{{ $subject['materials_count'] }} {{ $subject['materials_count'] === 1 ? 'material' : 'materiais' }}</span>
+                                @endif
                             </span>
                         </li>
                     @endforeach

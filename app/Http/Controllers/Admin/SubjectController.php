@@ -24,6 +24,7 @@ class SubjectController extends Controller
 
         $subjects = Subject::query()
             ->with('course')
+            ->withCount('materials')
             ->when($courseId > 0, fn ($query) => $query->where('course_id', $courseId))
             ->when($search !== '', fn ($query) => $query->where(
                 fn ($query) => $query->whereLike('name', "%{$search}%")->orWhereLike('code', "%{$search}%")
