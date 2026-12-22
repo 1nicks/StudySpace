@@ -1,0 +1,26 @@
+name: Telas (temporário)
+on:
+  push:
+    branches: [feat/logos]
+permissions:
+  contents: read
+jobs:
+  telas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /tmp/telas.sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', coverage: none }
+      - run: (composer install --no-interaction --no-progress --quiet) & (npm ci && npm run build && npm install --no-save --no-package-lock playwright-core@1.56.0) && wait %1
+      - run: |
+          touch /tmp/telas.sqlite; cp .env.example .env; php artisan key:generate; php artisan migrate --force
+          php artisan studyspace:cadastrar-grade sistemas-de-informacao --no-interaction
+          php artisan tinker --execute='$u = app(App\Services\UserService::class); $u->create(["name"=>"Ada Admin","email"=>"admin@example.com","password"=>"segredo123","role"=>"administrator"]); $u->create(["name"=>"Bruno Lima","email"=>"bruno@example.com","password"=>"segredo123","role"=>"student","course_id"=>App\Models\Course::first()->id]);'
+          php artisan serve --port=8000 > /tmp/serve.log 2>&1 &
+          sleep 4; node telas.mjs
+      - if: failure()
+        run: tail -30 /tmp/serve.log; tail -40 storage/logs/laravel.log || true

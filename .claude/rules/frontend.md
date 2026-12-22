@@ -43,7 +43,9 @@ Princípios:
 - Não utilizar emojis na interface.
 - Não alterar a identidade visual sem necessidade.
 
-O tema segue a preferência do sistema. A fonte é a Archivo, em `resources/fonts/archivo`. Biblioteca de ícones e logo estão **pendentes de definição**.
+O tema segue a preferência do sistema. A fonte é a Archivo, em `resources/fonts/archivo`. A biblioteca de ícones está **pendente de definição**.
+
+Para a logo, use o componente `logo`, que já segue o tema. Onde o espaço é pouco, use `<x-logo symbol />`, só com o livro. Não redesenhe nem altere as cores dos arquivos em `resources/images`.
 
 ## 4. Estrutura e padrões
 
