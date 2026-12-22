@@ -3,6 +3,15 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Progresso do estudante] — 22/12/2026
+
+### Adicionado
+
+- O estudante marca na grade as disciplinas que está cursando e as que concluiu, de qualquer período e em qualquer ordem.
+- Lista **Cursando agora** e total de disciplinas e horas concluídas no painel do estudante.
+- Tabela `enrollments`. Exige `php artisan migrate`.
+- Decisão [DEC-006](../specs/decisions/006-progresso-do-estudante.md).
+
 ## [Identidade visual] — 22/12/2026
 
 ### Adicionado

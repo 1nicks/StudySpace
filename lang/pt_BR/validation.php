@@ -171,6 +171,7 @@ return [
         'password' => 'senha',
         'password_confirmation' => 'confirmação da senha',
         'role' => 'perfil',
+        'status' => 'situação',
         'term' => 'período',
         'workload_hours' => 'carga horária',
     ],

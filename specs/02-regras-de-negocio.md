@@ -2,7 +2,7 @@
 
 ## 1. Situação atual
 
-As regras de contas, perfis, cursos, disciplinas e usuários estão implementadas. O detalhe de cada uma está na especificação da funcionalidade, em [features/](features/README.md). O que não tiver fundamento em decisão do projeto ou em código existente fica marcado como **Pendente de definição**.
+As regras de contas, perfis, cursos, disciplinas, usuários e progresso do estudante estão implementadas. O detalhe de cada uma está na especificação da funcionalidade, em [features/](features/README.md). O que não tiver fundamento em decisão do projeto ou em código existente fica marcado como **Pendente de definição**.
 
 ## 2. Regras estabelecidas
 
@@ -21,11 +21,14 @@ As regras de contas, perfis, cursos, disciplinas e usuários estão implementada
 | RN-11 | Cada estudante pertence a um curso. Administrador não tem curso. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
 | RN-12 | Cada disciplina pertence a um só curso, e o estudante vê apenas as disciplinas do próprio curso. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
 | RN-13 | Usuários, cursos e disciplinas não são excluídos, apenas inativados. | Confirmado | [DEC-005](decisions/005-regras-iniciais-do-dominio.md) |
+| RN-14 | Cada estudante marca, para si, as disciplinas do próprio curso como cursando ou concluída, e pode desfazer. As marcações não são apagadas quando a disciplina é inativada ou o estudante troca de curso. | Confirmado | [DEC-006](decisions/006-progresso-do-estudante.md) |
+| RN-15 | O período é uma sugestão do curso. O estudante pode cursar e concluir disciplinas de qualquer período, em qualquer ordem. | Confirmado | [DEC-006](decisions/006-progresso-do-estudante.md) |
 
 ## 3. Regras de domínio pendentes de definição
 
 - **Conteúdos e recursos de estudo:** tipos, organização, autoria, visibilidade e compartilhamento.
-- **Disciplinas:** pré-requisitos.
+- **Disciplinas:** pré-requisitos. Hoje não existem na plataforma e não limitam a marcação (RN-15).
+- **Progresso do estudante:** notas, datas de conclusão e reprovações.
 - **Usuários:** tratamento de pedidos de exclusão de dados pessoais.
 - **Administração:** auditoria de ações administrativas.
 

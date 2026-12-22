@@ -29,17 +29,20 @@ Decisões já estabelecidas para o projeto:
 app/
   Console/Commands/CreateAdministrator.php   (cria o primeiro administrador)
   Enums/UserRole.php                         (perfis)
+  Enums/EnrollmentStatus.php                 (situação da disciplina para o estudante)
   Http/Controllers/Auth/                     (cadastro, entrada e senha)
   Http/Controllers/Admin/                    (cursos, disciplinas e usuários)
   Http/Controllers/DashboardController.php   (painel do estudante e do administrador)
+  Http/Controllers/EnrollmentController.php  (marcação de cursando e concluída)
   Http/Middleware/EnsureUserIsActive.php     (encerra a sessão de conta inativa)
   Http/Requests/                             (validação)
-  Models/                                    (User, Course e Subject)
+  Models/                                    (User, Course, Subject e Enrollment)
   Policies/                                  (autorização)
   Services/UserService.php                   (regra que liga perfil e curso)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
 resources/js/app.js                          (Bootstrap e jQuery)
+resources/js/progress.js                     (marcação sem recarregar a página)
 resources/views/components/                  (layout e componentes reutilizáveis)
 routes/web.php                               (rotas em português)
 .github/workflows/testes.yml                 (testes a cada pull request)
@@ -50,6 +53,7 @@ routes/web.php                               (rotas em português)
 - `/`: página inicial.
 - `/cadastro`, `/entrar`, `/sair`, `/esqueci-a-senha` e `/redefinir-senha`: acesso.
 - `/painel`: painel, com conteúdo conforme o perfil.
+- `/painel/disciplinas/{disciplina}`: recebe a marcação do estudante (`PATCH`).
 - `/admin/cursos`, `/admin/disciplinas` e `/admin/usuarios`: gestão, protegida por Policies.
 - `/up`: verificação de integridade.
 
@@ -96,6 +100,7 @@ Detalhamento operacional em [.claude/rules/backend.md](../.claude/rules/backend.
 - [decisions/003-padrao-de-autenticacao.md](decisions/003-padrao-de-autenticacao.md)
 - [decisions/004-organizacao-das-funcionalidades.md](decisions/004-organizacao-das-funcionalidades.md)
 - [decisions/005-regras-iniciais-do-dominio.md](decisions/005-regras-iniciais-do-dominio.md)
+- [decisions/006-progresso-do-estudante.md](decisions/006-progresso-do-estudante.md)
 
 ## 6. Pendências de definição
 

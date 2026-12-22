@@ -4,7 +4,7 @@
 
 | Perfil | Valor em `users.role` | Descrição |
 |---|---|---|
-| Estudante | `student` | Consulta as disciplinas do próprio curso. É o perfil de quem se cadastra. |
+| Estudante | `student` | Consulta as disciplinas do próprio curso e marca o próprio progresso. É o perfil de quem se cadastra. |
 | Administrador | `administrator` | Gerencia usuários, cursos e disciplinas. Não tem curso. |
 
 Cada usuário tem um só perfil. O primeiro administrador é criado por `php artisan studyspace:criar-admin`, e os seguintes por outro administrador.
@@ -15,13 +15,14 @@ Cada usuário tem um só perfil. O primeiro administrador é criado por `php art
 |---|---|---|---|
 | Criar a própria conta e entrar | Sim | Não se aplica | Não se aplica |
 | Ver o painel | Não | Sim, do próprio curso | Sim, com totais |
+| Marcar disciplinas como cursando ou concluídas | Não | Sim, só para si e no próprio curso | Não |
 | Gerenciar cursos | Não | Não | Sim |
 | Gerenciar disciplinas | Não | Não | Sim |
 | Gerenciar usuários | Não | Não | Sim |
 | Alterar o próprio perfil ou inativar a própria conta | Não | Não | Não |
 | Excluir registros | Não | Não | Não |
 
-As permissões são globais. O escopo por curso vale para a consulta do estudante.
+As permissões são globais. O escopo por curso vale para a consulta e a marcação do estudante.
 
 ## 3. Aplicação no código
 

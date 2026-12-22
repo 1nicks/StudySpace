@@ -99,10 +99,23 @@ Essas tabelas dão suporte às configurações atuais de sessão, cache e fila u
 | `is_active` | booleano | padrão verdadeiro, indexado |
 | `created_at`, `updated_at` | timestamps | nulo permitido |
 
+### 4.3 `enrollments`
+
+| Coluna | Tipo | Restrições |
+|---|---|---|
+| `id` | inteiro autoincremental | chave primária |
+| `user_id` | inteiro | obrigatório, chave estrangeira para `users` com `RESTRICT` |
+| `subject_id` | inteiro | obrigatório, chave estrangeira para `subjects` com `RESTRICT` |
+| `status` | string(20) | `not_taken`, `in_progress` ou `completed` |
+| `created_at`, `updated_at` | timestamps | nulo permitido |
+
+O par `user_id` e `subject_id` é único. A falta de registro equivale a `not_taken`.
+
 ## 5. Relacionamentos
 
 - Um curso tem várias disciplinas, e cada disciplina pertence a um curso.
 - Um curso tem vários estudantes, e cada estudante pertence a um curso.
+- Um estudante tem uma marcação por disciplina, em `enrollments`.
 - `sessions.user_id` referencia `users.id` sem chave estrangeira, como no padrão do Laravel.
 
 A regra "estudante tem curso, administrador não tem" é garantida pela aplicação (`UserService` e `UserRequest`), porque a coluna aceita nulo.
@@ -110,7 +123,7 @@ A regra "estudante tem curso, administrador não tem" é garantida pela aplicaç
 ## 6. Seeders e factories
 
 - `DatabaseSeeder` não cria dados. O usuário de teste padrão do Laravel foi removido, porque tinha senha conhecida.
-- As factories de `User`, `Course` e `Subject` servem apenas aos testes.
+- As factories de `User`, `Course`, `Subject` e `Enrollment` servem apenas aos testes.
 
 ## 7. Pendências
 

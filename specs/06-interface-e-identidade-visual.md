@@ -53,7 +53,7 @@ Seletores de referência:
 
 | Cor | Papel |
 |---|---|
-| Roxo (`--secondary`) | Ação principal da página. Só botões principais e caixas marcadas usam roxo cheio |
+| Roxo (`--secondary`) | Ação principal da página. Só botões principais e caixas marcadas usam roxo cheio, além dos blocos concluídos da grade, conforme o item 1.7 |
 | Azul (`--primary`) | Onde a pessoa está: item atual do menu, aba escolhida, foco, sublinhado dos links e situação ativa |
 | Do azul ao roxo | Posição do período na grade curricular |
 
@@ -74,6 +74,15 @@ O azul do tema claro não tem contraste suficiente para texto pequeno. Por isso 
 - A cor da coluna segue a escala do item 1.3. Disciplinas sem período ficam em cinza, no fim.
 - Aparece inteira no painel do estudante, como exemplo na página inicial e nas telas de acesso, e em miniatura no painel do administrador.
 - No celular, o painel do estudante empilha os períodos. Os textos dizem tudo o que a cor e a altura mostram.
+- No painel do estudante, a grade se preenche conforme ele avança. Nenhuma situação depende só da cor:
+
+| Situação | Bloco | Texto e botão |
+|---|---|---|
+| Não cursada | Tom claro da cor do período | Nenhum botão marcado |
+| Cursando | Tom claro com contorno na cor do período | "Cursando" e botão do círculo pela metade marcado |
+| Concluída | Preenchido com a cor do período | "Concluída" e botão do visto marcado |
+
+- O preenchimento escurece no tema claro e clareia no tema escuro, para manter o contraste do texto.
 
 ## 2. Princípios de interface
 
@@ -122,6 +131,8 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 | `site-header` | Cabeçalho das páginas públicas |
 | `auth-page` | Telas de entrada, cadastro e senha, com a grade de exemplo ao lado no computador |
 | `grade` | Grade curricular completa |
+| `enrollment-form` | Botões **Cursando** e **Concluída** de um bloco da grade |
+| `current-subjects` | Lista **Cursando agora**, acima da grade |
 | `mini-grade` | Miniatura decorativa da grade, sempre com os números em texto ao lado |
 | `empty-state` | Tela vazia ou de erro: diz o que falta e oferece o próximo passo |
 | `page-header` | Título da página e ação principal |
@@ -148,6 +159,8 @@ Fonte: instruções do projeto e `CLAUDE.md`.
 ### 5.2 Comportamentos
 
 O painel do administrador resume os totais ativos em uma frase, com links, e mostra a grade de até 8 cursos.
+
+No painel do estudante, os botões da grade são de alternar: marcam, trocam ou desfazem a situação com um clique, e informam o estado por `aria-pressed`. A página não recarrega, a rolagem e o foco ficam onde estavam, e a mudança é anunciada para leitores de tela. Sem JavaScript, o formulário é enviado e a página volta no mesmo bloco.
 
 As grades de exemplo das páginas públicas ficam em `app/Support/ExampleGrades.php`. São ilustrativas e não vêm do banco.
 

@@ -40,6 +40,7 @@ class DashboardController extends Controller
                     fn (Subject $subject) => $subject->term ?? 0
                 )
                 : collect(),
+            'statuses' => $user->enrollments()->pluck('status', 'subject_id'),
         ]);
     }
 }
