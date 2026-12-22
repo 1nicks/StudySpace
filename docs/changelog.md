@@ -3,6 +3,13 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Sidebar recolhível] — 22/12/2026
+
+### Adicionado
+
+- A sidebar recolhe com um clique fora dela e abre com um clique nela, fora dos links e botões. Recolhida, mostra só os ícones.
+- Botão para alternar a sidebar pelo teclado, e estado mantido entre as páginas.
+
 ## [Sidebar] — 22/12/2026
 
 ### Adicionado

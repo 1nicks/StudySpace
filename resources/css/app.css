@@ -132,13 +132,37 @@ main:focus-visible,
     gap: 0.25rem;
 }
 
-.sidebar .nav-link {
-    padding: 0.625rem 0.75rem;
-    border-radius: 0.5rem;
-    color: var(--muted);
+.icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
-.sidebar .nav-link:hover {
+/* O recuo do ícone é o mesmo nos dois estados, para ele não se mover ao recolher. */
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* Por dentro, para a rolagem da sidebar não cortar o contorno. */
+.sidebar-item:focus-visible,
+.sidebar-toggle:focus-visible {
+    outline: 3px solid var(--primary-strong);
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.sidebar-item:hover,
+.sidebar-toggle:hover {
     background-color: color-mix(in srgb, var(--text) 7%, var(--surface));
     color: var(--text);
 }
@@ -151,7 +175,34 @@ main:focus-visible,
 
 .sidebar-account {
     margin-top: auto;
-    padding: 1.5rem 0.75rem 0;
+    padding-top: 1.5rem;
+}
+
+.sidebar-user {
+    margin-bottom: 0.5rem;
+    padding-inline: 0.875rem;
+}
+
+.sidebar-top {
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.sidebar-brand {
+    padding-left: 0.875rem;
+}
+
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--muted);
 }
 
 @media (min-width: 992px) {
@@ -165,15 +216,17 @@ main:focus-visible,
 
     .sidebar {
         flex: 0 0 15rem;
+        min-width: 0;
         background-color: var(--surface);
         border-right: 1px solid var(--border);
+        transition: flex-basis 0.15s ease-out;
     }
 
     .sidebar .offcanvas-lg {
         position: sticky;
         top: 0;
         height: calc(100vh - 3px);
-        overflow-y: auto;
+        overflow: hidden auto;
     }
 
     .sidebar .offcanvas-body {
@@ -181,9 +234,31 @@ main:focus-visible,
         padding: 1.25rem 0.75rem;
     }
 
-    .sidebar-brand {
-        margin-bottom: 1.25rem;
-        padding-inline: 0.75rem;
+    /* Recolhida: só os ícones. Os textos continuam disponíveis para leitores de tela. */
+    [data-sidebar='collapsed'] .sidebar {
+        flex-basis: calc(4.5rem + 1px);
+        cursor: pointer;
+    }
+
+    [data-sidebar='collapsed'] .sidebar-brand {
+        display: none;
+    }
+
+    [data-sidebar='collapsed'] .sidebar-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar {
+        transition: none;
     }
 }
 

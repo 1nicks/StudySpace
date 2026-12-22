@@ -73,6 +73,29 @@ class SidebarTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('home'))->assertDontSee('id="menu-lateral"', false);
     }
 
+    public function test_botao_alterna_a_sidebar_no_computador(): void
+    {
+        $this->actingAs(User::factory()->create())->get(route('dashboard'))
+            ->assertSee('data-sidebar-toggle aria-label="Expandir a sidebar" aria-controls="menu-lateral" aria-expanded="true"', false);
+    }
+
+    public function test_itens_mantem_o_nome_ao_lado_do_icone(): void
+    {
+        $html = $this->actingAs(User::factory()->administrator()->create())->get(route('dashboard'))->getContent();
+
+        preg_match_all('/class="[^"]*sidebar-item[^"]*".*?<svg[^>]*aria-hidden="true".*?<span class="sidebar-label">([^<]+)<\/span>/su', $html, $items);
+
+        $this->assertSame(['Painel', 'Cursos', 'Disciplinas', 'Usuários', 'Sair'], $items[1]);
+    }
+
+    public function test_estado_salvo_e_aplicado_antes_do_conteudo_so_na_area_interna(): void
+    {
+        $this->get(route('home'))->assertDontSee('studyspace:sidebar', false);
+
+        $this->actingAs(User::factory()->create())->get(route('dashboard'))
+            ->assertSeeInOrder(['studyspace:sidebar', '</head>', 'id="menu-lateral"'], false);
+    }
+
     public function test_botao_do_celular_controla_a_sidebar(): void
     {
         $this->actingAs(User::factory()->create())->get(route('dashboard'))
