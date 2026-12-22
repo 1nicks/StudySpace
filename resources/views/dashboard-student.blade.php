@@ -43,7 +43,7 @@
             </div>
 
             <p class="progress-help">
-                Marque o que você está cursando <x-icon name="in-progress" /> e o que já concluiu <x-icon name="completed" />, de qualquer período. Para desfazer, use o mesmo botão.
+                Marque <x-icon name="in-progress" /> o que você está cursando e <x-icon name="completed" /> o que já concluiu, de qualquer período. O mesmo botão desfaz a marcação.
             </p>
             <p class="visually-hidden" role="status" data-progress-status></p>
             <p class="notice notice-error" role="alert" data-progress-error hidden>Não foi possível salvar a marcação. Recarregue a página e tente de novo.</p>

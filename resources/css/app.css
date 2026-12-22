@@ -583,6 +583,11 @@ main:focus-visible,
         grid-auto-flow: column;
         gap: 0.625rem;
     }
+
+    /* Espaço para o texto da situação ao lado dos dois botões. */
+    .app-shell-sidebar .grade {
+        grid-auto-columns: minmax(9.25rem, 1fr);
+    }
 }
 
 /* No painel do estudante, a grade se preenche conforme ele avança: contorno no

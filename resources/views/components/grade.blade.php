@@ -31,7 +31,9 @@
                         <li @class(['grade-block', 'grade-block-tracked' => $tracked, "is-{$status?->value}" => $tracked]) @if ($tracked) id="disciplina-{{ $subject['id'] }}" @endif style="--hours: {{ min($subject['workload_hours'] ?? 30, 200) }}">
                             <span class="grade-name">{{ $subject['name'] }}</span>
                             <span class="grade-meta">
-                                <span>{{ $subject['code'] ?? '' }}</span>
+                                @isset ($subject['code'])
+                                    <span>{{ $subject['code'] }}</span>
+                                @endisset
                                 <span>{{ isset($subject['workload_hours']) ? "{$subject['workload_hours']} h" : 'Sem carga horária' }}</span>
                             </span>
                             @if ($tracked)
