@@ -56,6 +56,7 @@ Existir ao menos um curso ativo.
 ## 11. Fluxos alternativos
 
 - O administrador filtra a listagem por curso.
+- As disciplinas de uma grade pronta são cadastradas de uma vez por comando. Ver [Cursos](../cursos/spec.md).
 - Disciplina de curso inativo continua editável.
 - Curso sem disciplina ativa mostra um aviso no painel do estudante.
 

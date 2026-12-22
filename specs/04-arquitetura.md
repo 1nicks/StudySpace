@@ -28,6 +28,7 @@ Decisões já estabelecidas para o projeto:
 ```
 app/
   Console/Commands/CreateAdministrator.php   (cria o primeiro administrador)
+  Console/Commands/RegisterCurriculum.php    (cadastra curso e disciplinas de uma grade)
   Enums/UserRole.php                         (perfis)
   Enums/EnrollmentStatus.php                 (situação da disciplina para o estudante)
   Http/Controllers/Auth/                     (cadastro, entrada e senha)
@@ -39,6 +40,8 @@ app/
   Models/                                    (User, Course, Subject e Enrollment)
   Policies/                                  (autorização)
   Services/UserService.php                   (regra que liga perfil e curso)
+  Services/CurriculumService.php             (leitura e cadastro das grades)
+database/grades/                             (grades curriculares prontas)
 lang/pt_BR/                                  (mensagens do framework)
 resources/css/app.css                        (tokens da identidade visual e Bootstrap)
 resources/js/app.js                          (Bootstrap e jQuery)

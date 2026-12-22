@@ -13,7 +13,7 @@ Permitir o cadastro de diferentes cursos e a organização das disciplinas e dos
 
 ## 3. Contexto
 
-Os registros iniciais da plataforma estavam concentrados em Sistemas de Informação. A plataforma atende qualquer curso, e nenhum curso vem cadastrado.
+Os registros iniciais da plataforma estavam concentrados em Sistemas de Informação. A plataforma atende qualquer curso, e nenhum curso vem cadastrado. Um curso pode ser cadastrado na plataforma ou a partir de uma grade pronta, por comando.
 
 ## 4. Problema que resolve
 
@@ -31,6 +31,7 @@ Administrador com conta ativa.
 
 - Cadastrar, listar, buscar, editar, inativar e reativar cursos.
 - Mostrar quantas disciplinas e quantos usuários cada curso tem.
+- Cadastrar um curso com todas as disciplinas da grade por `php artisan studyspace:cadastrar-grade <grade>`.
 
 ## 8. Requisitos não funcionais
 
@@ -46,6 +47,16 @@ Administrador com conta ativa.
 - Curso não é excluído, apenas inativado (RN-13).
 - Curso inativo não recebe novos estudantes nem novas disciplinas. Os vínculos que já existem continuam.
 
+### Cadastro por grade
+
+- As grades ficam em `database/grades`. A de Sistemas de Informação segue a matriz curricular da Unoeste, consultada em 22/12/2026. Outros cursos entram como novos arquivos (RN-03).
+- Valem as mesmas validações dos formulários. O comando só cria registros: curso e disciplinas que já existem não mudam, inclusive os inativos.
+- O curso é reconhecido pelo nome, sem diferenciar maiúsculas nem acentos. As disciplinas também, dentro do curso.
+- Se o curso já tiver disciplinas, o comando lista as que faltam e pede confirmação, porque uma disciplina renomeada aparece como nova.
+- Código e sigla ficam vazios quando a fonte não informa.
+- A plataforma não tem campo para modalidade. As marcas EAD e Presencial/EAD ficam de fora, e a carga horária é a total. A marca de optativa fica no nome.
+- Atividades complementares não são disciplina e ficam de fora.
+
 ## 10. Fluxos principais
 
 1. O administrador abre **Cursos** e escolhe **Cadastrar curso**.
@@ -56,15 +67,17 @@ Administrador com conta ativa.
 
 - Na listagem, o administrador busca por nome ou sigla.
 - O administrador inativa ou reativa um curso.
+- Quem mantém a instalação executa o comando de grade no servidor.
 
 ## 12. Exceções e situações de erro
 
 - Nome ou sigla repetidos e nome vazio voltam para o formulário com a mensagem no campo.
 - O banco impede apagar curso que tenha disciplinas ou usuários.
+- Grade inexistente e curso inativo encerram o comando com erro, sem gravar nada.
 
 ## 13. Permissões necessárias
 
-Somente administrador (`CoursePolicy`).
+Somente administrador (`CoursePolicy`). O comando de grade exige acesso ao servidor.
 
 ## 14. Dados envolvidos
 

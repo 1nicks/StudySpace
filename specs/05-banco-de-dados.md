@@ -123,6 +123,7 @@ A regra "estudante tem curso, administrador não tem" é garantida pela aplicaç
 ## 6. Seeders e factories
 
 - `DatabaseSeeder` não cria dados. O usuário de teste padrão do Laravel foi removido, porque tinha senha conhecida.
+- As grades de `database/grades` só entram no banco pelo comando `studyspace:cadastrar-grade`.
 - As factories de `User`, `Course`, `Subject` e `Enrollment` servem apenas aos testes.
 
 ## 7. Pendências
