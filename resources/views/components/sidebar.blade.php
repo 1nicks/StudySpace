@@ -3,20 +3,20 @@
     Em telas menores, vira um menu que abre pelo botão do topo.
 --}}
 <header class="topbar d-lg-none">
-    <a class="navbar-brand" href="{{ route('dashboard') }}">StudySpace</a>
+    <a class="wordmark" href="{{ route('dashboard') }}">StudySpace</a>
     <button class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-lateral" aria-controls="menu-lateral">Menu</button>
 </header>
 
 <div class="sidebar">
     <div class="offcanvas-lg offcanvas-start" id="menu-lateral" tabindex="-1" aria-labelledby="menu-lateral-titulo">
         <div class="offcanvas-header">
-            <p class="offcanvas-title navbar-brand mb-0" id="menu-lateral-titulo">Menu</p>
+            <p class="offcanvas-title wordmark mb-0" id="menu-lateral-titulo">Menu</p>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#menu-lateral" aria-label="Fechar o menu"></button>
         </div>
 
         <div class="offcanvas-body">
             <div class="sidebar-top d-none d-lg-flex">
-                <a class="sidebar-brand navbar-brand" href="{{ route('dashboard') }}">StudySpace</a>
+                <a class="sidebar-brand wordmark" href="{{ route('dashboard') }}">StudySpace</a>
                 <button type="button" class="sidebar-toggle" data-sidebar-toggle aria-label="Expandir a sidebar" aria-controls="menu-lateral" aria-expanded="true">
                     <x-icon name="sidebar" />
                 </button>
@@ -41,7 +41,7 @@
             <div class="sidebar-account">
                 <div class="sidebar-user sidebar-label">
                     <p class="mb-0 text-break">{{ auth()->user()->name }}</p>
-                    <p class="small text-body-secondary mb-0">{{ auth()->user()->role->label() }}</p>
+                    <p class="muted mb-0">{{ auth()->user()->role->label() }}</p>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

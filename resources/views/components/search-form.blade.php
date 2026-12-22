@@ -1,12 +1,10 @@
 @props(['search', 'label'])
 
-<form method="GET" class="row g-2 align-items-end mb-3" role="search">
+<form method="GET" class="list-search" role="search">
     {{ $slot }}
-    <div class="col-12 col-sm">
+    <div>
         <label class="form-label" for="busca">{{ $label }}</label>
         <input class="form-control" type="search" id="busca" name="busca" value="{{ $search }}">
     </div>
-    <div class="col-auto">
-        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
-    </div>
+    <button type="submit" class="btn btn-outline-secondary">Buscar</button>
 </form>

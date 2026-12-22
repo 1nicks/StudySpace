@@ -4,7 +4,7 @@
     @csrf
     @method('PATCH')
     <input type="hidden" name="is_active" value="{{ $active ? 0 : 1 }}">
-    <button type="submit" class="btn btn-outline-secondary btn-sm">
+    <button type="submit" class="btn btn-row">
         {{ $active ? 'Inativar' : 'Ativar' }}<span class="visually-hidden"> {{ $name }}</span>
     </button>
 </form>

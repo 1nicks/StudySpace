@@ -6,7 +6,7 @@
 <x-layout :title="$title">
     <x-page-header :title="$title" />
 
-    <form class="panel panel-form p-4" method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}">
+    <form class="form-page" method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}">
         @csrf
         @if ($user->exists)
             @method('PUT')
@@ -23,7 +23,7 @@
             </div>
         @else
             <input type="hidden" name="role" value="{{ $user->role->value }}">
-            <p class="text-body-secondary">Perfil: {{ $user->role->label() }}. Você não pode alterar o próprio perfil.</p>
+            <p class="muted">Perfil: {{ $user->role->label() }}. Você não pode alterar o próprio perfil.</p>
         @endif
 
         @unless ($user->exists)
@@ -31,7 +31,7 @@
             <x-forms.input name="password_confirmation" label="Repita a senha inicial" type="password" autocomplete="new-password" required />
         @endunless
 
-        <div class="d-flex flex-wrap gap-2">
+        <div class="form-actions">
             <button type="submit" class="btn btn-primary">Salvar</button>
             <a class="btn btn-outline-secondary" href="{{ route('admin.users.index') }}">Cancelar</a>
         </div>

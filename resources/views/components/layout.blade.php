@@ -26,17 +26,13 @@
             @endif
 
             <div class="app-content">
-                <main id="conteudo" class="container py-4 py-lg-5 flex-grow-1" tabindex="-1">
+                <main id="conteudo" class="app-main" tabindex="-1">
                     @if (session('status'))
-                        <div class="panel p-3 mb-4" role="status">{{ session('status') }}</div>
+                        <p class="notice" role="status">{{ session('status') }}</p>
                     @endif
 
                     {{ $slot }}
                 </main>
-
-                <footer class="container py-4 text-body-secondary small">
-                    StudySpace, plataforma de organização acadêmica.
-                </footer>
             </div>
         </div>
     </body>

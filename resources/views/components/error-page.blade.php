@@ -6,17 +6,17 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="color-scheme" content="light dark">
         <title>{{ $title }} | StudySpace</title>
         <x-theme-script />
         @vite(['resources/css/app.css'])
     </head>
     <body>
-        <main class="container py-5">
-            <div class="panel auth-panel p-4">
-                <h1 class="h3">{{ $title }}</h1>
+        <main class="error-page">
+            <x-empty-state :title="$title" heading="h1">
                 <p>{{ $slot }}</p>
                 <a class="btn btn-primary" href="{{ url('/') }}">Ir para o início</a>
-            </div>
+            </x-empty-state>
         </main>
     </body>
 </html>
