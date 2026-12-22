@@ -1,6 +1,6 @@
 # StudySpace
 
-Plataforma web de organização acadêmica para estudantes universitários. O estudante cria a conta, escolhe o curso, consulta as disciplinas por período e marca as que está cursando e as que já concluiu. Administradores gerenciam cursos, disciplinas e usuários.
+Plataforma web de organização acadêmica para estudantes universitários. O estudante cria a conta, escolhe o curso, consulta as disciplinas por período e marca as que está cursando e as que já concluiu. Cada disciplina tem uma página com os materiais. Administradores gerenciam cursos, disciplinas, materiais e usuários.
 
 ## Tecnologias
 

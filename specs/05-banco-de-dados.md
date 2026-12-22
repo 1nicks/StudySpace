@@ -112,9 +112,27 @@ Essas tabelas dão suporte às configurações atuais de sessão, cache e fila u
 
 O par `user_id` e `subject_id` é único. A falta de registro equivale a `not_taken`.
 
+### 4.4 `materials`
+
+| Coluna | Tipo | Restrições |
+|---|---|---|
+| `id` | inteiro autoincremental | chave primária |
+| `subject_id` | inteiro | obrigatório, chave estrangeira para `subjects` com `RESTRICT` |
+| `type` | string(10) | `link`, `file` ou `text` |
+| `title` | string(150) | obrigatório |
+| `description` | string(500) | nulo permitido |
+| `url` | string(2048) | só para `link` |
+| `content` | mediumText | só para `text` |
+| `file_path`, `file_name` | string | só para `file`: caminho no disco privado e nome mostrado no download |
+| `file_size` | inteiro | só para `file`, em bytes |
+| `position` | inteiro | ordem na disciplina, com índice composto `(subject_id, position)` |
+| `is_active` | booleano | padrão verdadeiro |
+| `created_at`, `updated_at` | timestamps | nulo permitido |
+
 ## 5. Relacionamentos
 
 - Um curso tem várias disciplinas, e cada disciplina pertence a um curso.
+- Uma disciplina tem vários materiais, e cada material pertence a uma disciplina.
 - Um curso tem vários estudantes, e cada estudante pertence a um curso.
 - Um estudante tem uma marcação por disciplina, em `enrollments`.
 - `sessions.user_id` referencia `users.id` sem chave estrangeira, como no padrão do Laravel.
@@ -129,7 +147,7 @@ A regra "estudante tem curso, administrador não tem" é garantida pela aplicaç
 
 ## 7. Pendências
 
-- Modelo de dados de conteúdos e recursos de estudo.
+- Materiais do próprio estudante. A tabela `materials` guarda só os do administrador. Uma coluna `user_id` nula, em nova migration, separa os dois sem mudar os registros existentes.
 
 ## 8. Regras de implementação
 

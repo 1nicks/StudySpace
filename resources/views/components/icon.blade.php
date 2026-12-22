@@ -32,5 +32,22 @@
             <rect x="3" y="4" width="18" height="16" rx="2" />
             <path d="M9 4v16" />
             @break
+        @case('link')
+            <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+            <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+            @break
+        @case('file')
+            <path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9z" />
+            <path d="M13 3v6h6" />
+            @break
+        @case('text')
+            <path d="M4 6h16M4 10.5h16M4 15h16M4 19.5h9" />
+            @break
+        @case('up')
+            <path d="M6 15l6-6 6 6" />
+            @break
+        @case('down')
+            <path d="M6 9l6 6 6-6" />
+            @break
     @endswitch
 </svg>

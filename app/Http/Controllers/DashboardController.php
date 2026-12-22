@@ -36,9 +36,10 @@ class DashboardController extends Controller
         return view('dashboard-student', [
             'course' => $user->course,
             'subjectsByTerm' => $user->course
-                ? $user->course->subjects()->active()->orderByRaw('term is null')->orderBy('term')->orderBy('name')->get()->groupBy(
-                    fn (Subject $subject) => $subject->term ?? 0
-                )
+                ? $user->course->subjects()->active()
+                    ->withCount(['materials' => fn ($query) => $query->active()])
+                    ->orderByRaw('term is null')->orderBy('term')->orderBy('name')->get()
+                    ->groupBy(fn (Subject $subject) => $subject->term ?? 0)
                 : collect(),
             'statuses' => $user->enrollments()->pluck('status', 'subject_id'),
         ]);

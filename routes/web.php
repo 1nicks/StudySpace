@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\AccountPhotoController;
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\MaterialController;
 use App\Http\Controllers\Admin\SubjectController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
@@ -11,6 +12,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\MaterialDownloadController;
+use App\Http\Controllers\SubjectController as StudentSubjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::resourceVerbs(['create' => 'cadastrar', 'edit' => 'editar']);
@@ -43,6 +46,9 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('conta/foto', [AccountPhotoController::class, 'show'])->name('account.photo');
     Route::delete('conta/foto', [AccountPhotoController::class, 'destroy'])->name('account.photo.destroy');
 
+    Route::get('disciplinas/{subject}', [StudentSubjectController::class, 'show'])->name('subjects.show');
+    Route::get('materiais/{material}/arquivo', MaterialDownloadController::class)->name('materials.download');
+
     // Sem rota de exclusão: registros são apenas inativados.
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('cursos', CourseController::class)
@@ -52,6 +58,17 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('disciplinas', SubjectController::class)
             ->except(['show', 'destroy'])->parameters(['disciplinas' => 'subject'])->names('subjects');
         Route::patch('disciplinas/{subject}/situacao', [SubjectController::class, 'updateStatus'])->name('subjects.status');
+
+        // Dentro de admin.subjects para o menu manter Disciplinas como a seção atual.
+        Route::controller(MaterialController::class)->name('subjects.materials.')->group(function () {
+            Route::get('disciplinas/{subject}/materiais', 'index')->name('index');
+            Route::get('disciplinas/{subject}/materiais/cadastrar', 'create')->name('create');
+            Route::post('disciplinas/{subject}/materiais', 'store')->name('store');
+            Route::get('materiais/{material}/editar', 'edit')->name('edit');
+            Route::put('materiais/{material}', 'update')->name('update');
+            Route::patch('materiais/{material}/situacao', 'updateStatus')->name('status');
+            Route::patch('materiais/{material}/ordem', 'move')->name('move');
+        });
 
         Route::resource('usuarios', UserController::class)
             ->except(['show', 'destroy'])->parameters(['usuarios' => 'user'])->names('users');

@@ -26,7 +26,7 @@ Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md) e [../.
 - Preservar a integridade dos dados.
 - Utilizar transações quando necessário.
 - Nomear tabelas e colunas conforme as convenções do Laravel (tabelas em plural, chaves estrangeiras `*_id`, timestamps `created_at`/`updated_at`).
-- Não presumir curso único: o modelo deve suportar organização independente por curso, conforme RN-01 a RN-03 em [../../specs/02-regras-de-negocio.md](../../specs/02-regras-de-negocio.md). O modelo de conteúdos está pendente de definição.
+- Não presumir curso único: o modelo deve suportar organização independente por curso, conforme RN-01 a RN-03 em [../../specs/02-regras-de-negocio.md](../../specs/02-regras-de-negocio.md). Materiais do próprio estudante estão pendentes de definição.
 - Não criar tabelas, colunas ou relacionamentos sem requisito especificado.
 
 ## 4. Charset e engine
@@ -43,7 +43,7 @@ Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md) e [../.
 
 ## 6. Estado atual
 
-Além das tabelas padrão do Laravel, existem `courses`, `subjects` e `enrollments`, e `users` tem `role`, `is_active`, `course_id` e `photo_path`. Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md).
+Além das tabelas padrão do Laravel, existem `courses`, `subjects`, `enrollments` e `materials`, e `users` tem `role`, `is_active`, `course_id` e `photo_path`. Ver [../../specs/05-banco-de-dados.md](../../specs/05-banco-de-dados.md).
 
 ## 7. Segurança das credenciais
 

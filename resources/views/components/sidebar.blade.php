@@ -24,7 +24,7 @@
 
             <nav aria-label="Navegação principal">
                 <ul class="nav flex-column">
-                    <x-nav-item route="dashboard" active="dashboard" icon="dashboard">Painel</x-nav-item>
+                    <x-nav-item route="dashboard" :active="['dashboard', 'subjects.show']" icon="dashboard">Painel</x-nav-item>
 
                     @can('viewAny', App\Models\Course::class)
                         <x-nav-item route="admin.courses.index" active="admin.courses.*" icon="courses">Cursos</x-nav-item>

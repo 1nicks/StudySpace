@@ -164,8 +164,12 @@ return [
     'attributes' => [
         'acronym' => 'sigla',
         'code' => 'código',
+        'content' => 'texto',
         'course_id' => 'curso',
+        'description' => 'descrição',
+        'direction' => 'direção',
         'email' => 'e-mail',
+        'file' => 'arquivo',
         'is_active' => 'situação',
         'name' => 'nome',
         'password' => 'senha',
@@ -174,6 +178,9 @@ return [
         'role' => 'perfil',
         'status' => 'situação',
         'term' => 'período',
+        'title' => 'título',
+        'type' => 'tipo',
+        'url' => 'endereço',
         'workload_hours' => 'carga horária',
     ],
 ];

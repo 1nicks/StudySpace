@@ -1,5 +1,6 @@
 import 'bootstrap';
 import $ from 'jquery';
+import { initMaterialForm } from './material-form';
 import { initPhotoField } from './photo';
 import { initProgress } from './progress';
 import { initSidebar } from './sidebar';
@@ -42,4 +43,6 @@ $(function () {
         $role.on('change', toggleCourseField);
         toggleCourseField();
     }
+
+    initMaterialForm();
 });

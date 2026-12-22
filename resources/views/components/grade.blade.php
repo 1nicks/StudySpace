@@ -1,4 +1,4 @@
-@props(['periods', 'heading' => 'h2', 'label' => 'Grade curricular', 'statuses' => null])
+@props(['periods', 'heading' => 'h2', 'label' => 'Grade curricular', 'statuses' => null, 'linked' => false])
 
 {{--
     Grade curricular: uma coluna por período, um bloco por disciplina.
@@ -6,6 +6,7 @@
     as disciplinas sem período definido.
     Com $statuses, no formato [id da disciplina => situação], cada bloco mostra e
     altera a situação da disciplina para o estudante.
+    Com linked, o nome abre a página da disciplina.
 --}}
 @php
     $tracked = $statuses !== null;
@@ -29,12 +30,19 @@
                         @php($status = $tracked ? ($statuses[$subject['id']] ?? App\Enums\EnrollmentStatus::NotTaken) : null)
 
                         <li @class(['grade-block', 'grade-block-tracked' => $tracked, "is-{$status?->value}" => $tracked]) @if ($tracked) id="disciplina-{{ $subject['id'] }}" @endif style="--hours: {{ min($subject['workload_hours'] ?? 30, 200) }}">
-                            <span class="grade-name">{{ $subject['name'] }}</span>
+                            @if ($linked)
+                                <a class="grade-name grade-link" href="{{ route('subjects.show', $subject) }}">{{ $subject['name'] }}</a>
+                            @else
+                                <span class="grade-name">{{ $subject['name'] }}</span>
+                            @endif
                             <span class="grade-meta">
                                 @isset ($subject['code'])
                                     <span>{{ $subject['code'] }}</span>
                                 @endisset
                                 <span>{{ isset($subject['workload_hours']) ? "{$subject['workload_hours']} h" : 'Sem carga horária' }}</span>
+                                @if ($subject['materials_count'] ?? 0)
+                                    <span class="grade-materials">{{ $subject['materials_count'] }} {{ $subject['materials_count'] === 1 ? 'material' : 'materiais' }}</span>
+                                @endif
                             </span>
                             @if ($tracked)
                                 <x-enrollment-form :$subject :$status />

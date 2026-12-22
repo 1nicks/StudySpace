@@ -2,7 +2,7 @@
 
 ## 1. Situação atual
 
-As regras de contas, perfis, cursos, disciplinas, usuários e progresso do estudante estão implementadas. O detalhe de cada uma está na especificação da funcionalidade, em [features/](features/README.md). O que não tiver fundamento em decisão do projeto ou em código existente fica marcado como **Pendente de definição**.
+As regras de contas, perfis, cursos, disciplinas, usuários, progresso do estudante e materiais padrão estão implementadas. O detalhe de cada uma está na especificação da funcionalidade, em [features/](features/README.md). O que não tiver fundamento em decisão do projeto ou em código existente fica marcado como **Pendente de definição**.
 
 ## 2. Regras estabelecidas
 
@@ -24,10 +24,13 @@ As regras de contas, perfis, cursos, disciplinas, usuários e progresso do estud
 | RN-14 | Cada pessoa altera o nome e a foto da própria conta, e só da própria. A foto é opcional. | Confirmado | Pedido do responsável em 22/12/2026, em [conta](features/conta/spec.md) |
 | RN-15 | Cada estudante marca, para si, as disciplinas do próprio curso como cursando ou concluída, e pode desfazer. As marcações não são apagadas quando a disciplina é inativada ou o estudante troca de curso. | Confirmado | [DEC-006](decisions/006-progresso-do-estudante.md) |
 | RN-16 | O período é uma sugestão do curso. O estudante pode cursar e concluir disciplinas de qualquer período, em qualquer ordem. | Confirmado | [DEC-006](decisions/006-progresso-do-estudante.md) |
+| RN-17 | O administrador publica materiais padrão nas disciplinas: links, arquivos e textos. O estudante consulta e não altera. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
+| RN-18 | O estudante vê os materiais ativos das disciplinas ativas do próprio curso, de qualquer período. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
+| RN-19 | Material não é excluído, apenas inativado. Trocar o arquivo de um material não apaga o anterior do armazenamento. | Confirmado | [DEC-007](decisions/007-materiais-padrao.md) |
 
 ## 3. Regras de domínio pendentes de definição
 
-- **Conteúdos e recursos de estudo:** tipos, organização, autoria, visibilidade e compartilhamento.
+- **Materiais do próprio estudante:** se existirão, com quais tipos, visibilidade e compartilhamento.
 - **Disciplinas:** pré-requisitos. Hoje não existem na plataforma e não limitam a marcação (RN-16).
 - **Progresso do estudante:** notas, datas de conclusão e reprovações.
 - **Usuários:** tratamento de pedidos de exclusão de dados pessoais.
@@ -38,7 +41,7 @@ As regras de contas, perfis, cursos, disciplinas, usuários e progresso do estud
 | Código | Ambiguidade | Situação |
 |---|---|---|
 | AMB-01 | Significado de "organização independente por curso". | Resolvida: cada curso tem as próprias disciplinas e os próprios estudantes (RN-11 e RN-12) |
-| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Pendente de definição |
+| AMB-02 | "Organização dos conteúdos" e "recursos de estudo" sem tipos, estrutura ou regras. | Resolvida para os materiais padrão (RN-17 a RN-19). Materiais do estudante seguem pendentes |
 | AMB-03 | Perfis existentes e atribuição de permissões. | Resolvida: RN-09 e [03-perfis-e-permissoes.md](03-perfis-e-permissoes.md) |
 
 ## 5. Regras técnicas aplicáveis ao domínio

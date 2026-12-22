@@ -48,6 +48,7 @@
                                 <td>
                                     <div class="row-actions">
                                         <a class="btn btn-row" href="{{ route('admin.subjects.edit', $subject) }}">Editar<span class="visually-hidden"> {{ $subject->name }}</span></a>
+                                        <a class="btn btn-row" href="{{ route('admin.subjects.materials.index', $subject) }}">Materiais ({{ $subject->materials_count }})<span class="visually-hidden"> de {{ $subject->name }}</span></a>
                                         <x-status-form :action="route('admin.subjects.status', $subject)" :active="$subject->is_active" :name="$subject->name" confirm="Inativar esta disciplina? Ela deixa de aparecer para os estudantes, e nada é apagado." />
                                     </div>
                                 </td>
