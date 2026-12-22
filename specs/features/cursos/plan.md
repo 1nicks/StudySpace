@@ -7,11 +7,13 @@
 - Migration `create_courses_table`, modelo `Course` e `CourseFactory`.
 - `CourseController`, `CourseRequest`, `StatusRequest` e `CoursePolicy`.
 - Views em `resources/views/admin/courses`.
+- Comando `RegisterCurriculum`, `CurriculumService` e grades em `database/grades`.
 
 ## 2. Decisões técnicas
 
 - Sem rota de exclusão, para que a regra de não apagar valha em qualquer tela.
 - A situação tem rota própria (`PATCH admin/cursos/{course}/situacao`), separada da edição.
+- O cadastro por grade é um comando, e não um seeder, para não criar dados em toda instalação. Ele reaproveita as regras de `CourseRequest` e `SubjectRequest` e grava tudo em uma transação.
 
 ## 3. Testes
 

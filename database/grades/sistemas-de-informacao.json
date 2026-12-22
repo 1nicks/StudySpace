@@ -1,0 +1,74 @@
+{
+    "name": "Sistemas de Informação",
+    "source": "https://www.unoeste.br/graduacao/faculdade-de-sistemas-informacao/MatrizCurricular",
+    "terms": {
+        "1": [
+            { "name": "Lógica", "workload_hours": 80 },
+            { "name": "Introdução a Computação", "workload_hours": 40 },
+            { "name": "Algoritmos e Técnicas de Programação I", "workload_hours": 120 },
+            { "name": "Ambientes de Programação I", "workload_hours": 80 },
+            { "name": "Gestão Organizacional", "workload_hours": 40 },
+            { "name": "Inteligência Emocional", "workload_hours": 40 }
+        ],
+        "2": [
+            { "name": "Ciência de Dados", "workload_hours": 40 },
+            { "name": "Algoritmos e Técnicas de Programação II", "workload_hours": 120 },
+            { "name": "Ambientes de Programação II", "workload_hours": 80 },
+            { "name": "Fundamentos de Sistemas de Informação", "workload_hours": 40 },
+            { "name": "Gestão Financeira", "workload_hours": 40 },
+            { "name": "Arquitetura de Computadores", "workload_hours": 80 }
+        ],
+        "3": [
+            { "name": "Probabilidade e Estatística", "workload_hours": 80 },
+            { "name": "Estruturas de Dados I", "workload_hours": 80 },
+            { "name": "Matemática Discreta", "workload_hours": 40 },
+            { "name": "Empreendedorismo e Inovação", "workload_hours": 40 },
+            { "name": "Ferramentas Computacionais I", "workload_hours": 80 },
+            { "name": "Gestão da Informação e de Sistemas de Informação I", "workload_hours": 80 },
+            { "name": "Gestão de Processos", "workload_hours": 80 }
+        ],
+        "4": [
+            { "name": "Desenvolvimento de Aplicações Web", "workload_hours": 40 },
+            { "name": "Estruturas de Dados II", "workload_hours": 80 },
+            { "name": "Interfaces Homem-Máquina", "workload_hours": 40 },
+            { "name": "Gestão da Informação e de Sistemas de Informação II", "workload_hours": 80 },
+            { "name": "Ferramentas Computacionais II", "workload_hours": 80 },
+            { "name": "Banco de Dados I", "workload_hours": 80 },
+            { "name": "Engenharia de Software I", "workload_hours": 80 }
+        ],
+        "5": [
+            { "name": "Pesquisa e Ordenação", "workload_hours": 80 },
+            { "name": "Ferramentas Computacionais III", "workload_hours": 80 },
+            { "name": "Engenharia de Software II", "workload_hours": 80 },
+            { "name": "Sistemas Operacionais I", "workload_hours": 80 },
+            { "name": "Banco de Dados II", "workload_hours": 80 },
+            { "name": "Operações e Logística", "workload_hours": 40 },
+            { "name": "Simulação Gerencial", "workload_hours": 40 }
+        ],
+        "6": [
+            { "name": "Redes de Computadores I", "workload_hours": 80 },
+            { "name": "Engenharia de Software III", "workload_hours": 80 },
+            { "name": "Sistemas Operacionais II", "workload_hours": 80 },
+            { "name": "Gestão de Projetos", "workload_hours": 80 },
+            { "name": "Linguagens de Programação I", "workload_hours": 80 },
+            { "name": "Governança da TI", "workload_hours": 80 }
+        ],
+        "7": [
+            { "name": "Redes de Computadores II", "workload_hours": 80 },
+            { "name": "Pesquisa Operacional", "workload_hours": 80 },
+            { "name": "Inteligência Organizacional", "workload_hours": 80 },
+            { "name": "Linguagens de Programação II", "workload_hours": 80 },
+            { "name": "Inteligência Artificial", "workload_hours": 80 },
+            { "name": "Estágio Supervisionado I", "workload_hours": 40 }
+        ],
+        "8": [
+            { "name": "Programação para Dispositivos Móveis", "workload_hours": 80 },
+            { "name": "Segurança e Auditoria de Sistemas", "workload_hours": 40 },
+            { "name": "Tópicos Especiais em Sistemas de Informação I", "workload_hours": 40 },
+            { "name": "Computadores e Sociedade", "workload_hours": 40 },
+            { "name": "Tópicos Especiais em Sistemas de Informação II", "workload_hours": 80 },
+            { "name": "Estágio Supervisionado II", "workload_hours": 40 },
+            { "name": "Língua Brasileira de Sinais - Libras (Optativa)", "workload_hours": 40 }
+        ]
+    }
+}

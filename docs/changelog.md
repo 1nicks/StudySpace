@@ -3,6 +3,12 @@
 Todas as alterações relevantes do StudySpace devem ser registradas neste arquivo.
 Formato de data: DD/MM/AAAA.
 
+## [Grade de Sistemas de Informação] — 22/12/2026
+
+### Adicionado
+
+- Comando `php artisan studyspace:cadastrar-grade sistemas-de-informacao`, que cadastra o curso e as 52 disciplinas da matriz curricular da Unoeste, com período e carga horária.
+
 ## [Identidade visual] — 22/12/2026
 
 ### Adicionado

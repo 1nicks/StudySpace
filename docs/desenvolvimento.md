@@ -52,6 +52,7 @@ Não inventar regras de negócio. Quando faltar informação, registrar **Penden
 | Executar testes | `composer test` ou `php artisan test` |
 | Executar migrations | `php artisan migrate` |
 | Criar um administrador | `php artisan studyspace:criar-admin` |
+| Cadastrar Sistemas de Informação com a grade da Unoeste | `php artisan studyspace:cadastrar-grade sistemas-de-informacao` |
 | Verificar o estilo do código | `vendor/bin/pint --test` |
 | Instalação completa (script existente) | `composer run setup` |
 

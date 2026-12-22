@@ -1,6 +1,6 @@
 # Casos de Teste — Cursos
 
-> **Status:** Automatizados em `tests/Feature/Admin/CourseManagementTest.php`.
+> **Status:** Automatizados em `tests/Feature/Admin/CourseManagementTest.php` e `tests/Feature/Console/RegisterCurriculumTest.php`.
 
 | Código | Cenário e resultado esperado | Teste |
 |---|---|---|
@@ -15,3 +15,10 @@
 | TC-CUR-09 | Não existe exclusão | `CourseManagementTest::test_nao_existe_exclusao_de_curso` |
 | TC-CUR-10 | Banco impede apagar curso com disciplinas | `SubjectManagementTest::test_banco_impede_apagar_curso_com_disciplinas` |
 | TC-CUR-11 | Busca por nome ou sigla | `CourseManagementTest::test_busca_filtra_por_nome_ou_sigla` |
+| TC-CUR-12 | Comando cadastra o curso e as 52 disciplinas da grade, por período e carga horária | `RegisterCurriculumTest::test_comando_cadastra_o_curso_e_as_disciplinas_da_grade` |
+| TC-CUR-13 | Repetir o comando não altera nada | `RegisterCurriculumTest::test_repetir_o_comando_nao_altera_nada` |
+| TC-CUR-14 | Curso já cadastrado é aproveitado, e outros cursos não mudam | `RegisterCurriculumTest::test_curso_existente_sem_disciplinas_e_aproveitado` |
+| TC-CUR-15 | Disciplina já cadastrada é preservada | `RegisterCurriculumTest::test_disciplinas_existentes_sao_preservadas` |
+| TC-CUR-16 | Disciplina renomeada só volta com confirmação | `RegisterCurriculumTest::test_disciplina_renomeada_so_volta_com_confirmacao` |
+| TC-CUR-17 | Curso inativo não recebe a grade | `RegisterCurriculumTest::test_curso_inativo_nao_recebe_a_grade` |
+| TC-CUR-18 | Grade inexistente é recusada | `RegisterCurriculumTest::test_grade_inexistente_e_recusada` |
